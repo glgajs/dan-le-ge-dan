@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-126 -163 252 278" stroke-linejoin="round" stroke-linecap="round"><defs><radialGradient id="shell" cx=".38" cy=".3" r=".68"><stop stop-color="white"/><stop offset=".74" stop-color="#fff9ea"/><stop offset=".93" stop-color="#ffe9bb"/><stop offset="1" stop-color="#ffc269"/></radialGradient></defs>
+<g transform="rotate(-5)" stroke="#4b271b" stroke-width="5.4">
+
+<path d="M-39 66Q-84 56-77 81Q-70 101-43 89L-24 79M40 66Q81 47 77 74Q74 91 48 86L28 79" fill="#ff9236"/>
+<path d="M-69 71q2-5 13-3m120-3q4-1 6 3" stroke="#fff5be" stroke-width="4"/>
+<path d="M-78 19C-78-22-39-95 0-95S78-22 78 19C78 61 49 83 0 83S-78 61-78 19Z" fill="url(#shell)"/>
+<path d="M-76 34Q0 57 76 34C66 100-66 100-76 34Z" fill="#ff9236"/>
+<g transform="translate(0 0)"><g stroke-width="4"><path d="M0 52C-39 20-41 78-16 66L0 58C39 90 41 25 14 44Z" fill="#68d2ca"/><circle cy="54" r="10" fill="#ffbf5b"/></g></g>
+<path d="M-72 15Q-106 39-88 48Q-77 54-63 36M68 27Q92 27 100 2C105-16 87-17 74 1" fill="url(#shell)" stroke-width="5"/>
+<g fill="#ffad92" stroke="none"><ellipse cx="-48" cy="9" rx="12" ry="8"/><ellipse cx="47" cy="9" rx="12" ry="8"/></g>
+<path d="M-54 10l3-4m4 5l3-4m86 3l3-4m4 5l3-4" stroke="#f37968" stroke-width="2.2"/>
+<path d="M-42-2Q-33-20-22-4" fill="none" stroke-width="6"/>
+<g transform="scale(-1 1)"><g stroke="none" fill="#392017"><ellipse cx="-31" cy="-6" rx="8.5" ry="12"/><circle cx="-34" cy="-10" r="3" fill="white" stroke-width="0"/></g></g>
+<path d="M-17 10Q-9 22 0 9Q10 22 17 10" fill="none" stroke-width="5"/>
+<path d="M-26-100Q3-156 32-125L43-90Z" fill="#ff8d32" stroke-width="5"/><path d="M58-73Q93-109 107-105Q120-63 107-27Q93-24 55-59Z" fill="#ff862e" stroke-width="5"/><path d="M-89-66Q-46-150 61-83L75-54Q50-25-45-36Q-81-38-89-66Z" fill="#ff8431" stroke-width="5"/><path d="M-30-107Q-55-77-31-35L-7-34Q-20-75 2-105ZM25-99Q44-64 21-33L43-37Q65-63 45-91Z" fill="#fff8e5" stroke-width="4"/><circle cx="-60" cy="-69" r="7" fill="#38201d" stroke-width="2"/><path d="M92-68l12-10m-10 22 9 9" fill="none" stroke="#bd4e27" stroke-width="4"/><circle cx="-93" cy="-101" r="8" fill="#9bdffd" stroke-width="3"/><circle cx="-80" cy="-125" r="5" fill="#9bdffd" stroke-width="3"/>
+</g>
+</svg>

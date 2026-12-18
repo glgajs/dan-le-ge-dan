@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8ea">
+  <title>蛋了个蛋 · 早餐消消乐</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23ffdb82'/%3E%3Cpath d='M20 6c6 0 12 11 12 17a12 12 0 0 1-24 0c0-6 6-17 12-17Z' fill='%23fff9e9'/%3E%3Ccircle cx='20' cy='23' r='6' fill='%23f7a92f'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="egg" viewBox="0 0 64 64"><path d="M17 16c7-1 9-9 18-8 10 1 9 8 16 13 10 6 12 17 3 23-5 4-5 12-15 12-7 0-10-5-16-4C11 54 5 46 9 38c2-4-4-9-1-15 2-4 4-6 9-7Z" fill="#fffdf3" stroke="#99613a" stroke-width="2.5"/><path d="M13 43c0 4 5 7 10 6 6-1 9 4 15 4 5 0 7-3 9-6" fill="none" stroke="#f1dabe" stroke-width="2" stroke-linecap="round"/><circle cx="33" cy="31" r="12" fill="#ffc054" stroke="#b87520" stroke-width="2.2"/><path d="M26 29c1-3 3-5 6-5" fill="none" stroke="#fff0a4" stroke-width="2.5" stroke-linecap="round"/></symbol>
+    <symbol id="marinated" viewBox="0 0 64 64"><g transform="rotate(24 32 32)"><ellipse cx="32" cy="34" rx="18" ry="25" fill="#bd7749" stroke="#794832" stroke-width="2.5"/><ellipse cx="32" cy="31.5" rx="16" ry="22.5" fill="#f8ddb3" stroke="#925335" stroke-width="2"/><ellipse cx="32" cy="36" rx="10.4" ry="11.6" fill="#e89b43" stroke="#b37131" stroke-width="2"/><path d="M27 36c0-4 2-6 5-7M23 17c1-2 3-3 5-4" fill="none" stroke="#fff2d2" stroke-width="2.2" stroke-linecap="round"/></g></symbol>
+    <symbol id="tea" viewBox="0 0 64 64"><path d="M51 39c0 12-8 19-19 19s-19-7-19-19c0-14 10-32 19-32s19 18 19 32Z" fill="#bc845b" stroke="#714732" stroke-width="2.5"/><path d="M45 41c0 7-4 12-10 14M24 17c2-3 5-5 8-5" fill="none" stroke="#dcac80" stroke-width="2.3" stroke-linecap="round"/><path d="m21 16 5 10-7 6-5 1m12-7 8 2 9-9m-9 9-3 10 8 6 11-2M31 38l-10 5-1 10m19-9-3 9" fill="none" stroke="#754731" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="century" viewBox="0 0 64 64"><path d="M51 37c0 12-8 21-19 21s-19-9-19-21c0-13 10-30 19-30s19 17 19 30Z" fill="#859673" stroke="#465241" stroke-width="2.5" transform="rotate(-23 32 32)"/><path d="M48 37c0 11-7 17-16 17s-16-6-16-17c0-12 8-26 16-26s16 14 16 26Z" fill="#b2bb89" stroke="#556449" stroke-width="1.7" transform="rotate(-23 32 32)"/><circle cx="34" cy="38" r="11.3" fill="#535d4e" stroke="#414638" stroke-width="2"/><path d="M26 33c1-3 4-5 7-5m-10-9 1-3" fill="none" stroke="#d8d8a8" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="tart" viewBox="0 0 64 64"><path d="m30 10 6 3 7-1 4 5 7 2 1 7 5 5-3 6-1 7-6 3-4 6-7-1-7 4-6-4-7 1-4-6-7-2-1-7-3-6 5-5 1-7 7-2 4-5 7 1Z" fill="#eeb16c" stroke="#965931" stroke-width="2.4" stroke-linejoin="round"/><circle cx="32" cy="33" r="16" fill="#ffdb76" stroke="#ad6a2c" stroke-width="2"/><path d="M22 31c1-4 4-7 9-8" fill="none" stroke="#fff1b0" stroke-width="2.5" stroke-linecap="round"/><path d="M37 36h.1m2-8h.1m-9 14h.1" fill="none" stroke="#dd9b48" stroke-width="3.5" stroke-linecap="round"/></symbol>
+    <symbol id="roll" viewBox="0 0 64 64"><path d="m11 27 21-11 22 12v17L33 55 11 43Z" fill="#ecad52" stroke="#895331" stroke-width="2.4" stroke-linejoin="round"/><path d="m11 27 21-11 22 12-21 11Z" fill="#ffd87c" stroke="#895331" stroke-width="2.4" stroke-linejoin="round"/><path d="m33 39 21-11v6L33 45 11 33v-6Z" fill="#674c3d" stroke="#684634" stroke-width="1.7" stroke-linejoin="round"/><path d="m24 26 9-4 9 5-8 4-5-3m5 19 16-8m-16 12 16-8m-35-7 14 8m-14-4 14 8" fill="none" stroke="#ba7d37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="berry" viewBox="0 0 64 64">
+      <g stroke="#843b29" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M31 15C6 8 6 33 21 50Q31 63 41 51C59 30 58 9 31 15Z" fill="#fa4947"/>
+        <path d="M30 13L23 5L21 13L10 16L24 21L21 29L32 22L41 28L39 19L52 14L39 12L41 5Z" fill="#74b843" stroke="#426432"/>
+      </g>
+      <path d="M18 29l1 2m9 0 1 2m13-5 1 2m-19 9 1 2m12-3 1 2m-7 7 1 2" stroke="#fff0ae" stroke-width="3.3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="milk" viewBox="0 0 64 64">
+      <g stroke="#325a82" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M21 9H43V15L49 25V55H15V25L21 15Z" fill="#fbfffa"/>
+        <path d="M21 8H43V15H21ZM21 15H43L49 25H15ZM15 29H49V48H15Z" fill="#5bc5ff"/>
+        <path d="M38 25V55M32 15L38 25" fill="none"/>
+      </g>
+      <path d="M26 31Q15 44 26 45Q37 44 26 31" fill="white"/>
+    </symbol>
+    <symbol id="avocado" viewBox="0 0 64 64">
+      <g transform="rotate(28 32 32)">
+        <path d="M18 23Q20 5 32 5T46 23C47 30 54 34 53 42C50 64 14 64 11 42C10 34 17 30 18 23Z" fill="#60a043" stroke="#2d602b" stroke-width="2.5"/>
+        <path d="M23 24Q24 11 32 11T41 24C43 32 50 38 46 46C41 56 23 56 18 46C14 38 21 32 23 24" fill="#d4ed78"/>
+        <circle cx="32" cy="40" r="10" fill="#b76a38" stroke="#7b3e25" stroke-width="2.5"/>
+        <path d="M26 39Q27 35 31 35" fill="none" stroke="#f4b374" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="bacon" viewBox="0 0 64 64">
+      <g transform="rotate(-40 32 32)" fill="none" stroke-linejoin="round">
+        <path d="M6 20Q14 13 24 19T43 19Q51 14 58 18V44Q52 40 43 45T24 45Q15 40 6 46Z" fill="#ef6654" stroke="#8e362b" stroke-width="2.8"/>
+        <path d="M8 27Q14 21 24 27T43 27Q50 23 56 25M8 38Q15 32 24 38T43 38Q50 34 56 36" stroke="#ffd9ae" stroke-width="4.5"/>
+      </g>
+    </symbol>
+    <symbol id="coffee" viewBox="0 0 64 64">
+      <g stroke="#653928" stroke-width="2.6" stroke-linecap="round" fill="none">
+        <path d="M44 26C63 18 62 44 44 42" stroke-width="5"/>
+        <path d="M11 22H47L45 40Q44 51 30 51T13 40Z" fill="#32bbb2"/>
+        <ellipse cx="29" cy="22" rx="18" ry="6.5" fill="#8c4f31"/>
+        <path d="M17 21Q27 16 40 21" stroke="#ffce8b"/>
+        <path d="M23 11Q19 8 23 5M34 11Q30 8 34 5M11 53Q29 58 49 53"/>
+        <path d="M18 32L19 39" stroke="#a1f5e9"/>
+      </g>
+    </symbol>
+    <symbol id="toast" viewBox="0 0 64 64">
+      <g transform="rotate(-10 32 32)" stroke-linejoin="round">
+        <path d="M12 29C-6 1 70 1 52 29V51Q52 55 48 55H16Q12 55 12 51Z" fill="#d98637" stroke="#874723" stroke-width="2.6"/>
+        <path d="M17 27C1 9 63 9 47 27V49H17Z" fill="#ffda91"/>
+        <path d="M22 28L37 24L41 37L26 41Z" fill="#ffef6e" stroke="#c7761f" stroke-width="2.3"/>
+      </g>
+    </symbol>
+    <symbol id="grapes" viewBox="0 0 64 64">
+      <g stroke="#503664" stroke-width="2.5" fill="#9963c8">
+        <circle cx="32" cy="49" r="9"/><circle cx="24" cy="37" r="9"/><circle cx="41" cy="37" r="9"/>
+        <circle cx="16" cy="24" r="9"/><circle cx="48" cy="24" r="9"/><circle cx="32" cy="24" r="10"/>
+      </g>
+      <path d="M33 17Q32 4 49 6Q46 18 33 17Q30 5 16 7Q19 17 33 17Z" fill="#85bf47" stroke="#48632d" stroke-width="2.3"/>
+      <path d="M12 23l2-2m14 2 2-2m14 2 2-2M20 37l2-2m15 2 2-2m-11 14 2-2" stroke="#e8c1f7" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="broccoli" viewBox="0 0 64 64">
+      <g stroke="#245a37" stroke-linejoin="round" stroke-width="2.6">
+        <path d="M11 29L25 46L24 56H40L39 45L54 28L38 31L29 25L24 32Z" fill="#a7dc61"/>
+        <path d="M18 17C19 2 43 1 45 17C61 15 63 39 46 37L37 34Q31 40 23 33Q4 42 6 26Q7 16 18 17Z" fill="#37ad59"/>
+        <path d="M23 33Q18 24 28 22M37 34Q44 31 41 25" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M24 15Q29 9 36 13M12 25L15 22" fill="none" stroke="#9ae371" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mascot" viewBox="0 0 230 178">
+      <ellipse cx="119" cy="151" rx="87" ry="13" fill="#e7bb75" opacity=".27"/>
+      <path d="M49 115c-10-14 1-29 19-30 10-1 17-7 22-18 8-19 25-29 45-25 17 3 18 17 31 22 16 6 31 6 36 20 7 19-9 33-17 40-7 6-4 16-15 22-16 9-30 0-42 0-12 1-21 12-40 8-12-2-13-12-21-17-8-5-13-11-18-22Z" fill="#e1a654" opacity=".38" transform="translate(0 4)"/>
+      <path d="M49 110c-10-14 1-29 19-30 10-1 17-7 22-18 8-19 25-29 45-25 17 3 18 17 31 22 16 6 31 6 36 20 7 19-9 33-17 40-7 6-4 16-15 22-16 9-30 0-42 0-12 1-21 12-40 8-12-2-13-12-21-17-8-5-13-11-18-22Z" fill="#fffaf0" stroke="#62422f" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M62 104c4 10 11 14 17 19 7 6 7 13 16 15m52-3c7 4 17 4 23-2" fill="none" stroke="#f1ddc1" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="121" cy="89" r="36" fill="#ffbf4d" stroke="#955727" stroke-width="2.7"/>
+      <path d="M95 81a27 27 0 0 1 19-18" fill="none" stroke="#ffeb9f" stroke-width="4" stroke-linecap="round"/>
+      <path d="M108 87v4m25-4v4m-17 7c3 5 7 5 10 0" fill="none" stroke="#5d3a2c" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="103" cy="97" rx="4" ry="2.3" fill="#e98652"/><ellipse cx="138" cy="97" rx="4" ry="2.3" fill="#e98652"/>
+      <path d="M32 49c7-2 9-4 11-11 2 7 4 9 11 11-7 2-9 4-11 11-2-7-4-9-11-11Zm146-11c7-2 9-4 11-11 2 7 4 9 11 11-7 2-9 4-11 11-2-7-4-9-11-11Z" fill="#ffcb65" stroke="#a66a35" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="m22 92 10 3m-7-15 8 6m164 43 8 5m-4-14 11 1" fill="none" stroke="#b77839" stroke-width="2.3" stroke-linecap="round"/>
+      <circle cx="159" cy="26" r="3.4" fill="#eeaf61"/><circle cx="28" cy="125" r="3" fill="#eeaf61"/>
+    </symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm5 5 5 5m0-5-5 5"/></symbol>
+    <symbol id="sound-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.9.4-1.3 1-1.3 1.8m0 3h.01"/></symbol>
+    <symbol id="icon-basket" viewBox="0 0 24 24"><path d="M3 11h18l-2 8q-.3 1-2 1H7q-1.7 0-2-1ZM2 11h20M9 14l.5 3m5.5-3-.5 3"/><path d="M5 11C3.5 4 10 0 12 9c3-8 8-4 7 2" fill="#fffaf0"/></symbol>
+    <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c4 0 6 10 10 10h3m-4-3 4 3-4 3M4 17h3c1.7 0 2.8-1.7 3.8-3.6M16 7h4m-4-3 4 3-4 3"/></symbol>
+    <symbol id="icon-tray" viewBox="0 0 24 24"><path d="M4 8h16l1 10H3L4 8Zm3-3h10M8 13h8"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24"><path d="m9 6-5 5 5 5m-5-5h10a5 5 0 0 1 5 5v2"/></symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24"><path d="M5 11a7 7 0 1 1 1 5m-1-9v4h4"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M6 21V4m0 1c5-4 7 4 13 0v10c-6 4-8-4-13 0"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4m-5-6c0-1-.5-2-1.4-2.9a6 6 0 1 1 8.8 0c-.9.9-1.4 1.9-1.4 2.9H9Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3m-3 4v2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#egg"/></svg></span><span>蛋了个蛋</span></div>
+      <div class="header-actions">
+        <button id="basket" class="quiet-button" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-basket"/></svg>蛋筐<span id="basket-count">0</span></button>
+        <button id="sound" class="quiet-button" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use id="sound-icon" href="#sound-off"/></svg><span>音效</span></button>
+        <button id="help" class="quiet-button" type="button" aria-label="怎么玩"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-help"/></svg><span>怎么玩</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="kicker"><span></span> 早餐时间 <span></span></div>
+        <h1 id="hero-title">蛋了个蛋<span class="title-dot">!</span></h1>
+        <p>叠得满满一桌，凑齐三个就开吃。</p>
+      </div>
+      <svg class="hero-mascot" aria-hidden="true" viewBox="0 0 230 178"><use href="#mascot"/></svg>
+    </section>
+
+    <div class="game-layout">
+      <section class="game-card surface" aria-labelledby="level-title">
+        <div class="game-header">
+          <div><span class="eyebrow">本局菜单</span><h2 id="level-title">早餐入门</h2></div>
+          <span class="counter"><span class="counter-dot"></span>剩余 <strong id="remaining">18</strong> 张</span>
+        </div>
+        <div class="board-frame">
+          <div id="board" class="board" role="group" aria-label="早餐牌堆"></div>
+          <div id="completed" hidden>
+            <img alt="">
+            <strong>两关都通关了！</strong>
+            <button id="view-basket" type="button" class="quiet-button">查看蛋筐</button>
+          </div>
+        </div>
+        <div class="tray-area">
+          <div class="tray-heading">
+            <span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-tray"/></svg> 暂存槽</span>
+            <span id="revive-status" class="power-status">自动复活 ×1</span>
+            <span id="tray-count">0 / 7</span>
+          </div>
+          <div id="tray" class="tray" role="group" aria-label="七格暂存槽"></div>
+        </div>
+        <div id="revive-shelf" class="revive-shelf" hidden>
+          <div class="revive-heading"><strong>已自动复活</strong><small>点牌放回暂存槽</small></div>
+          <div id="removed-tiles" class="removed-tiles" role="group" aria-label="复活移出的牌"></div>
+        </div>
+        <div class="game-footer">
+          <button id="undo" class="quiet-button control" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-undo"/></svg>撤回一步</button>
+          <button id="shuffle" class="quiet-button control" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-shuffle"/></svg><span>洗牌</span><b class="power-count">1</b></button>
+          <button id="restart" class="quiet-button control" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-restart"/></svg>重开本关</button>
+          <button id="next" class="strong-button" type="button" hidden>挑战第二关 →</button>
+        </div>
+        <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="side" aria-label="关卡和规则">
+        <section class="surface level-card" aria-labelledby="levels-title">
+          <div class="aside-heading"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flag"/></svg><h2 id="levels-title">早餐挑战</h2></div>
+          <button id="level-one" class="level-row" type="button" aria-current="step"><span class="level-number">01</span><span class="level-text"><strong>早餐入门</strong><small>先来热热身</small></span><span id="level-one-status" class="level-status">进行中</span></button>
+          <button id="level-two" class="level-row" type="button" disabled><span class="level-number">02</span><span class="level-text"><strong>满桌大考验</strong><small>14 种 · 294 张</small></span><span id="level-two-status" class="level-status" aria-label="未解锁"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#lock"/></svg></span></button>
+          <p id="daily-status" class="daily-status"></p>
+        </section>
+        <section class="surface rules-card" aria-labelledby="rules-title">
+          <div class="aside-heading"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#bulb"/></svg><h2 id="rules-title">开吃指南</h2></div>
+          <ol class="rules">
+            <li><span>1</span>只能拿没有被压住的牌。</li>
+            <li><span>2</span>暂存槽里凑齐 3 张相同牌，自动消除。</li>
+            <li><span>3</span>第一次槽满自动复活，移出左侧 3 张，随时可点回。再次满槽就失败。</li>
+            <li><span>4</span>每局可洗牌、撤回各一次。洗牌只打乱牌堆，消完所有牌即可通关。</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+    <footer class="site-footer"><span></span> 今天的快乐，从一颗蛋开始。 <span></span></footer>
+  </main>
+
+  <dialog id="reward" aria-label="挑战成功" aria-describedby="reward-note">
+    <div class="reward-scene">
+      <strong id="reward-name"></strong>
+      <img class="reward-egg" alt="">
+      <p id="reward-note">今日首通奖励已放入蛋筐</p>
+      <button type="button" id="reward-confirm" autofocus>确定</button>
+    </div>
+  </dialog>
+
+  <dialog id="collection" aria-labelledby="basket-title">
+    <button id="basket-close" class="quiet-button dialog-close" type="button" aria-label="关闭蛋筐"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <h2 id="basket-title">我的蛋筐</h2>
+    <div class="basket-art" aria-hidden="true">
+      <div class="basket-eggs"></div>
+      <svg viewBox="0 0 220 80" fill="none" stroke="#85471f" stroke-width="3" stroke-linejoin="round">
+        <defs>
+          <pattern id="weave" width="36" height="22" patternUnits="userSpaceOnUse">
+            <rect width="36" height="22" fill="#b6682f"/>
+            <path d="M0 5h36M0 16h36" stroke="#e99842" stroke-width="9"/>
+            <path d="M9 0v11m18 0v11" stroke="#ffca6f" stroke-width="13"/>
+          </pattern>
+        </defs>
+        <ellipse cx="110" cy="71" rx="86" ry="7" fill="#e8bb77" stroke="none" opacity=".45"/>
+        <path d="M18 13Q30 68 59 70Q110 76 161 70Q190 68 202 13Z" fill="url(#weave)"/>
+        <path d="M16 4Q110 16 204 4C216 3 217 18 205 19Q110 32 15 19C3 18 4 3 16 4Z" fill="#ffbd56"/>
+        <path d="M18 9Q110 20 202 9" stroke="#ffe19a" stroke-linecap="round"/>
+        <path d="M110 55C86 41 105 33 110 42C115 33 134 41 110 55Z" fill="#ff6544" stroke-width="2"/>
+      </svg>
+    </div>
+    <strong id="basket-contents"></strong>
+    <p id="basket-status"></p>
+    <ul id="basket-gallery" aria-label="已获得的鸡蛋" hidden></ul>
+    <small id="basket-warning" hidden>浏览器无法保存蛋筐，本次奖励仅在当前页面有效。</small>
+    <div class="dialog-actions">
+      <button type="button" id="basket-play" class="strong-button"></button>
+      <button type="button" id="basket-home" class="quiet-button" hidden>回到第一关</button>
+    </div>
+  </dialog>
+
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <button id="dialog-close" class="quiet-button dialog-close" type="button" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <div class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use id="dialog-icon" href="#egg"/></svg></div>
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-copy"></p>
+    <div class="dialog-actions">
+      <button id="dialog-primary" class="strong-button" type="button"></button>
+      <button id="dialog-secondary" class="quiet-button" type="button" hidden></button>
+    </div>
+  </dialog>
+</body>
+</html>

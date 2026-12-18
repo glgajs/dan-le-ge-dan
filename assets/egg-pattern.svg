@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 282 178" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<g id="mini" stroke="#3b281c" stroke-width="2.5">
+<ellipse cx="1" cy="30" rx="29" ry="5" fill="#554c27" opacity=".36" stroke="none"/>
+<path d="M-13 20q-12 11-3 12t10-10M13 20q12 11 3 12T6 22" fill="#ffab30"/>
+<path d="M-27 5C-27-10-13-33 0-33S27-10 27 5C27 35-27 35-27 5" fill="#ffefcf"/>
+<path d="M-20 9q-12 1-11 7t11 2m40-9q12 1 11 7t-11 2" fill="#fff6df"/>
+<path d="M-9 1v3m18-3v3" stroke-width="4"/><path d="M-3 7q3 5 6 0" fill="none" stroke-width="1.8"/>
+<path d="M-17 8h4m26 0h4" stroke="#f6886a" stroke-width="4"/>
+</g>
+<g id="h0"><path fill="#ff6564" d="M-26-9Q-34-35 0-37T26-9Q0-17-26-9"/><path fill="#a1c453" d="M-4-36l-6-7 10 3 8-6-2 9 9 4-12 2-4 6-3-6-11-2Z"/><path d="M-15-23l2 2m12-1v2m13-5l-1 2" stroke="#ffffc6"/></g>
+<g id="h1"><path d="M-20-9L-22-24Q-38-32-27-40Q-23-45-14-42Q-4-56 9-44Q29-50 30-36Q31-27 21-26L20-9Q0-15-20-9" fill="white"/><path d="M-20-18Q0-23 20-18" fill="none"/></g>
+<g id="h2"><path d="M-29-9Q-30-30-14-31Q-8-43 6-36Q22-37 24-24L29-9Q3-16-29-9" fill="#e89635"/><path d="M-14-31l6 12m14-17l1 16m14-8l-3 10" fill="none"/></g>
+<g id="h3"><path d="M-25-14L-30-39-12-28 0-45 13-28 31-38 24-13Q0-21-25-14" fill="#ffd141"/><circle cy="-26" r="4" fill="#ed6666"/></g>
+<g id="h4"><path fill="#759ec9" d="M-30-10Q-26-38 0-38T29-12Z"/><path fill="#86d5ed" d="M-7-14Q38-19 39-8T-7-9Z"/><circle cy="-39" r="4" fill="#ff8654"/></g>
+<g id="h5"><path fill="#8cba63" d="M-24-11Q-28-24-16-31Q-23-51 0-38Q22-52 17-31Q33-22 25-11Z"/><circle cx="-10" cy="-29" r="7" fill="white"/><circle cx="10" cy="-29" r="7" fill="white"/><path d="M-9-28v1m18-1v1" stroke-width="4"/></g>
+</defs>
+<rect width="282" height="178" fill="#e6c985"/>
+<g stroke="#3b281c" stroke-width="2.5">
+<g transform="translate(46 51) rotate(6)">
+<use href="#mini"/>
+<use href="#h0"/>
+</g>
+<g transform="translate(140 52) rotate(-6)">
+<use href="#mini"/>
+<use href="#h5"/>
+</g>
+<g transform="translate(234 49) rotate(9)">
+<use href="#mini"/>
+<use href="#h4"/>
+</g>
+<g transform="translate(0 137) rotate(-8)">
+<use href="#mini"/>
+<use href="#h3"/>
+</g>
+<g transform="translate(94 140) rotate(-7)">
+<use href="#mini"/>
+<use href="#h2"/>
+</g>
+<g transform="translate(188 142) rotate(5)">
+<use href="#mini"/>
+<use href="#h1"/>
+</g>
+<g transform="translate(282 137) rotate(-8)">
+<use href="#mini"/>
+<use href="#h3"/>
+</g>
+</g>
+<rect width="282" height="178" fill="#110f0e" opacity=".838"/>
+</svg>

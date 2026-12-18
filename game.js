@@ -1,0 +1,691 @@
+"use strict";
+
+const foods = [
+  { icon: "egg", name: "荷包蛋" }, { icon: "marinated", name: "切半卤蛋" },
+  { icon: "tea", name: "茶叶蛋" }, { icon: "century", name: "皮蛋" },
+  { icon: "tart", name: "蛋挞" }, { icon: "roll", name: "玉子烧" },
+  { icon: "berry", name: "草莓" }, { icon: "milk", name: "牛奶" },
+  { icon: "avocado", name: "牛油果" }, { icon: "bacon", name: "培根" },
+  { icon: "coffee", name: "咖啡" }, { icon: "toast", name: "黄油吐司" },
+  { icon: "grapes", name: "葡萄" }, { icon: "broccoli", name: "西兰花" },
+];
+const levelNames = ["早餐入门", "满桌大考验"];
+const trayLimit = 7;
+const tileWidth = 64;
+const tileHeight = 66;
+const boardHeights = [285, 648];
+
+// Half steps straddle two neighbours, so the bridges lock adjacent stacks.
+function grid(columns, rows) {
+  return rows.flatMap(row => columns.map(column => [14 + column * 68, 12 + row * 69]));
+}
+
+function positions(level) {
+  if (level === 0) return [
+    [[84, 34], [152, 34], [220, 34], [288, 34], [84, 102], [152, 102], [220, 102], [288, 102], [356, 102], [152, 170], [220, 170], [288, 170]],
+    [[118, 55], [254, 55], [186, 123], [322, 123], [118, 191], [254, 191]],
+  ];
+
+  const layers = [grid([3], [3.5])];
+  const wings = [0, 1, 5, 6];
+  const rows = [0, 1, 2, 3, 4, 5, 6, 7];
+  // A deep centre with offset rows spanning both wings above it.
+  for (let tier = 0; tier < 6; tier++) {
+    layers.push(
+      grid([2.5, 3.5], [2.5, 3.5, 4.5]),
+      grid([2, 3, 4], [2, 3, 4, 5]),
+    );
+  }
+  for (let pair = 0; pair < 2; pair++) {
+    layers.push(
+      grid([0.5, 1.5, 2.5, 3.5, 4.5, 5.5], [2.5, 3.5, 4.5]),
+      grid([0, 1, 2, 3, 4, 5, 6], [2, 3, 4, 5]),
+    );
+  }
+  layers.push(
+    [...grid(wings, rows), ...grid([2.5, 3.5], [0, 1, 2.5, 3.5, 4.5, 6, 7])],
+    [
+      ...grid([0.5, 5.5], [0.5, 2.5, 4.5, 6.5]),
+      ...grid([1.5, 4.5], [0.5, 6.5]),
+      ...grid([3], [0.5, 3.5, 6.5]),
+      ...grid([2, 3, 4], [2, 5]),
+    ],
+    grid([0, 6], [0, 7]),
+  );
+  // The two bottom fans can be peeled only from their inner ends.
+  for (let i = 0; i < 11; i++) {
+    layers[i].push([14 + i * 9, 570], [422 - i * 9, 570]);
+  }
+  return layers;
+}
+
+function randomFrom(seed) {
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 4294967296;
+  };
+}
+
+function challengeDeal(size, random) {
+  if (size % (foods.length * 3) !== 0) throw new Error("Each food needs complete triples");
+  const deck = Array.from({ length: size }, (_, i) => i % foods.length);
+  const counts = foods.map(() => 0);
+  const deal = [];
+  let used = 0;
+  while (deck.length) {
+    // With five singletons, make a pair. With six occupied slots, complete one.
+    const needPair = used === trayLimit - 2 && !counts.includes(2);
+    const candidates = deck.filter(kind => {
+      if (used === trayLimit - 1) return counts[kind] === 2;
+      if (needPair) return counts[kind] === 1;
+      return true;
+    });
+    const kind = candidates[Math.floor(random() * candidates.length)];
+    deck.splice(deck.indexOf(kind), 1);
+    deal.push(kind);
+    counts[kind] = (counts[kind] + 1) % 3;
+    used += counts[kind] === 0 ? -2 : 1;
+  }
+  return deal;
+}
+
+function overlaps(a, b) {
+  return Math.abs(a.x - b.x) < tileWidth && Math.abs(a.y - b.y) < tileHeight;
+}
+
+function isOpen(tile, remaining) {
+  return remaining.has(tile.id) && tile.blockedBy.every((id) => !remaining.has(id));
+}
+
+function createLevel(level) {
+  const tiles = [];
+  for (const [layer, coords] of positions(level).entries()) {
+    for (const [x, y] of coords) tiles.push({ id: tiles.length, x, y, layer, kind: -1, blockedBy: [] });
+  }
+  for (const tile of tiles) {
+    tile.blockedBy = tiles.filter((above) => above.layer > tile.layer && overlaps(tile, above)).map((above) => above.id);
+  }
+
+  // Deal the faces along a legal removal order, so each fixed board has a solution.
+  const random = randomFrom(level === 0 ? 73 : 2);
+  const remaining = new Set(tiles.map((tile) => tile.id));
+  const solution = [];
+  if (level === 0) {
+    for (const id of [12, 14, 15]) {
+      solution.push(id);
+      remaining.delete(id);
+    }
+  }
+  while (remaining.size > 0) {
+    const available = tiles.filter((tile) => isOpen(tile, remaining));
+    const { id } = available[Math.floor(random() * available.length)];
+    solution.push(id);
+    remaining.delete(id);
+  }
+
+  const deal = level === 0
+    ? [0, 0, 0, 3, 4, 5, 3, 5, 4, 4, 3, 5, 1, 2, 1, 2, 1, 2]
+    : challengeDeal(tiles.length, random);
+  solution.forEach((id, index) => { tiles[id].kind = deal[index]; });
+  return { tiles, solution };
+}
+
+function newGame(level) {
+  const { tiles } = createLevel(level);
+  return {
+    level, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
+    status: "playing", snapshot: null, undoUsed: false, shuffleUsed: false, reviveUsed: false,
+  };
+}
+
+function canShuffle(state) {
+  if (state.shuffleUsed || state.status !== "playing") return false;
+  const first = state.tiles[state.remaining.values().next().value];
+  return Boolean(first) && state.tiles.some(tile => tile.kind !== first.kind && state.remaining.has(tile.id));
+}
+
+function shuffleBoard(state, random = Math.random) {
+  if (!canShuffle(state)) return false;
+  const tiles = state.tiles.filter(tile => state.remaining.has(tile.id));
+  const faces = tiles.map(tile => tile.kind);
+  for (let i = faces.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [faces[i], faces[j]] = [faces[j], faces[i]];
+  }
+  // Even with only a few tiles left, make sure a visible face changes.
+  const open = tiles.findIndex(tile => isOpen(tile, state.remaining));
+  if (faces[open] === tiles[open].kind) {
+    const other = faces.findIndex(kind => kind !== faces[open]);
+    [faces[open], faces[other]] = [faces[other], faces[open]];
+  }
+  tiles.forEach((tile, i) => { tile.kind = faces[i]; });
+  state.shuffleUsed = true;
+  return true;
+}
+
+function takeTile(state, id) {
+  const tile = state.tiles[id];
+  const reserved = state.reserve.includes(tile);
+  if (!tile || state.status !== "playing" || (!reserved && !isOpen(tile, state.remaining))) return null;
+
+  if (!state.undoUsed) state.snapshot = { id, tray: [...state.tray], reserve: [...state.reserve] };
+  if (reserved) state.reserve = state.reserve.filter(entry => entry !== tile);
+  else state.remaining.delete(id);
+  const same = state.tray.findLastIndex((entry) => entry.kind === tile.kind);
+  const index = same < 0 ? state.tray.length : same + 1;
+  state.tray.splice(index, 0, tile);
+
+  const matched = state.tray.filter((entry) => entry.kind === tile.kind).length === 3;
+  if (matched) state.tray = state.tray.filter((entry) => entry.kind !== tile.kind);
+  const revived = state.tray.length === trayLimit && !state.reviveUsed;
+  if (revived) {
+    state.reserve = state.tray.splice(0, 3);
+    state.reviveUsed = true;
+    state.snapshot = null;
+  } else if (state.tray.length === trayLimit) {
+    state.status = "lost";
+  } else if (!state.remaining.size && !state.reserve.length && !state.tray.length) {
+    state.status = "won";
+  }
+  return { tile, matched, index, revived };
+}
+
+function undoMove(state) {
+  if (!state.snapshot || state.undoUsed || state.status === "won") return false;
+  state.reserve = state.snapshot.reserve;
+  if (!state.reserve.includes(state.tiles[state.snapshot.id])) state.remaining.add(state.snapshot.id);
+  state.tray = state.snapshot.tray;
+  state.status = "playing";
+  state.snapshot = null;
+  state.undoUsed = true;
+  return true;
+}
+
+function localDay(date = new Date()) {
+  const pad = value => String(value).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+// Each local date has a single slot, even when the game is open in two tabs.
+const rewardPrefix = "eggs:daily:";
+const eggCollection = [
+  { id: "toast-egg", name: "黄油吐司蛋", src: "assets/toast-egg.svg" },
+  { id: "strawberry-egg", name: "草莓奶油蛋", src: "assets/strawberry-egg.svg" },
+  { id: "matcha-egg", name: "抹茶团子蛋", src: "assets/matcha-egg.svg" },
+  { id: "captain-egg", name: "海盐船长蛋", src: "assets/captain-egg.svg" },
+  { id: "pumpkin-egg", name: "南瓜巫师蛋", src: "assets/pumpkin-egg.svg" },
+  { id: "bee-egg", name: "蜂蜜蜜蜂蛋", src: "assets/bee-egg.svg" },
+  { id: "panda-egg", name: "竹叶熊猫蛋", src: "assets/panda-egg.svg" },
+  { id: "melon-egg", name: "冰镇西瓜蛋", src: "assets/melon-egg.svg" },
+  { id: "space-egg", name: "星际探险蛋", src: "assets/space-egg.svg" },
+  { id: "cat-egg", name: "橘猫布丁蛋", src: "assets/cat-egg.svg" },
+  { id: "king-egg", name: "皇冠国王蛋", src: "assets/king-egg.svg" },
+  { id: "croissant-egg", name: "黄油可颂蛋", src: "assets/croissant-egg.svg" },
+  { id: "sundae-egg", name: "樱桃雪糕蛋", src: "assets/sundae-egg.svg" },
+  { id: "sushi-egg", name: "鲜虾寿司蛋", src: "assets/sushi-egg.svg" },
+  { id: "boba-egg", name: "珍珠奶茶蛋", src: "assets/boba-egg.svg" },
+  { id: "dumpling-egg", name: "小笼包蛋", src: "assets/dumpling-egg.svg" },
+  { id: "bunny-egg", name: "桃桃兔耳蛋", src: "assets/bunny-egg.svg" },
+  { id: "dino-egg", name: "薄荷恐龙蛋", src: "assets/dino-egg.svg" },
+  { id: "lion-egg", name: "奶糖狮子蛋", src: "assets/lion-egg.svg" },
+  { id: "shark-egg", name: "浪花鲨鱼蛋", src: "assets/shark-egg.svg" },
+  { id: "mushroom-egg", name: "红伞蘑菇蛋", src: "assets/mushroom-egg.svg" },
+  { id: "frog-egg", name: "雨天青蛙蛋", src: "assets/frog-egg.svg" },
+  { id: "sunflower-egg", name: "向日葵蛋", src: "assets/sunflower-egg.svg" },
+  { id: "rainbow-egg", name: "彩虹云朵蛋", src: "assets/rainbow-egg.svg" },
+  { id: "snowman-egg", name: "围巾雪人蛋", src: "assets/snowman-egg.svg" },
+  { id: "moon-egg", name: "月亮晚安蛋", src: "assets/moon-egg.svg" },
+  { id: "liondance-egg", name: "醒狮贺岁蛋", src: "assets/liondance-egg.svg" },
+  { id: "fox-egg", name: "赤狐忍者蛋", src: "assets/fox-egg.svg" },
+  { id: "aviator-egg", name: "飞行员蛋", src: "assets/aviator-egg.svg" },
+  { id: "pirate-egg", name: "独眼海盗蛋", src: "assets/pirate-egg.svg" },
+  { id: "mermaid-egg", name: "珍珠人鱼蛋", src: "assets/mermaid-egg.svg" },
+  { id: "pancake-egg", name: "蓝莓松饼蛋", src: "assets/pancake-egg.svg" },
+  { id: "popcorn-egg", name: "爆米花蛋", src: "assets/popcorn-egg.svg" },
+  { id: "donut-egg", name: "巧克力甜甜圈蛋", src: "assets/donut-egg.svg" },
+  { id: "pizza-egg", name: "芝士披萨蛋", src: "assets/pizza-egg.svg" },
+  { id: "ramen-egg", name: "豚骨拉面蛋", src: "assets/ramen-egg.svg" },
+  { id: "pineapple-egg", name: "菠萝摇滚蛋", src: "assets/pineapple-egg.svg" },
+  { id: "grape-egg", name: "葡萄气泡蛋", src: "assets/grape-egg.svg" },
+  { id: "avocado-egg", name: "牛油果蛋", src: "assets/avocado-egg.svg" },
+  { id: "peach-egg", name: "蜜桃花瓣蛋", src: "assets/peach-egg.svg" },
+  { id: "soda-egg", name: "柠檬苏打蛋", src: "assets/soda-egg.svg" },
+  { id: "crab-egg", name: "横行螃蟹蛋", src: "assets/crab-egg.svg" },
+  { id: "whale-egg", name: "喷水鲸鱼蛋", src: "assets/whale-egg.svg" },
+  { id: "octopus-egg", name: "章鱼丸子蛋", src: "assets/octopus-egg.svg" },
+  { id: "clownfish-egg", name: "小丑鱼蛋", src: "assets/clownfish-egg.svg" },
+  { id: "turtle-egg", name: "海龟潜水蛋", src: "assets/turtle-egg.svg" },
+  { id: "koala-egg", name: "桉叶考拉蛋", src: "assets/koala-egg.svg" },
+  { id: "deer-egg", name: "森林小鹿蛋", src: "assets/deer-egg.svg" },
+  { id: "penguin-egg", name: "极地企鹅蛋", src: "assets/penguin-egg.svg" },
+  { id: "ladybug-egg", name: "瓢虫小飞蛋", src: "assets/ladybug-egg.svg" },
+  { id: "duck-egg", name: "泡泡小鸭蛋", src: "assets/duck-egg.svg" },
+  { id: "detective-egg", name: "格纹侦探蛋", src: "assets/detective-egg.svg" },
+  { id: "chef-egg", name: "星级大厨蛋", src: "assets/chef-egg.svg" },
+  { id: "painter-egg", name: "贝雷画家蛋", src: "assets/painter-egg.svg" },
+  { id: "gardener-egg", name: "花园园丁蛋", src: "assets/gardener-egg.svg" },
+  { id: "music-egg", name: "耳机乐手蛋", src: "assets/music-egg.svg" },
+  { id: "dragon-egg", name: "祥龙腾云蛋", src: "assets/dragon-egg.svg" },
+  { id: "ingot-egg", name: "招财元宝蛋", src: "assets/ingot-egg.svg" },
+  { id: "zongzi-egg", name: "端午粽子蛋", src: "assets/zongzi-egg.svg" },
+  { id: "mooncake-egg", name: "桂花月饼蛋", src: "assets/mooncake-egg.svg" },
+  { id: "lantern-egg", name: "团圆灯笼蛋", src: "assets/lantern-egg.svg" },
+];
+
+function drawDailyEgg(days, today) {
+  if (days.has(today)) return null;
+  const owned = new Set(days.values());
+  const pool = eggCollection.filter(egg => !owned.has(egg));
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+}
+
+function readBasket() {
+  const days = new Map();
+  const owned = new Set();
+  for (const key of Object.keys(localStorage).sort()) {
+    if (!key.startsWith(rewardPrefix)) continue;
+    const day = key.slice(rewardPrefix.length);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+    const id = localStorage.getItem(key);
+    const egg = eggCollection.find(item => item.id === id);
+    if (!egg) continue;
+    // Earlier builds recorded toast for every win. Credit those dates in
+    // order without modifying the original saves.
+    const prize = owned.has(egg) ? eggCollection.find(item => !owned.has(item)) : egg;
+    if (!prize) break;
+    days.set(day, prize);
+    owned.add(prize);
+  }
+  return days;
+}
+
+function startApp() {
+  const $ = (id) => document.getElementById(id);
+  const board = $("board");
+  const tray = $("tray");
+  const reserve = $("removed-tiles");
+  const shuffle = $("shuffle");
+  const dialog = $("dialog");
+  const reward = $("reward");
+  const collection = $("collection");
+  const basketEggs = collection.querySelector(".basket-eggs");
+  let days = new Map();
+  let temporary = false;
+  const levelButtons = [$("level-one"), $("level-two")];
+  const levelStatuses = [$("level-one-status"), $("level-two-status")];
+  const cleared = [false, false];
+  const ns = "http://www.w3.org/2000/svg";
+  const slots = [];
+  let state;
+  let buttons;
+  let primaryAction;
+  let secondaryAction;
+  let audioContext;
+  let sound = false;
+  try { sound = localStorage.getItem("eggs-sound") === "on"; } catch {}
+
+  function paintBasket() {
+    const today = days.get(localDay());
+    const complete = days.size === eggCollection.length;
+    const entries = [...days].sort(([a], [b]) => b.localeCompare(a));
+    $("basket-count").textContent = days.size;
+    $("daily-status").textContent = complete ? "全套鸡蛋已集齐！" :
+      today ? `今日已获得「${today.name}」` : "每日首通第二关，随机获得 1 枚新蛋";
+    $("basket-contents").textContent = `${complete ? "已集齐" : "已收集"} ${days.size} / ${eggCollection.length}`;
+    $("basket-status").textContent = complete ? "全套到齐，满满一筐！" :
+      today ? `今日获得「${today.name}」，明天再来吧！` : "每天首次通关第二关，随机获得一枚未收集的蛋。";
+    $("basket-warning").hidden = !temporary;
+    $("completed").querySelector("img").src = (today ?? entries[0]?.[1] ?? eggCollection[0]).src;
+    basketEggs.replaceChildren();
+    const gallery = $("basket-gallery");
+    gallery.hidden = !days.size;
+    gallery.replaceChildren();
+    entries.forEach(([day, egg], index) => {
+      const image = new Image();
+      image.alt = "";
+      image.src = egg.src;
+      if (index < 3) basketEggs.append(image.cloneNode());
+      const card = document.createElement("li");
+      const name = document.createElement("strong");
+      name.textContent = egg.name;
+      const date = document.createElement("time");
+      date.dateTime = day;
+      date.textContent = day;
+      card.append(image, name, date);
+      gallery.append(card);
+    });
+  }
+
+  function loadBasket() {
+    if (!temporary) {
+      try { days = readBasket(); } catch { temporary = true; }
+    }
+  }
+
+  function syncBasket() {
+    loadBasket();
+    paintBasket();
+  }
+
+  function awardDailyEgg(today) {
+    loadBasket();
+    const egg = drawDailyEgg(days, today);
+    if (!egg) {
+      paintBasket();
+      return false;
+    }
+    if (!temporary) {
+      try { localStorage.setItem(rewardPrefix + today, egg.id); }
+      catch { temporary = true; }
+    }
+    days.set(today, egg);
+    paintBasket();
+    reward.querySelector(".reward-egg").src = egg.src;
+    $("reward-name").textContent = egg.name;
+    $("reward-name").classList.toggle("long-name", egg.name.length > 6);
+    reward.setAttribute("aria-label", `挑战成功！获得${egg.name}`);
+    $("reward-note").textContent = temporary ? "已放入蛋筐，仅当前页面有效" :
+      days.size === eggCollection.length ? "恭喜你，已集齐全套鸡蛋！" : `已放入蛋筐 · ${days.size} / ${eggCollection.length}`;
+    return true;
+  }
+
+  function openBasket() {
+    syncBasket();
+    const completed = state.level === 1 && state.status === "won";
+    $("basket-play").textContent = completed ? "再挑战一次" : "返回游戏";
+    $("basket-home").hidden = !completed;
+    collection.showModal();
+    collection.scrollTop = 0;
+    $("basket-gallery").scrollTop = 0;
+    $("basket-play").focus({ preventScroll: true });
+  }
+
+  function graphic(symbol, box) {
+    const svg = document.createElementNS(ns, "svg");
+    const use = document.createElementNS(ns, "use");
+    svg.setAttribute("viewBox", box);
+    svg.setAttribute("aria-hidden", "true");
+    use.setAttribute("href", `#${symbol}`);
+    svg.append(use);
+    return svg;
+  }
+
+  function soundSetting() {
+    $("sound").setAttribute("aria-pressed", String(sound));
+    $("sound").setAttribute("aria-label", sound ? "关闭音效" : "开启音效");
+    $("sound-icon").setAttribute("href", sound ? "#sound-on" : "#sound-off");
+  }
+
+  function playTone(kind) {
+    if (!sound || !window.AudioContext) return;
+    try {
+      audioContext ??= new AudioContext();
+      if (audioContext.state === "suspended") void audioContext.resume().catch(() => {});
+      const notes = { pick: [390], match: [523, 659, 784], win: [523, 659, 784, 1047], lost: [280, 196], undo: [440, 330], shuffle: [330, 440, 390], revive: [392, 523, 784] }[kind];
+      notes.forEach((note, i) => {
+        const start = audioContext.currentTime + i * .085;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = "sine";
+        osc.frequency.value = note;
+        gain.gain.setValueAtTime(.001, start);
+        gain.gain.exponentialRampToValueAtTime(.12, start + .015);
+        gain.gain.exponentialRampToValueAtTime(.001, start + .17);
+        osc.connect(gain).connect(audioContext.destination);
+        osc.start(start);
+        osc.stop(start + .18);
+      });
+    } catch {}
+  }
+
+  function paintLevels() {
+    levelButtons.forEach((button, level) => {
+      if (state.level === level) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+      const status = levelStatuses[level];
+      if (level === 1 && !cleared[0]) {
+        button.disabled = true;
+        status.setAttribute("aria-label", "未解锁");
+        status.replaceChildren(graphic("lock", "0 0 24 24"));
+      } else {
+        button.disabled = false;
+        status.removeAttribute("aria-label");
+        status.textContent = state.level === level && state.status === "playing" ? "进行中" : cleared[level] ? "已通关" : "可挑战";
+      }
+    });
+  }
+
+  function setFace(button, tile) {
+    const food = foods[tile.kind];
+    button.setAttribute("aria-label", food.name);
+    button.replaceChildren(graphic(food.icon, "0 0 64 64"));
+  }
+
+  function paintReserve() {
+    $("revive-shelf").hidden = !state.reserve.length;
+    $("revive-status").textContent = state.reviveUsed ? "复活已用" : "自动复活 ×1";
+    $("revive-status").classList.toggle("spent", state.reviveUsed);
+    const key = state.reserve.map(tile => tile.id).join(",");
+    if (reserve.dataset.ids !== key) {
+      reserve.dataset.ids = key;
+      reserve.replaceChildren(...state.reserve.map(tile => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tray-tile";
+        button.dataset.id = tile.id;
+        setFace(button, tile);
+        return button;
+      }));
+    }
+    for (const button of reserve.children) button.disabled = state.status !== "playing";
+  }
+
+  function refresh(move = null) {
+    for (const tile of state.tiles) {
+      const button = buttons[tile.id];
+      button.hidden = !state.remaining.has(tile.id);
+      button.disabled = state.status !== "playing" || !isOpen(tile, state.remaining);
+    }
+    slots.forEach((slot, i) => {
+      const tile = state.tray[i];
+      const food = tile && foods[tile.kind];
+      slot.classList.remove("match");
+      slot.setAttribute("aria-label", food ? food.name : "空格");
+      if (slot.dataset.tile !== String(tile?.id ?? "")) {
+        slot.replaceChildren();
+        slot.dataset.tile = tile?.id ?? "";
+        if (food) {
+          const face = document.createElement("span");
+          face.className = "tray-tile" + (move?.tile === tile ? " new" : "");
+          face.append(graphic(food.icon, "0 0 64 64"));
+          slot.append(face);
+        }
+      }
+      if (move?.matched && i >= move.index - 2 && i <= move.index) requestAnimationFrame(() => slot.classList.add("match"));
+    });
+
+    paintReserve();
+    shuffle.disabled = !canShuffle(state);
+    shuffle.querySelector(".power-count").textContent = state.shuffleUsed ? "0" : "1";
+    $("remaining").textContent = state.remaining.size + state.reserve.length;
+    $("tray-count").textContent = `${state.tray.length} / ${trayLimit}`;
+    tray.dataset.pressure = state.tray.length >= 6 ? "high" : "normal";
+    $("undo").disabled = !state.snapshot || state.undoUsed || state.status === "won";
+    $("undo").textContent = state.undoUsed ? "撤回已用" : "撤回一步";
+    $("undo").prepend(graphic("icon-undo", "0 0 24 24"));
+    $("next").hidden = !(state.status === "won" && state.level === 0);
+    $("completed").hidden = !(state.status === "won" && state.level === 1);
+    paintLevels();
+  }
+
+  function focusTile() {
+    const next = buttons.find(button => !button.hidden && !button.disabled) ?? reserve.firstElementChild;
+    next?.focus({ preventScroll: true });
+  }
+
+  function setLevel(level, moveFocus = false) {
+    state = newGame(level);
+    board.classList.remove("shuffled");
+    const boardHeight = boardHeights[level];
+    document.body.classList.toggle("challenge", level === 1);
+    board.style.aspectRatio = `500 / ${boardHeight}`;
+    $("level-title").textContent = levelNames[level];
+    buttons = state.tiles.map((tile) => {
+      const button = document.createElement("button");
+      button.className = "tile";
+      button.type = "button";
+      setFace(button, tile);
+      button.dataset.id = tile.id;
+      button.style.setProperty("--x", `${tile.x / 5}%`);
+      button.style.setProperty("--y", `${tile.y / boardHeight * 100}%`);
+      button.style.setProperty("--z", tile.layer + 1);
+      return button;
+    });
+    board.replaceChildren(...buttons);
+    refresh();
+    $("announcement").textContent = `${levelNames[level]}，共 ${state.remaining.size} 张牌。`;
+    if (moveFocus) focusTile();
+  }
+
+  function showDialog({ title, copy, icon = "egg", primary, onPrimary, secondary, onSecondary }) {
+    $("dialog-title").textContent = title;
+    $("dialog-copy").textContent = copy;
+    $("dialog-icon").setAttribute("href", `#${icon}`);
+    $("dialog-primary").textContent = primary;
+    $("dialog-secondary").hidden = !secondary;
+    $("dialog-secondary").textContent = secondary ?? "";
+    primaryAction = onPrimary;
+    secondaryAction = onSecondary;
+    if (!dialog.open) dialog.showModal();
+    $("dialog-primary").focus();
+  }
+
+  function undo() {
+    const id = state.snapshot?.id;
+    if (!undoMove(state)) return;
+    refresh();
+    playTone("undo");
+    $("announcement").textContent = "已撤回上一步。";
+    const restored = state.remaining.has(id) ? buttons[id] : reserve.querySelector(`[data-id="${id}"]`);
+    restored.focus({ preventScroll: true });
+  }
+
+  async function finish() {
+    if (state.status === "won") {
+      playTone("win");
+      if (state.level === 0) {
+        showDialog({ title: "第一关通关！", copy: "热身完毕，下一桌的牌叠得更高。", primary: "挑战第二关 →", onPrimary: () => setLevel(1, true), secondary: "再玩一次", onSecondary: () => setLevel(0, true) });
+        return;
+      }
+      const today = localDay();
+      const wonGame = state;
+      // Serialize draws from multiple tabs where Web Locks are supported.
+      const awarded = navigator.locks
+        ? await navigator.locks.request("eggs:draw", () => awardDailyEgg(today)).catch(() => awardDailyEgg(today))
+        : awardDailyEgg(today);
+      if (state !== wonGame) return;
+      if (awarded) reward.showModal();
+      else showDialog({
+        title: "两关都通关了！",
+        copy: days.size === eggCollection.length ? "全套鸡蛋已集齐，可以去蛋筐查看收藏。" : "今日首通奖励已放入蛋筐，明天再来领新蛋吧！",
+        icon: "tart", primary: "再挑战一次", onPrimary: () => setLevel(1, true),
+        secondary: "查看蛋筐", onSecondary: openBasket,
+      });
+    } else {
+      playTone("lost");
+      const canUndo = Boolean(state.snapshot && !state.undoUsed);
+      showDialog({ title: "暂存槽满啦", copy: `本局复活已用，还差 ${state.remaining.size + state.reserve.length + state.tray.length} 张牌清桌。`, icon: "tea", primary: "重开本关", onPrimary: () => setLevel(state.level, true), secondary: canUndo ? "撤回最后一步" : null, onSecondary: undo });
+    }
+  }
+
+  for (let i = 0; i < trayLimit; i++) {
+    const slot = document.createElement("div");
+    slot.className = "tray-slot";
+    slot.setAttribute("role", "img");
+    slot.dataset.tile = "";
+    slots.push(slot);
+    tray.append(slot);
+  }
+
+  function pick(event) {
+    const button = event.target.closest("button[data-id]");
+    if (!button || button.disabled || button.hidden) return;
+    const move = takeTile(state, Number(button.dataset.id));
+    if (!move) return;
+    if (state.status === "won") cleared[state.level] = true;
+    refresh(move);
+    $("announcement").textContent = move.revived ? "已自动复活，左侧三张牌移到下方，暂存槽还剩三格。" :
+      move.matched ? `消除了三张${foods[move.tile.kind].name}。` : `暂存槽已用 ${state.tray.length} 格。`;
+    if (state.status !== "playing") finish();
+    else {
+      playTone(move.revived ? "revive" : move.matched ? "match" : "pick");
+      if (event.detail === 0) focusTile();
+    }
+  }
+
+  board.addEventListener("click", pick);
+  reserve.addEventListener("click", pick);
+  shuffle.addEventListener("click", () => {
+    if (!shuffleBoard(state)) return;
+    for (const id of state.remaining) setFace(buttons[id], state.tiles[id]);
+    board.classList.add("shuffled");
+    refresh();
+    playTone("shuffle");
+    $("announcement").textContent = "已打乱剩余牌堆。";
+    focusTile();
+  });
+
+  $("basket").addEventListener("click", openBasket);
+  $("view-basket").addEventListener("click", openBasket);
+  $("basket-close").addEventListener("click", () => collection.close());
+  $("basket-play").addEventListener("click", () => {
+    collection.close();
+    if (state.level === 1 && state.status === "won") setLevel(1, true);
+  });
+  $("basket-home").addEventListener("click", () => {
+    collection.close();
+    setLevel(0, true);
+  });
+  $("reward-confirm").addEventListener("click", () => {
+    reward.close();
+    openBasket();
+  });
+  window.addEventListener("storage", event => {
+    if (!event.key || event.key.startsWith(rewardPrefix)) syncBasket();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncBasket();
+  });
+  function scheduleMidnight() {
+    const midnight = new Date();
+    midnight.setHours(24, 0, 0, 0);
+    setTimeout(() => {
+      syncBasket();
+      scheduleMidnight();
+    }, midnight.getTime() - Date.now());
+  }
+  syncBasket();
+  scheduleMidnight();
+  $("undo").addEventListener("click", undo);
+  $("restart").addEventListener("click", () => setLevel(state.level, true));
+  $("next").addEventListener("click", () => setLevel(1, true));
+  levelButtons.forEach((button, level) => button.addEventListener("click", () => { if (state.level !== level) setLevel(level, true); }));
+  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "点击没被压住的牌，凑齐 3 张相同牌自动消除。每局可洗牌、撤回各一次。首次满槽会自动复活，把左侧 3 张移到槽下，点一下就能放回。再次满槽就失败，消完所有牌即可通关。", primary: "开吃！" }));
+  $("sound").addEventListener("click", () => {
+    sound = !sound;
+    try { localStorage.setItem("eggs-sound", sound ? "on" : "off"); } catch {}
+    soundSetting();
+    if (sound) playTone("pick");
+  });
+  $("dialog-close").addEventListener("click", () => dialog.close());
+  $("dialog-primary").addEventListener("click", () => { dialog.close(); primaryAction?.(); });
+  $("dialog-secondary").addEventListener("click", () => { dialog.close(); secondaryAction?.(); });
+  dialog.addEventListener("close", () => {
+    if (document.activeElement === document.body) (state.status === "won" && state.level === 0 ? $("next") : $("restart")).focus({ preventScroll: true });
+  });
+  soundSetting();
+  setLevel(0);
+}
+
+if (typeof document !== "undefined") startApp();
+if (typeof module !== "undefined") module.exports = { createLevel, isOpen, newGame, takeTile, undoMove, shuffleBoard };

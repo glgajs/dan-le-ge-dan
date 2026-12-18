@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-126 -163 252 278" stroke-linejoin="round" stroke-linecap="round"><defs><radialGradient id="shell" cx=".38" cy=".3" r=".68"><stop stop-color="white"/><stop offset=".74" stop-color="#fff9ea"/><stop offset=".93" stop-color="#ffe9bb"/><stop offset="1" stop-color="#ffc269"/></radialGradient></defs>
+<g transform="rotate(2)" stroke="#4b271b" stroke-width="5.4">
+
+<path d="M-39 66Q-84 56-77 81Q-70 101-43 89L-24 79M40 66Q81 47 77 74Q74 91 48 86L28 79" fill="#ed4232"/>
+<path d="M-69 71q2-5 13-3m120-3q4-1 6 3" stroke="#fff5be" stroke-width="4"/>
+<path d="M-78 19C-78-22-39-95 0-95S78-22 78 19C78 61 49 83 0 83S-78 61-78 19Z" fill="url(#shell)"/>
+<path d="M-76 34Q0 57 76 34C66 100-66 100-76 34Z" fill="#ed4232"/>
+<circle cx="0" cy="52" r="20" fill="#ffcc42" stroke-width="4"/><path d="M-6 46H6V58H-6Z" fill="#d84a24" stroke-width="3"/>
+<path d="M-76 9Q-52 4-45 26Q-46 43-71 30M76 9Q52 4 45 26Q46 43 71 30" fill="url(#shell)" stroke-width="5"/>
+<g fill="#ffad92" stroke="none"><ellipse cx="-48" cy="9" rx="12" ry="8"/><ellipse cx="47" cy="9" rx="12" ry="8"/></g>
+<path d="M-54 10l3-4m4 5l3-4m86 3l3-4m4 5l3-4" stroke="#f37968" stroke-width="2.2"/>
+<path d="M-42-2Q-33-20-22-4" fill="none" stroke-width="6"/>
+<g transform="scale(-1 1)"><path d="M-42-2Q-33-20-22-4" fill="none" stroke-width="6"/></g>
+<path d="M-15 4Q-1 9 14 4C12 35-12 35-15 4" fill="#712c25" stroke-width="4"/><path d="M-9 17Q-2 10 9 16Q0 31-9 17" stroke="none" fill="#ff8267"/>
+<path d="M-86-107Q0-79 86-107L63-48Q0-15-63-48Z" fill="#ed9e0e" stroke-width="5"/><circle cx="0" cy="-95" r="44" fill="#ffdf45" stroke-width="4"/><path d="M-27-111Q-17-126 0-126" fill="none" stroke="#fff8b3" stroke-width="8"/><path d="M-84-105Q0-38 84-105L60-47Q0-14-60-47Z" fill="#ffc331" stroke-width="5"/><path d="M-40-68Q0-49 40-68" fill="none" stroke="#fff4ad" stroke-width="7"/><circle cx="-86" cy="-130" r="6" fill="#ffc343" stroke-width="3"/><g transform="scale(-1 1)"><circle cx="-86" cy="-130" r="6" fill="#ffc343" stroke-width="3"/></g>
+</g>
+</svg>
