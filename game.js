@@ -9,6 +9,19 @@ const foods = [
   { icon: "coffee", name: "咖啡" }, { icon: "toast", name: "黄油吐司" },
   { icon: "grapes", name: "葡萄" }, { icon: "broccoli", name: "西兰花" },
 ];
+const household = [
+  { icon: "home-roll", name: "海苔卷" }, { icon: "home-oil", name: "食用油" },
+  { icon: "home-bowl", name: "汤碗" }, { icon: "home-skewer", name: "鸡蛋串" },
+  { icon: "home-towel", name: "毛巾" }, { icon: "home-spice", name: "八角" },
+  { icon: "home-coconut", name: "椰青" }, { icon: "home-washer", name: "洗衣机" },
+  { icon: "home-thimble", name: "顶针" }, { icon: "home-bag", name: "垃圾袋" },
+  { icon: "home-sausage", name: "烤肠" }, { icon: "home-detergent", name: "洗衣液" },
+  { icon: "home-basket", name: "洗衣篮" }, { icon: "home-soap", name: "香皂" },
+];
+const layouts = [
+  { name: "早餐牌桌", faces: foods, seed: 2 },
+  { name: "家务日常", faces: household, seed: 26 },
+];
 const levelNames = ["早餐入门", "满桌大考验"];
 const trayLimit = 7;
 const tileWidth = 64;
@@ -20,11 +33,50 @@ function grid(columns, rows) {
   return rows.flatMap(row => columns.map(column => [14 + column * 68, 12 + row * 69]));
 }
 
-function positions(level) {
+function addBottomFans(layers) {
+  for (let i = 0; i < 11; i++) {
+    layers[i].push([14 + i * 9, 570], [422 - i * 9, 570]);
+  }
+  return layers;
+}
+
+function householdPositions() {
+  const layers = [];
+  // The upper block alternates full and half steps beneath the seven exposed caps.
+  for (let tier = 0; tier < 7; tier++) {
+    layers.push(
+      grid([1, 2, 3, 4, 5], [1, 2, 3]),
+      grid([1.5, 2.5, 3.5, 4.5], [1.5, 2.5]),
+    );
+  }
+  layers.push(
+    grid([0, 1, 2, 3, 4, 5, 6], [0, 4]),
+    grid([0.5, 1.5, 2.5, 3.5, 4.5, 5.5], [0.5, 1.5, 2.5, 3.5]),
+    grid([1.5, 4.5], [2.5]),
+    [...grid([1, 5], [1, 3]), ...grid([2, 4], [2]), ...grid([3], [3])],
+  );
+  // Two lower wings meet at a stepped point between the fans.
+  const sides = [0, 1, 2, 4, 5, 6];
+  layers[0].push(...grid([0.5, 5.5], [5.5]));
+  for (const i of [1, 7, 13]) {
+    layers[i].push(...grid(sides, [5]));
+    const bridge = i === 13 ? [0, 1, 2.5, 3.5, 5, 6] : [0, 2.5, 3.5, 6];
+    layers[i + 1].push(...grid(bridge, [5.5]));
+    layers[i + 2].push(...grid(sides, [6]));
+    layers[i + 3].push(...grid([2.5, 3.5], [6.5]));
+    layers[i + 4].push(...grid([3], [7]));
+    const tip = layers[i + 5] ??= [];
+    tip.push(...grid([3], [7.5]));
+  }
+  return addBottomFans(layers);
+}
+
+function positions(level, variant = 0) {
   if (level === 0) return [
     [[84, 34], [152, 34], [220, 34], [288, 34], [84, 102], [152, 102], [220, 102], [288, 102], [356, 102], [152, 170], [220, 170], [288, 170]],
     [[118, 55], [254, 55], [186, 123], [322, 123], [118, 191], [254, 191]],
   ];
+  if (variant === 1) return householdPositions();
 
   const layers = [grid([3], [3.5])];
   const wings = [0, 1, 5, 6];
@@ -52,11 +104,7 @@ function positions(level) {
     ],
     grid([0, 6], [0, 7]),
   );
-  // The two bottom fans can be peeled only from their inner ends.
-  for (let i = 0; i < 11; i++) {
-    layers[i].push([14 + i * 9, 570], [422 - i * 9, 570]);
-  }
-  return layers;
+  return addBottomFans(layers);
 }
 
 function randomFrom(seed) {
@@ -66,10 +114,10 @@ function randomFrom(seed) {
   };
 }
 
-function challengeDeal(size, random) {
-  if (size % (foods.length * 3) !== 0) throw new Error("Each food needs complete triples");
-  const deck = Array.from({ length: size }, (_, i) => i % foods.length);
-  const counts = foods.map(() => 0);
+function challengeDeal(size, random, faceCount = foods.length) {
+  if (size % (faceCount * 3) !== 0) throw new Error("Each face needs complete triples");
+  const deck = Array.from({ length: size }, (_, i) => i % faceCount);
+  const counts = Array(faceCount).fill(0);
   const deal = [];
   let used = 0;
   while (deck.length) {
@@ -97,9 +145,9 @@ function isOpen(tile, remaining) {
   return remaining.has(tile.id) && tile.blockedBy.every((id) => !remaining.has(id));
 }
 
-function createLevel(level) {
+function createLevel(level, variant = 0) {
   const tiles = [];
-  for (const [layer, coords] of positions(level).entries()) {
+  for (const [layer, coords] of positions(level, variant).entries()) {
     for (const [x, y] of coords) tiles.push({ id: tiles.length, x, y, layer, kind: -1, blockedBy: [] });
   }
   for (const tile of tiles) {
@@ -107,7 +155,7 @@ function createLevel(level) {
   }
 
   // Deal the faces along a legal removal order, so each fixed board has a solution.
-  const random = randomFrom(level === 0 ? 73 : 2);
+  const random = randomFrom(level === 0 ? 73 : layouts[variant].seed);
   const remaining = new Set(tiles.map((tile) => tile.id));
   const solution = [];
   if (level === 0) {
@@ -125,15 +173,15 @@ function createLevel(level) {
 
   const deal = level === 0
     ? [0, 0, 0, 3, 4, 5, 3, 5, 4, 4, 3, 5, 1, 2, 1, 2, 1, 2]
-    : challengeDeal(tiles.length, random);
+    : challengeDeal(tiles.length, random, layouts[variant].faces.length);
   solution.forEach((id, index) => { tiles[id].kind = deal[index]; });
   return { tiles, solution };
 }
 
-function newGame(level) {
-  const { tiles } = createLevel(level);
+function newGame(level, variant = level === 1 ? Math.floor(Math.random() * layouts.length) : 0) {
+  const { tiles } = createLevel(level, variant);
   return {
-    level, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
+    level, variant, faces: layouts[variant].faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
     status: "playing", snapshot: null, undoUsed: false, shuffleUsed: false, reviveUsed: false,
   };
 }
@@ -473,7 +521,7 @@ function startApp() {
   }
 
   function setFace(button, tile) {
-    const food = foods[tile.kind];
+    const food = state.faces[tile.kind];
     button.setAttribute("aria-label", food.name);
     button.replaceChildren(graphic(food.icon, "0 0 64 64"));
   }
@@ -518,7 +566,7 @@ function startApp() {
   function paintTray(tiles) {
     slots.forEach((slot, i) => {
       const tile = tiles[i];
-      const food = tile && foods[tile.kind];
+      const food = tile && state.faces[tile.kind];
       slot.setAttribute("aria-label", food ? food.name : "空格");
       if (slot.dataset.tile !== String(tile?.id ?? "")) {
         slot.replaceChildren();
@@ -543,12 +591,12 @@ function startApp() {
   }
 
   window.render_game_to_text = () => JSON.stringify({
-    level: state.level + 1, status: state.status, sound,
+    level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
     tray: slots.map(slot => slot.getAttribute("aria-label")),
-    matching: Boolean(pendingMatch), reserve: state.reserve.map(tile => foods[tile.kind].name),
+    matching: Boolean(pendingMatch), reserve: state.reserve.map(tile => state.faces[tile.kind].name),
     remaining: state.remaining.size, collected: days.size, total: eggCollection.length,
     coordinates: "board origin top left, x right, y down",
-    available: state.tiles.filter(t => isOpen(t, state.remaining)).map(t => [t.id, foods[t.kind].name, t.x, t.y]),
+    available: state.tiles.filter(t => isOpen(t, state.remaining)).map(t => [t.id, state.faces[t.kind].name, t.x, t.y]),
   });
 
   // Keep accepting quick taps while a triple lands. Only its visual update
@@ -612,6 +660,9 @@ function startApp() {
     board.classList.remove("shuffled");
     const boardHeight = boardHeights[level];
     document.body.classList.toggle("challenge", level === 1);
+    const layout = layouts[state.variant];
+    $("layout-name").textContent = level === 1 ? `第二关 · ${layout.name}` : "本局菜单";
+    board.setAttribute("aria-label", layout.name + "牌堆");
     board.style.aspectRatio = `500 / ${boardHeight}`;
     $("level-title").textContent = levelNames[level];
     buttons = state.tiles.map((tile) => {
@@ -628,7 +679,7 @@ function startApp() {
     board.replaceChildren(...buttons);
     resetTray();
     refresh();
-    $("announcement").textContent = `${levelNames[level]}，共 ${state.remaining.size} 张牌。`;
+    $("announcement").textContent = `${levelNames[level]}，${layout.name}，共 ${state.remaining.size} 张牌。`;
     if (moveFocus) focusTile();
   }
 
@@ -704,7 +755,7 @@ function startApp() {
     if (state.status === "playing") refresh();
     else button.hidden = true;
     $("announcement").textContent = move.revived ? "已自动复活，左侧三张牌移到下方，暂存槽还剩三格。" :
-      move.matched ? `消除了三张${foods[move.tile.kind].name}。` : `暂存槽已用 ${state.tray.length} 格。`;
+      move.matched ? `消除了三张${state.faces[move.tile.kind].name}。` : `暂存槽已用 ${state.tray.length} 格。`;
     const shown = presentMove(move, source);
     if (move.matched) {
       pendingMatch = shown;
@@ -760,7 +811,7 @@ function startApp() {
   $("restart").addEventListener("click", () => setLevel(state.level, true));
   $("next").addEventListener("click", () => setLevel(1, true));
   levelButtons.forEach((button, level) => button.addEventListener("click", () => { if (state.level !== level) setLevel(level, true); }));
-  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "点击没被压住的牌，凑齐 3 张相同牌自动消除。每局可洗牌、撤回各一次。首次满槽会自动复活，把左侧 3 张移到槽下，点一下就能放回。再次满槽就失败，消完所有牌即可通关。", primary: "开吃！" }));
+  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "第二关每次开局随机抽取「早餐牌桌」或「家务日常」。点击没被压住的牌，凑齐 3 张相同牌自动消除。洗牌、撤回各一次。首次满槽自动移出左侧 3 张，可随时点回。再次满槽就失败，消完所有牌即可通关。", primary: "知道了" }));
   $("sound").addEventListener("click", () => {
     sound = !sound;
     try { localStorage.setItem("eggs-sound", sound ? "on" : "off"); } catch {}
