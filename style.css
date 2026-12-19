@@ -80,9 +80,10 @@ svg { display: block; }
 .tray-tile svg { max-width: 46px; }
 .tray[data-pressure="high"] { border-color: #bd7357; background: #f5d5bf; }
 .tray[data-pressure="high"] .tray-slot { border-color: #ca9a7c; }
-.tray-slot.match { animation: match .32s ease-out; }
+#tray .tray-slot { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+#tray .tray-tile { pointer-events: none; position: relative; z-index: 1; min-height: 0; min-width: 0; }
+#tray .tray-tile svg { min-height: 0; min-width: 0; }
 .tray-tile.new { animation: settle .19s ease-out; }
-@keyframes match { from { background: #ffc55e; border-color: #bb7934; } }
 @keyframes settle { from { transform: translateY(-6px) scale(.9); opacity: .58; } }
 .game-footer { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 13px; }
 .game-footer .strong-button { margin-left: auto; }
@@ -148,6 +149,7 @@ dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7
 #reward-name { position: absolute; inset: 21% 0 auto; line-height: 13.4cqw; font-size: 6.7cqw; font-weight: 900; letter-spacing: .06em; color: #fff9dc; text-shadow: 0 2px #a33223; }
 .reward-egg { position: absolute; width: 50.93%; left: 24.54%; top: 35.42%; animation: egg-arrival .52s ease-out; }
 #reward-name.long-name { font-size: 5.65cqw; }
+#reward-motto { position: absolute; top: 65.3%; width: 100%; color: white; font-weight: 700; font-size: 4.25cqw; margin: 0; text-shadow: 0 1px 4px #46250d, 0 0 7px #46250d; }
 @keyframes egg-arrival {
   0% { transform: scale(.3) rotate(-16deg); opacity: 0; }
   65% { transform: scale(1.09) rotate(3deg); }

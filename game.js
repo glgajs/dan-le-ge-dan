@@ -176,6 +176,7 @@ function takeTile(state, id) {
   state.tray.splice(index, 0, tile);
 
   const matched = state.tray.filter((entry) => entry.kind === tile.kind).length === 3;
+  const landing = matched ? [...state.tray] : null;
   if (matched) state.tray = state.tray.filter((entry) => entry.kind !== tile.kind);
   const revived = state.tray.length === trayLimit && !state.reviveUsed;
   if (revived) {
@@ -187,7 +188,7 @@ function takeTile(state, id) {
   } else if (!state.remaining.size && !state.reserve.length && !state.tray.length) {
     state.status = "won";
   }
-  return { tile, matched, index, revived };
+  return { tile, matched, index, revived, landing };
 }
 
 function undoMove(state) {
@@ -213,7 +214,7 @@ const eggCollection = [
   { id: "strawberry-egg", name: "草莓奶油蛋", src: "assets/strawberry-egg.svg" },
   { id: "matcha-egg", name: "抹茶团子蛋", src: "assets/matcha-egg.svg" },
   { id: "captain-egg", name: "海盐船长蛋", src: "assets/captain-egg.svg" },
-  { id: "pumpkin-egg", name: "南瓜巫师蛋", src: "assets/pumpkin-egg.svg" },
+  { id: "balloon-egg", name: "彩虹气球蛋", src: "assets/balloon-egg.svg" },
   { id: "bee-egg", name: "蜂蜜蜜蜂蛋", src: "assets/bee-egg.svg" },
   { id: "panda-egg", name: "竹叶熊猫蛋", src: "assets/panda-egg.svg" },
   { id: "melon-egg", name: "冰镇西瓜蛋", src: "assets/melon-egg.svg" },
@@ -270,6 +271,15 @@ const eggCollection = [
   { id: "zongzi-egg", name: "端午粽子蛋", src: "assets/zongzi-egg.svg" },
   { id: "mooncake-egg", name: "桂花月饼蛋", src: "assets/mooncake-egg.svg" },
   { id: "lantern-egg", name: "团圆灯笼蛋", src: "assets/lantern-egg.svg" },
+  { id: "hotpot-egg", name: "火锅社长蛋", src: "assets/hotpot-egg.svg", motto: "微辣？那就先放九颗辣椒！" },
+  { id: "robot-egg", name: "心跳机器蛋", src: "assets/robot-egg.svg", motto: "电量只剩一格，也要给你比个心。" },
+  { id: "rockstar-egg", name: "摇滚主唱蛋", src: "assets/rockstar-egg.svg", motto: "麦克风给我，副歌交给你！" },
+  { id: "library-egg", name: "图书管理员蛋", src: "assets/library-egg.svg", motto: "嘘，我把春天夹在第七页了。" },
+  { id: "chefboss-egg", name: "翻锅小厨神蛋", src: "assets/chefboss-egg.svg", motto: "接住！这是今天第一个完美翻面。" },
+  { id: "knight-egg", name: "橡果骑士蛋", src: "assets/knight-egg.svg", motto: "小小的橡果，也值得我守护。" },
+  { id: "plant-egg", name: "多肉园长蛋", src: "assets/plant-egg.svg", motto: "今天不浇水，陪它晒会儿太阳。" },
+  { id: "detective2-egg", name: "追踪猎手蛋", src: "assets/detective2-egg.svg", motto: "这串爪印，果然通往饼干罐。" },
+  { id: "moonbaker-egg", name: "月光烘焙蛋", src: "assets/moonbaker-egg.svg", motto: "等月亮烤得金黄，就可以出炉啦。" },
 ];
 
 function drawDailyEgg(days, today) {
@@ -286,7 +296,9 @@ function readBasket() {
     if (!key.startsWith(rewardPrefix)) continue;
     const day = key.slice(rewardPrefix.length);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
-    const id = localStorage.getItem(key);
+    const storedId = localStorage.getItem(key);
+    // Migrate the former magician reward to its replacement.
+    const id = storedId === "pumpkin-egg" ? "balloon-egg" : storedId;
     const egg = eggCollection.find(item => item.id === id);
     if (!egg) continue;
     // Earlier builds recorded toast for every win. Credit those dates in
@@ -316,6 +328,9 @@ function startApp() {
   const cleared = [false, false];
   const ns = "http://www.w3.org/2000/svg";
   const slots = [];
+  let traySequence = 0;
+  let pendingMatch = null;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let state;
   let buttons;
   let primaryAction;
@@ -352,6 +367,7 @@ function startApp() {
       date.dateTime = day;
       date.textContent = day;
       card.append(image, name, date);
+      if (egg.motto) card.title = egg.motto;
       gallery.append(card);
     });
   }
@@ -383,6 +399,7 @@ function startApp() {
     reward.querySelector(".reward-egg").src = egg.src;
     $("reward-name").textContent = egg.name;
     $("reward-name").classList.toggle("long-name", egg.name.length > 6);
+    $("reward-motto").textContent = egg.motto ?? "";
     reward.setAttribute("aria-label", `挑战成功！获得${egg.name}`);
     $("reward-note").textContent = temporary ? "已放入蛋筐，仅当前页面有效" :
       days.size === eggCollection.length ? "恭喜你，已集齐全套鸡蛋！" : `已放入蛋筐 · ${days.size} / ${eggCollection.length}`;
@@ -480,42 +497,109 @@ function startApp() {
     for (const button of reserve.children) button.disabled = state.status !== "playing";
   }
 
-  function refresh(move = null) {
+  function refresh() {
     for (const tile of state.tiles) {
       const button = buttons[tile.id];
       button.hidden = !state.remaining.has(tile.id);
       button.disabled = state.status !== "playing" || !isOpen(tile, state.remaining);
     }
-    slots.forEach((slot, i) => {
-      const tile = state.tray[i];
-      const food = tile && foods[tile.kind];
-      slot.classList.remove("match");
-      slot.setAttribute("aria-label", food ? food.name : "空格");
-      if (slot.dataset.tile !== String(tile?.id ?? "")) {
-        slot.replaceChildren();
-        slot.dataset.tile = tile?.id ?? "";
-        if (food) {
-          const face = document.createElement("span");
-          face.className = "tray-tile" + (move?.tile === tile ? " new" : "");
-          face.append(graphic(food.icon, "0 0 64 64"));
-          slot.append(face);
-        }
-      }
-      if (move?.matched && i >= move.index - 2 && i <= move.index) requestAnimationFrame(() => slot.classList.add("match"));
-    });
-
     paintReserve();
     shuffle.disabled = !canShuffle(state);
     shuffle.querySelector(".power-count").textContent = state.shuffleUsed ? "0" : "1";
     $("remaining").textContent = state.remaining.size + state.reserve.length;
-    $("tray-count").textContent = `${state.tray.length} / ${trayLimit}`;
-    tray.dataset.pressure = state.tray.length >= 6 ? "high" : "normal";
     $("undo").disabled = !state.snapshot || state.undoUsed || state.status === "won";
     $("undo").textContent = state.undoUsed ? "撤回已用" : "撤回一步";
     $("undo").prepend(graphic("icon-undo", "0 0 24 24"));
     $("next").hidden = !(state.status === "won" && state.level === 0);
     $("completed").hidden = !(state.status === "won" && state.level === 1);
     paintLevels();
+  }
+
+  function paintTray(tiles) {
+    slots.forEach((slot, i) => {
+      const tile = tiles[i];
+      const food = tile && foods[tile.kind];
+      slot.setAttribute("aria-label", food ? food.name : "空格");
+      if (slot.dataset.tile !== String(tile?.id ?? "")) {
+        slot.replaceChildren();
+        slot.dataset.tile = tile?.id ?? "";
+        if (food) {
+          const face = document.createElement("span");
+          face.className = "tray-tile";
+          face.append(graphic(food.icon, "0 0 64 64"));
+          slot.append(face);
+        }
+      }
+    });
+    $("tray-count").textContent = `${tiles.length} / ${trayLimit}`;
+    tray.dataset.pressure = tiles.length >= 6 ? "high" : "normal";
+  }
+
+  function resetTray() {
+    traySequence++;
+    pendingMatch = null;
+    for (const animation of tray.getAnimations({ subtree: true })) animation.cancel();
+    paintTray(state.tray);
+  }
+
+  window.render_game_to_text = () => JSON.stringify({
+    level: state.level + 1, status: state.status, sound,
+    tray: slots.map(slot => slot.getAttribute("aria-label")),
+    matching: Boolean(pendingMatch), reserve: state.reserve.map(tile => foods[tile.kind].name),
+    remaining: state.remaining.size, collected: days.size, total: eggCollection.length,
+    coordinates: "board origin top left, x right, y down",
+    available: state.tiles.filter(t => isOpen(t, state.remaining)).map(t => [t.id, foods[t.kind].name, t.x, t.y]),
+  });
+
+  // Keep accepting quick taps while a triple lands. Only its visual update
+  // waits for the preceding triple, never the board or the game rules.
+  async function presentMove(move, source) {
+    const sequence = traySequence;
+    const after = [...state.tray];
+    const status = state.status;
+    const soundOnPick = sound;
+    const previous = pendingMatch;
+    if (previous) await previous;
+    if (sequence !== traySequence) return;
+    paintTray(move.landing ?? after);
+    const face = slots[move.index].firstElementChild;
+    if (move.matched) {
+      // Rapid picks may leave the first two tiles halfway through settling.
+      for (const animation of tray.getAnimations({ subtree: true })) animation.finish();
+      const dest = face.getBoundingClientRect();
+      if (!reduceMotion.matches) {
+        const dx = source.left + source.width / 2 - dest.left - dest.width / 2;
+        const dy = source.top + source.height / 2 - dest.top - dest.height / 2;
+        const flight = face.animate([
+          { transform: `translate(${dx}px, ${dy}px) scale(1.12)` },
+          { transform: "translate(0,0) scale(1)" },
+        ], { duration: 175, easing: "ease-out" });
+        await flight.finished.catch(() => {});
+      }
+      if (sequence !== traySequence) return;
+      if (soundOnPick) playTone(status === "won" ? "win" : "match");
+      if (!reduceMotion.matches) {
+        const trio = slots.slice(move.index - 2, move.index + 1);
+        const pop = trio.map(slot => slot.firstElementChild.animate([
+          { transform: "scale(1)" }, { transform: "scale(1.12)", offset: .36, background: "#ffe28d" },
+          { transform: "scale(.55)", opacity: 0 },
+        ], { duration: 145, easing: "ease-in" }).finished);
+        await Promise.allSettled(pop);
+      }
+      if (sequence !== traySequence) return;
+      paintTray(after);
+    } else if (move.revived) {
+      if (soundOnPick) playTone("revive");
+    } else if (status === "playing") {
+      face.classList.add("new");
+      const settle = face.getAnimations()[0];
+      if (settle) await settle.finished.catch(() => {});
+      if (sequence === traySequence && face.isConnected && soundOnPick && !pendingMatch) playTone("pick");
+    }
+    if (status !== "playing") {
+      refresh();
+      finish(move.day);
+    }
   }
 
   function focusTile() {
@@ -542,6 +626,7 @@ function startApp() {
       return button;
     });
     board.replaceChildren(...buttons);
+    resetTray();
     refresh();
     $("announcement").textContent = `${levelNames[level]}，共 ${state.remaining.size} 张牌。`;
     if (moveFocus) focusTile();
@@ -563,6 +648,7 @@ function startApp() {
   function undo() {
     const id = state.snapshot?.id;
     if (!undoMove(state)) return;
+    resetTray();
     refresh();
     playTone("undo");
     $("announcement").textContent = "已撤回上一步。";
@@ -570,14 +656,12 @@ function startApp() {
     restored.focus({ preventScroll: true });
   }
 
-  async function finish() {
+  async function finish(today) {
     if (state.status === "won") {
-      playTone("win");
       if (state.level === 0) {
         showDialog({ title: "第一关通关！", copy: "热身完毕，下一桌的牌叠得更高。", primary: "挑战第二关 →", onPrimary: () => setLevel(1, true), secondary: "再玩一次", onSecondary: () => setLevel(0, true) });
         return;
       }
-      const today = localDay();
       const wonGame = state;
       // Serialize draws from multiple tabs where Web Locks are supported.
       const awarded = navigator.locks
@@ -610,17 +694,23 @@ function startApp() {
   function pick(event) {
     const button = event.target.closest("button[data-id]");
     if (!button || button.disabled || button.hidden) return;
+    const source = button.getBoundingClientRect();
     const move = takeTile(state, Number(button.dataset.id));
     if (!move) return;
-    if (state.status === "won") cleared[state.level] = true;
-    refresh(move);
+    if (state.status === "won") {
+      cleared[state.level] = true;
+      move.day = localDay();
+    }
+    if (state.status === "playing") refresh();
+    else button.hidden = true;
     $("announcement").textContent = move.revived ? "已自动复活，左侧三张牌移到下方，暂存槽还剩三格。" :
       move.matched ? `消除了三张${foods[move.tile.kind].name}。` : `暂存槽已用 ${state.tray.length} 格。`;
-    if (state.status !== "playing") finish();
-    else {
-      playTone(move.revived ? "revive" : move.matched ? "match" : "pick");
-      if (event.detail === 0) focusTile();
+    const shown = presentMove(move, source);
+    if (move.matched) {
+      pendingMatch = shown;
+      shown.then(() => { if (pendingMatch === shown) pendingMatch = null; });
     }
+    if (event.detail === 0 && state.status === "playing") focusTile();
   }
 
   board.addEventListener("click", pick);
