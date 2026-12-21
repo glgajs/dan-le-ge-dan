@@ -16,3 +16,9 @@ Original prompt: 第一再做九个蛋加进去要求每个都具有个性。第
 - 新增可选的 GitHub 私密 Gist 云同步：蛋筐页保存/清除 GitHub 令牌，自动拉取并按日期合并、推送蛋筐收藏；令牌只保存在当前浏览器，需要 Gists 读写权限。
 - 检测到微信/QQ 内置浏览器时在页面顶部提示改用浏览器打开，减少 localStorage 被清理造成的丢失。
 - 已重建 eggs-mobile.html；云同步合并、令牌/Gist 查找和错误文案有本地测试。
+
+本次需求：网站（GitHub Pages）有时候打不开，需要补一个不依赖它也能打开的入口。
+
+- 新增 PWA 离线外壳：`manifest.json`、`sw.js` 与 180/192/512/maskable 图标。联网时取最新网页；打不开或断网时，Service Worker 回退到缓存的单文件版 `eggs-mobile.html`。
+- 首页加入 PWA 清单、iOS 主屏幕元数据和 Service Worker 注册；`build-mobile.cjs` 重建离线版时自动递增 `sw.js` 缓存版本，避免离线页停在旧版。
+- 已校验 `game.js`/`sw.js` 语法、清单 JSON、图标尺寸、构建产物和缓存版本递增；首次安装需要联网打开一次。

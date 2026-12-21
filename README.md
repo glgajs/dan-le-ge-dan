@@ -20,6 +20,15 @@
 
 在仓库的 **Settings → Pages** 中选择 **Deploy from a branch**，选取 `main` 分支和 `/ (root)`，保存后即可使用页面上显示的站点链接。
 
+## 安装到手机（离线打开）
+
+第一次在有网时用 Chrome 或 Safari 打开站点，等页面加载完成（Service Worker 会缓存离线版），然后：
+
+- **Android Chrome**：右上角菜单 → 添加到主屏幕 / 安装应用。
+- **iPhone Safari**：分享 → 添加到主屏幕。
+
+之后即使 GitHub Pages 偶尔打不开或断网，也可以从桌面图标打开缓存的单文件版。iPhone 主屏幕 Web App 的存储和 Safari 是分开的，需要在主屏幕图标里重新粘贴一次云同步令牌，蛋筐会从 Gist 拉回来。微信 / QQ 内置浏览器可能不支持或清理 Service Worker，建议用 Chrome / Safari。
+
 ## 云同步（可选）
 
 蛋筐页的“云同步”会把收藏保存到你自己的 GitHub 私密 Gist：
@@ -32,4 +41,4 @@
 
 ## 更新离线版
 
-修改 `index.html`、`style.css`、`game.js` 或 `assets/` 下的图案后，在项目根目录用 Node.js 运行 `node build-mobile.cjs`，即可重新生成 `eggs-mobile.html`。
+修改 `index.html`、`style.css`、`game.js` 或 `assets/` 下的图案后，在项目根目录用 Node.js 运行 `node build-mobile.cjs`。它会重新生成 `eggs-mobile.html`，并自动把 `sw.js` 的缓存版本 `eggs-shell-vN` 加 1。上传时 `eggs-mobile.html` 和 `sw.js` 要一起更新；新增图标或修改清单时还要上传 `manifest.json` 和 `icons/`。

@@ -3,9 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff8ea">
+  <meta name="theme-color" content="#fff8eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="蛋了个蛋">
   <title>蛋了个蛋 · 早餐消消乐</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23ffdb82'/%3E%3Cpath d='M20 6c6 0 12 11 12 17a12 12 0 0 1-24 0c0-6 6-17 12-17Z' fill='%23fff9e9'/%3E%3Ccircle cx='20' cy='23' r='6' fill='%23f7a92f'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="style.css">
   <script src="game.js" defer></script>
 </head>
@@ -270,5 +275,12 @@
       <button id="dialog-secondary" class="quiet-button" type="button" hidden></button>
     </div>
   </dialog>
+  <script>
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("sw.js").catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
