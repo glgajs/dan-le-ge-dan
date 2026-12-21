@@ -44,6 +44,7 @@ svg { display: block; }
 .quiet-button svg, .aside-heading svg, .tray-heading svg, .level-status svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 
 .main { max-width: 1050px; margin: auto; padding: 0 24px; }
+.browser-warning { margin: 12px auto 0; padding: 9px 12px; border: 1px solid #e9b26b; border-radius: 10px; background: #fff3d6; color: #7a3d14; font-size: 12px; line-height: 1.5; text-align: center; }
 .hero { min-height: 197px; display: flex; align-items: center; justify-content: center; gap: clamp(16px, 5vw, 62px); padding: 21px 0 23px; }
 .hero-copy { position: relative; }
 .kicker { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; letter-spacing: .22em; color: var(--accent); }
@@ -193,6 +194,23 @@ dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7
   #basket-gallery { max-height: max(116px, 100dvh - 350px); }
 }
 #basket-warning { display: block; margin-bottom: 14px; color: #963722; }
+#basket-sync { width: 100%; margin: 0 0 9px; }
+.sync-badge { margin-left: auto; padding: 2px 6px; border-radius: 999px; background: #fffdf6; color: #8a5a2f; font-size: 10px; font-weight: 700; }
+.sync-badge[data-state="ok"] { color: #2e6b3b; background: #edf8e8; }
+.sync-badge[data-state="error"] { color: #963722; background: #fff0e8; }
+.sync-badge[data-state="busy"] { color: #7a4a15; background: #fff4d8; }
+.sync-dialog { width: min(430px, calc(100% - 24px)); text-align: left; overflow-y: auto; }
+.sync-dialog .dialog-icon { margin-left: 0; }
+.sync-dialog .sync-status { margin: 4px 0 10px; padding: 8px 10px; border-radius: 9px; background: #fff3d8; color: #7a421b; font-size: 12px; line-height: 1.5; }
+.sync-dialog .sync-status[data-state="ok"] { color: #2e6b3b; background: #eef8e8; }
+.sync-dialog .sync-status[data-state="error"] { color: #963722; background: #fff0e8; }
+.sync-dialog .sync-status[data-state="busy"] { color: #7a4a15; background: #fff4d8; }
+.sync-steps { margin: 0 0 10px; padding-left: 20px; color: #6d5140; font-size: 12px; line-height: 1.65; }
+.sync-steps a { color: #9b4c1f; font-weight: 700; }
+.sync-field { display: block; margin: 12px 0 5px; font-size: 12px; font-weight: 700; color: #6d5140; }
+#sync-token { width: 100%; padding: 10px 11px; border: 1px solid #e3c9a6; border-radius: 10px; background: #fffaf0; color: var(--ink); font: inherit; font-size: 16px; }
+#sync-token:focus { outline: 3px solid #9a4a20; outline-offset: 2px; }
+.sync-dialog .sync-note { margin: 6px 0 14px; color: var(--muted); font-size: 11px; line-height: 1.55; }
 
 @media (max-width: 750px) {
   .challenge .game-layout { margin-top: 9px; max-width: 535px; }
@@ -327,6 +345,7 @@ dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7
     <symbol id="sound-on" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4.2 4.2 0 0 1 0 6m3-9a8.5 8.5 0 0 1 0 12"/></symbol>
     <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.7 2.2c-.9.4-1.3 1-1.3 1.8m0 3h.01"/></symbol>
     <symbol id="icon-basket" viewBox="0 0 24 24"><path d="M3 11h18l-2 8q-.3 1-2 1H7q-1.7 0-2-1ZM2 11h20M9 14l.5 3m5.5-3-.5 3"/><path d="M5 11C3.5 4 10 0 12 9c3-8 8-4 7 2" fill="#fffaf0"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><path d="M7.5 18a4.5 4.5 0 0 1-.7-8.95 5.5 5.5 0 0 1 10.9-1.1A4 4 0 0 1 17 18H7.5Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="icon-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c4 0 6 10 10 10h3m-4-3 4 3-4 3M4 17h3c1.7 0 2.8-1.7 3.8-3.6M16 7h4m-4-3 4 3-4 3"/></symbol>
     <symbol id="home-washer" viewBox="0 0 64 64"><rect x="12" y="7" width="40" height="51" rx="5" fill="#f5fff0" stroke="#37596d" stroke-width="3"/><rect x="17" y="12" width="30" height="7" rx="2" fill="#8dd3e2"/><circle cx="43" cy="15.5" r="2" fill="#f58259"/><circle cx="32" cy="39" r="13.5" fill="#8ed8eb" stroke="#37596d" stroke-width="3"/><circle cx="32" cy="39" r="9" fill="#daf7f4"/><path d="M25 38q6-9 13-1q-4 10-13 1" fill="none" stroke="#80b7c3" stroke-width="2"/></symbol>
     <symbol id="home-sausage" viewBox="0 0 64 64"><g transform="rotate(-35 32 32)"><rect x="20" y="7" width="24" height="50" rx="12" fill="#ee6451" stroke="#75392c" stroke-width="3"/><path d="M23 16q9-6 18 0M23 27q9-6 18 0M23 38q9-6 18 0M23 49q9-6 18 0" fill="none" stroke="#ffb27a" stroke-width="2.5"/></g></symbol>
@@ -362,6 +381,7 @@ dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7
   </header>
 
   <main class="main">
+    <div id="browser-warning" class="browser-warning" role="note" hidden>微信 / QQ 内置浏览器可能会清空本地存档，建议点右上角菜单选择“在浏览器打开”。</div>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="kicker"><span></span> 早餐时间 <span></span></div>
@@ -461,9 +481,31 @@ dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7
     <p id="basket-status"></p>
     <ul id="basket-gallery" aria-label="已获得的鸡蛋" hidden></ul>
     <small id="basket-warning" hidden>浏览器无法保存蛋筐，本次奖励仅在当前页面有效。</small>
+    <button type="button" id="basket-sync" class="quiet-button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-cloud"/></svg>云同步<span id="sync-badge" class="sync-badge" data-state="off">未开启</span></button>
     <div class="dialog-actions">
       <button type="button" id="basket-play" class="strong-button"></button>
       <button type="button" id="basket-home" class="quiet-button" hidden>回到第一关</button>
+    </div>
+  </dialog>
+
+  <dialog id="sync-dialog" class="sync-dialog" aria-labelledby="sync-title">
+    <button id="sync-close" class="quiet-button dialog-close" type="button" aria-label="关闭云同步"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <div class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#icon-cloud"/></svg></div>
+    <h2 id="sync-title">云同步</h2>
+    <p>用你自己的 GitHub 私密 Gist 保存蛋筐。两台手机用同一个令牌就能自动合并收藏。</p>
+    <p id="sync-status" class="sync-status" role="status" data-state="off">未开启云同步</p>
+    <ol class="sync-steps">
+      <li>在 GitHub 生成令牌：<a href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">打开令牌页面</a></li>
+      <li>勾选 <strong>gist</strong> 权限（Fine-grained 令牌则把 Gists 设为“读取和写入”），有效期尽量选长一些</li>
+      <li>复制令牌，粘贴到下面并点“保存并同步”</li>
+    </ol>
+    <label class="sync-field" for="sync-token">GitHub 令牌</label>
+    <input id="sync-token" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_... 或 ghp_...">
+    <p class="sync-note">令牌只保存在当前浏览器，只用来读写你的 Gist。不要发到聊天里；丢了重新生成，收藏仍在云端。</p>
+    <div class="dialog-actions">
+      <button type="button" id="sync-save" class="strong-button">保存并同步</button>
+      <button type="button" id="sync-now" class="quiet-button" disabled>立即同步</button>
+      <button type="button" id="sync-clear" class="quiet-button" hidden>退出同步</button>
     </div>
   </dialog>
 
@@ -736,6 +778,10 @@ function localDay(date = new Date()) {
 
 // Each local date has a single slot, even when the game is open in two tabs.
 const rewardPrefix = "eggs:daily:";
+const cloudTokenKey = "eggs-cloud-token";
+const cloudGistKey = "eggs-cloud-gist";
+const cloudFileName = "eggs-save.json";
+const cloudDescription = "蛋了个蛋 · 云存档";
 const eggCollection = [
   { id: "toast-egg", name: "黄油吐司蛋", src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjEwNiAzMDYgMjIwIDI0NCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KPGRlZnM+CjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlbGwiIGN4PSIuMzgiIGN5PSIuMyIgcj0iLjY4Ij48c3RvcCBzdG9wLWNvbG9yPSJ3aGl0ZSIvPjxzdG9wIG9mZnNldD0iLjc0IiBzdG9wLWNvbG9yPSIjZmZmOWVhIi8+PHN0b3Agb2Zmc2V0PSIuOTMiIHN0b3AtY29sb3I9IiNmZmU5YmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmMyNjkiLz48L3JhZGlhbEdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImJyZWFkIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmRlODYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmY2EyNDMiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9ImZsYWciIHgyPSIwIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmNzI1MiIvPjxzdG9wIG9mZnNldD0iLjM2IiBzdG9wLWNvbG9yPSIjZmY0NjM4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTkyNTI1Ii8+PC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMTYgNDQzKSByb3RhdGUoLTYpIiBzdHJva2U9IiM0YjI3MWIiIHN0cm9rZS13aWR0aD0iNS40Ij4KPHBhdGggZD0iTS0zOSA2NlEtODQgNTYtNzcgODFRLTcwIDEwMS00MyA4OUwtMjQgNzlNNDAgNjZRODEgNDcgNzcgNzRRNzQgOTEgNDggODZMMjggNzkiIGZpbGw9IiNmOTg2MjIiLz4KPHBhdGggZD0iTS02OSA3MXEyLTUgMTMtM20xMjAtM3E0LTEgNiAzIiBzdHJva2U9IiNmZmUzNzUiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNNTMgMzFRODMgOSA5OSAyNUw4OCAzNEw5NSA0NlE3NCA1NyA0OCA0NSIgZmlsbD0iI2Q2MzMyMiIvPgo8cGF0aCBkPSJNLTc4IDE5Qy03OC0yMi0zOS05NSAwLTk1Uzc4LTIyIDc4IDE5Qzc4IDYxIDQ5IDgzIDAgODNTLTc4IDYxLTc4IDE5WiIgZmlsbD0idXJsKCNzaGVsbCkiLz4KPHBhdGggZD0iTS03NCAyM1EtNCA3MCA3NiAyNEw3MyA0M1E1IDk1LTcxIDQ0WiIgZmlsbD0idXJsKCNmbGFnKSIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxwYXRoIGQ9Ik0zMSA1N1E1MCA0OCA1MCA3MEw1OCA4OVEzNyA5MiAzMSA1N00zMSA1N1E2IDUyIDExIDg5UTI0IDg1IDMxIDU3IiBmaWxsPSIjZmY0NjM4IiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTTE5IDU2UTI5IDQ0IDQxIDU0UTQ4IDY2IDMzIDcwUTIxIDczIDE5IDU2IiBmaWxsPSIjZmY2MTQzIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTS02OSAzNVEtOTAgMzItMTAxIDEwQy0xMDgtMTAtODktMTEtNzIgOE02OCAyN1E5MiAyNyAxMDAgMkMxMDUtMTYgODctMTcgNzQgMSIgZmlsbD0idXJsKCNzaGVsbCkiLz4KPGcgZmlsbD0iI2ZmYWQ5MiIgc3Ryb2tlPSJub25lIj4KPGVsbGlwc2UgY3g9Ii00OCIgY3k9IjkiIHJ4PSIxMyIgcnk9IjgiLz4KPGVsbGlwc2UgY3g9IjQ3IiBjeT0iOSIgcng9IjEzIiByeT0iOCIvPgo8L2c+CjxwYXRoIGQ9Ik0tNTQgMTBsMy00bTQgNWwzLTRtODYgM2wzLTRtNCA1bDMtNCIgc3Ryb2tlPSIjZjM3OTY4IiBzdHJva2Utd2lkdGg9IjIuMiIvPgo8ZyBmaWxsPSIjMzkyMDE3IiBzdHJva2U9Im5vbmUiPgo8ZWxsaXBzZSBjeD0iLTMxIiBjeT0iLTYiIHJ4PSI4LjUiIHJ5PSIxMiIvPgo8ZWxsaXBzZSBjeD0iMzAiIGN5PSItNiIgcng9IjguNSIgcnk9IjEyIi8+CjxjaXJjbGUgY3g9Ii0zNCIgY3k9Ii0xMCIgcj0iMyIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMjciIGN5PSItMTAiIHI9IjMiIGZpbGw9IndoaXRlIi8+CjwvZz4KPHBhdGggZD0iTS0xNSA0US0xIDkgMTQgNEMxMiAzNS0xMiAzNS0xNSA0IiBmaWxsPSIjNzEyYzI1IiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTS05IDE3US0yIDEwIDkgMTZRMCAzMS05IDE3IiBzdHJva2U9Im5vbmUiIGZpbGw9IiNmZjgyNjciLz4KPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTggLTY4KSByb3RhdGUoLTgpIj4KPHBhdGggZD0iTS02My0yM0wtNjMtMTNRLTYyLTUtNDggMUwtNDcgMTZRLTUgMzEgNTAgMTNMNTEtNFE2NC05IDYzLTI0WiIgZmlsbD0iI2M3NmEyYiIvPgo8cGF0aCBkPSJNLTQ5LTlRLTc4LTI1LTQ5LTQwQy0yNS01MyAyOS01MSA1MS00MFE3Ni0yMyA0OC0xMUw0OCA1UTYgMjItNDkgOVoiIGZpbGw9InVybCgjYnJlYWQpIi8+CjxwYXRoIGQ9Ik0tNDItMjZRLTIzLTQyIDIzLTM2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmVmYWEiIHN0cm9rZS13aWR0aD0iNiIvPgo8cGF0aCBkPSJNLTM3LTE1Qy00MC0yNy0xOS0yNyAwLTI0QzQ1LTMzIDU1LTEyIDM2LTlDMjUtNyAzMiAzIDIzIDRTMTQtOSA0LTZRLTM1LTMtMzctMTUiIGZpbGw9IiNmZmJkMTciIHN0cm9rZT0iI2Q3NzUxYiIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KPHBhdGggZD0iTS0yMC0zN0wxMi00MyAyNy0zNCAyNi0xOC00LTExLTIwLTIwWiIgZmlsbD0iI2ZmY2YzMiIgc3Ryb2tlLXdpZHRoPSIzLjgiLz4KPHBhdGggZD0iTS0yMC0zN0wxMi00MyAyNy0zNC00LTI3WiIgZmlsbD0iI2ZmZjM5YiIgc3Ryb2tlLXdpZHRoPSIzLjIiLz4KPHBhdGggZD0iTS00LTI3djE1IiBzdHJva2Utd2lkdGg9IjMiLz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" },
   { id: "strawberry-egg", name: "草莓奶油蛋", src: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjIgLTE2MyAyNDQgMjY5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJzaGVsbCIgY3g9Ii4zOCIgY3k9Ii4zIiByPSIuNjgiPjxzdG9wIHN0b3AtY29sb3I9IndoaXRlIi8+PHN0b3Agb2Zmc2V0PSIuNzQiIHN0b3AtY29sb3I9IiNmZmY5ZWEiLz48c3RvcCBvZmZzZXQ9Ii45MyIgc3RvcC1jb2xvcj0iI2ZmZTliYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYzI2OSIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTYpIiBzdHJva2U9IiM0YjI3MWIiIHN0cm9rZS13aWR0aD0iNS40Ij4KCjxwYXRoIGQ9Ik0tMzkgNjZRLTg0IDU2LTc3IDgxUS03MCAxMDEtNDMgODlMLTI0IDc5TTQwIDY2UTgxIDQ3IDc3IDc0UTc0IDkxIDQ4IDg2TDI4IDc5IiBmaWxsPSIjZjk4NjIyIi8+CjxwYXRoIGQ9Ik0tNjkgNzFxMi01IDEzLTNtMTIwLTNxNC0xIDYgMyIgc3Ryb2tlPSIjZmZmNWJlIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTS03OCAxOUMtNzgtMjItMzktOTUgMC05NVM3OC0yMiA3OCAxOUM3OCA2MSA0OSA4MyAwIDgzUy03OCA2MS03OCAxOVoiIGZpbGw9InVybCgjc2hlbGwpIi8+CjxwYXRoIGQ9Ik0tNzYgMzRRMCA1NyA3NiAzNEM2NiAxMDAtNjYgMTAwLTc2IDM0WiIgZmlsbD0iI2ZmNzY4MyIvPjxnIHN0cm9rZS13aWR0aD0iNCI+PHBhdGggZD0iTTAgNTJDLTM5IDIwLTQxIDc4LTE2IDY2TDAgNThDMzkgOTAgNDEgMjUgMTQgNDRaIiBmaWxsPSIjZTczMjQ0Ii8+PGNpcmNsZSBjeT0iNTQiIHI9IjEwIiBmaWxsPSIjZmZiZjViIi8+PC9nPgo8cGF0aCBkPSJNLTY5IDM1US05MCAzMi0xMDEgMTBDLTEwOC0xMC04OS0xMS03MiA4TTY4IDI3UTkyIDI3IDEwMCAyQzEwNS0xNiA4Ny0xNyA3NCAxIiBmaWxsPSJ1cmwoI3NoZWxsKSIvPgo8ZyBmaWxsPSIjZmZhZDkyIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSItNDgiIGN5PSI5IiByeD0iMTIiIHJ5PSI4Ii8+PGVsbGlwc2UgY3g9IjQ3IiBjeT0iOSIgcng9IjEyIiByeT0iOCIvPjwvZz4KPHBhdGggZD0iTS01NCAxMGwzLTRtNCA1bDMtNG04NiAzbDMtNG00IDVsMy00IiBzdHJva2U9IiNmMzc5NjgiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxnIGZpbGw9IiMzOTIwMTciIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9Ii0zMSIgY3k9Ii02IiByeD0iOC41IiByeT0iMTIiLz48Y2lyY2xlIGN4PSItMzQiIGN5PSItMTAiIHI9IjMiIGZpbGw9IndoaXRlIi8+PGcgdHJhbnNmb3JtPSJzY2FsZSgtMSAxKSI+PHBhdGggZD0iTS00Mi0yUS0zMy0yMC0yMi00IiBzdHJva2U9IiMzOTIwMTciIHN0cm9rZS13aWR0aD0iNiIgZmlsbD0ibm9uZSIvPjwvZz48L2c+CjxwYXRoIGQ9Ik0tMTUgNFEtMSA5IDE0IDRDMTIgMzUtMTIgMzUtMTUgNCIgZmlsbD0iIzcxMmMyNSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHBhdGggZD0iTS05IDE3US0yIDEwIDkgMTZRMCAzMS05IDE3IiBzdHJva2U9Im5vbmUiIGZpbGw9IiNmZjgyNjciLz4KPHBhdGggZD0iTS03NC00OFEtNjgtMTIwLTUtMTE5UTU4LTEyMiA3NS00OUw1MC0zOUwxLTUzTC00Ny0zNloiIGZpbGw9IiNmZjQyNTciLz4KPHBhdGggZD0iTS03Mi01MlEtNjYtNjYtNDUtNjBRLTM0LTc2LTE1LTYzUS00LTc4IDE0LTYyUTM2LTcyIDQ1LTU3UTY4LTY0IDc0LTQ5Qzc1LTI0IDQ4LTI4IDQxLTQwUTI0LTIzIDctNDFRLTktMjYtMjYtNDBRLTQxLTI0LTUyLTM5US03NC0yNi03Mi01MloiIGZpbGw9IiNmZmY2ZGIiLz4KPHBhdGggZD0iTS02LTEwNlEtMTctMTMzLTQzLTEyNVEtMzYtMTA3LTIwLTEwNVEtNDgtMTA3LTQ4LTkxUS0yMi04NS05LTk3TC0yLTc5UTEwLTg1IDEwLTEwMVEzNC04NSA0Ni05OVE0Mi0xMTAgMjMtMTExUTM1LTExOSAzMy0xMzFROS0xMzAgMC0xMTIiIGZpbGw9IiM3OWM0NDkiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNLTM1LTc4bDMgNG0tMjUgMiAxIDRtODAtMTIgMSA0bTE5LTEgMyAzbS0zMS0xOCAyIDIiIHN0cm9rZT0iI2ZmZjA5YiIgc3Ryb2tlLXdpZHRoPSI1Ii8+Cgo8L2c+Cjwvc3ZnPgo=" },
@@ -838,6 +884,117 @@ function readBasket() {
   return days;
 }
 
+function getCloudToken() {
+  try { return localStorage.getItem(cloudTokenKey) || ""; } catch { return ""; }
+}
+
+function setCloudToken(token) {
+  try {
+    if (token) localStorage.setItem(cloudTokenKey, token);
+    else localStorage.removeItem(cloudTokenKey);
+    return true;
+  } catch { return false; }
+}
+
+function getCloudGistId() {
+  try { return localStorage.getItem(cloudGistKey) || ""; } catch { return ""; }
+}
+
+function setCloudGistId(id) {
+  try {
+    if (id) localStorage.setItem(cloudGistKey, id);
+    else localStorage.removeItem(cloudGistKey);
+  } catch {}
+}
+
+function readCloudSave() {
+  const days = {};
+  try {
+    for (const key of Object.keys(localStorage).sort()) {
+      if (!key.startsWith(rewardPrefix)) continue;
+      const day = key.slice(rewardPrefix.length);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+      const id = localStorage.getItem(key);
+      if (id) days[day] = id;
+    }
+  } catch {}
+  return { app: "dan-le-ge-dan", version: 1, updatedAt: new Date().toISOString(), days };
+}
+
+function mergeCloudSave(days) {
+  if (!days || typeof days !== "object") return false;
+  let merged = false;
+  for (const [day, id] of Object.entries(days)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || typeof id !== "string") continue;
+    if (id !== "pumpkin-egg" && !eggCollection.some(egg => egg.id === id)) continue;
+    const key = rewardPrefix + day;
+    try {
+      if (localStorage.getItem(key) !== null) continue;
+      localStorage.setItem(key, id);
+      merged = true;
+    } catch { break; }
+  }
+  return merged;
+}
+
+function cloudErrorText(error) {
+  if (error && error.status === 401) return "令牌无效或已过期，请重新生成后再试。";
+  if (error && error.status === 403) return "令牌缺少 Gists 权限，或 GitHub 暂时限流。";
+  if (error && error.status === 404) return "云端存档 Gist 找不到（可能已被删除）。";
+  if (error && error.status === 422) return "GitHub 拒绝了存档格式，请稍后再试。";
+  if (error instanceof TypeError) return "网络连接失败，请检查网络后重试。";
+  return "同步失败：" + (error && error.message ? error.message : "未知错误");
+}
+
+async function githubRequest(path, options = {}, token) {
+  const res = await fetch("https://api.github.com" + path, {
+    method: options.method || "GET",
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + token,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+    },
+    body: options.body,
+    cache: "no-store",
+    credentials: "omit",
+  });
+  if (!res.ok) {
+    let message = "";
+    try { const data = await res.json(); message = data && data.message ? data.message : ""; } catch {}
+    const error = new Error(message || `GitHub ${res.status}`);
+    error.status = res.status;
+    throw error;
+  }
+  if (res.status === 204) return null;
+  return res.json();
+}
+
+async function findCloudGist(token) {
+  const cached = getCloudGistId();
+  if (cached) {
+    try {
+      const gist = await githubRequest(`/gists/${encodeURIComponent(cached)}`, {}, token);
+      if (gist && gist.files && gist.files[cloudFileName]) return gist;
+      setCloudGistId("");
+    } catch (error) {
+      if (error && error.status === 404) setCloudGistId("");
+      else throw error;
+    }
+  }
+  for (let page = 1; page <= 5; page++) {
+    const gists = await githubRequest(`/gists?per_page=100&page=${page}`, {}, token);
+    if (!Array.isArray(gists)) break;
+    const found = gists.find(gist => gist.description === cloudDescription && gist.files && gist.files[cloudFileName]);
+    if (found) {
+      setCloudGistId(found.id);
+      return found;
+    }
+    if (gists.length < 100) break;
+  }
+  return null;
+}
+
 function startApp() {
   const $ = (id) => document.getElementById(id);
   const board = $("board");
@@ -848,6 +1005,8 @@ function startApp() {
   const reward = $("reward");
   const collection = $("collection");
   const basketEggs = collection.querySelector(".basket-eggs");
+  const syncDialog = $("sync-dialog");
+  const syncTokenInput = $("sync-token");
   let days = new Map();
   let temporary = false;
   const levelButtons = [$("level-one"), $("level-two")];
@@ -865,6 +1024,11 @@ function startApp() {
   let audioContext;
   let sound = false;
   try { sound = localStorage.getItem("eggs-sound") === "on"; } catch {}
+  let cloudBusy = false;
+  let cloudQueued = false;
+  let cloudError = "";
+  let cloudLastSync = 0;
+  let cloudTimer = 0;
 
   function paintBasket() {
     const today = days.get(localDay());
@@ -910,6 +1074,151 @@ function startApp() {
     paintBasket();
   }
 
+  function paintCloud() {
+    const token = getCloudToken();
+    const badge = $("sync-badge");
+    const status = $("sync-status");
+    let state = "off";
+    let badgeText = "未开启";
+    let statusText = cloudError || "未开启云同步";
+    if (!token) {
+      state = cloudError ? "error" : "off";
+      badgeText = cloudError ? "失败" : badgeText;
+    } else if (cloudBusy) {
+      state = "busy";
+      badgeText = "同步中";
+      statusText = "正在同步…";
+    } else if (cloudError) {
+      state = "error";
+      badgeText = "失败";
+      statusText = cloudError;
+    } else if (cloudLastSync) {
+      state = "ok";
+      badgeText = "已同步";
+      statusText = `已同步 · ${new Date(cloudLastSync).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
+    } else {
+      state = "idle";
+      badgeText = "已连接";
+      statusText = "已连接，等待同步";
+    }
+    badge.dataset.state = state;
+    badge.textContent = badgeText;
+    status.dataset.state = state;
+    status.textContent = statusText;
+    $("sync-now").disabled = !token || cloudBusy;
+    $("sync-save").disabled = cloudBusy;
+    $("sync-clear").hidden = !token;
+    syncTokenInput.placeholder = token ? "已保存，留空则使用现有令牌" : "github_pat_... 或 ghp_...";
+  }
+
+  async function cloudSyncNow() {
+    const token = getCloudToken();
+    if (!token) {
+      cloudBusy = false;
+      cloudQueued = false;
+      paintCloud();
+      return;
+    }
+    if (cloudBusy) {
+      cloudQueued = true;
+      return;
+    }
+    cloudBusy = true;
+    cloudError = "";
+    paintCloud();
+    try {
+      let gist = await findCloudGist(token);
+      let remote = null;
+      if (gist) {
+        const file = gist.files[cloudFileName];
+        if (file && file.content) {
+          try { remote = JSON.parse(file.content); } catch {}
+        }
+      }
+      if (remote && remote.days && mergeCloudSave(remote.days)) syncBasket();
+      const content = JSON.stringify(readCloudSave());
+      if (!gist) {
+        gist = await githubRequest("/gists", {
+          method: "POST",
+          body: JSON.stringify({
+            description: cloudDescription,
+            public: false,
+            files: { [cloudFileName]: { content } },
+          }),
+        }, token);
+        if (gist && gist.id) setCloudGistId(gist.id);
+      } else {
+        await githubRequest(`/gists/${encodeURIComponent(gist.id)}`, {
+          method: "PATCH",
+          body: JSON.stringify({
+            description: cloudDescription,
+            files: { [cloudFileName]: { content } },
+          }),
+        }, token);
+      }
+      cloudLastSync = Date.now();
+    } catch (error) {
+      cloudError = cloudErrorText(error);
+    } finally {
+      cloudBusy = false;
+      paintCloud();
+      if (cloudQueued) {
+        cloudQueued = false;
+        cloudSyncNow();
+      }
+    }
+  }
+
+  function queueCloudSync() {
+    if (!getCloudToken()) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(() => {
+      cloudTimer = 0;
+      if (getCloudToken()) cloudSyncNow();
+    }, 900);
+  }
+
+  function openCloudDialog() {
+    syncTokenInput.value = "";
+    paintCloud();
+    if (!syncDialog.open) syncDialog.showModal();
+    syncDialog.scrollTop = 0;
+    $("sync-save").focus({ preventScroll: true });
+  }
+
+  function saveCloudToken() {
+    const typed = syncTokenInput.value.trim();
+    const current = getCloudToken();
+    if (!typed && !current) {
+      cloudError = "请先粘贴 GitHub 令牌。";
+      paintCloud();
+      syncTokenInput.focus({ preventScroll: true });
+      return;
+    }
+    if (typed) {
+      if (!setCloudToken(typed)) {
+        cloudError = "浏览器无法保存令牌（可能禁用了本地存储）。";
+        paintCloud();
+        return;
+      }
+      if (typed !== current) setCloudGistId("");
+      syncTokenInput.value = "";
+    }
+    cloudError = "";
+    cloudLastSync = 0;
+    cloudSyncNow();
+  }
+
+  function clearCloudToken() {
+    if (typeof window.confirm === "function" && !window.confirm("退出云同步？本机和云端的收藏都会保留。")) return;
+    setCloudToken("");
+    setCloudGistId("");
+    cloudError = "";
+    cloudLastSync = 0;
+    syncTokenInput.value = "";
+    paintCloud();
+  }
+
   function awardDailyEgg(today) {
     loadBasket();
     const egg = drawDailyEgg(days, today);
@@ -930,11 +1239,13 @@ function startApp() {
     reward.setAttribute("aria-label", `挑战成功！获得${egg.name}`);
     $("reward-note").textContent = temporary ? "已放入蛋筐，仅当前页面有效" :
       days.size === eggCollection.length ? "恭喜你，已集齐全套鸡蛋！" : `已放入蛋筐 · ${days.size} / ${eggCollection.length}`;
+    if (!temporary) queueCloudSync();
     return true;
   }
 
   function openBasket() {
     syncBasket();
+    if (getCloudToken()) cloudSyncNow();
     const completed = state.level === 1 && state.status === "won";
     $("basket-play").textContent = completed ? "再挑战一次" : "返回游戏";
     $("basket-home").hidden = !completed;
@@ -1270,11 +1581,35 @@ function startApp() {
     reward.close();
     openBasket();
   });
+  $("basket-sync").addEventListener("click", openCloudDialog);
+  $("sync-close").addEventListener("click", () => syncDialog.close());
+  $("sync-save").addEventListener("click", saveCloudToken);
+  $("sync-now").addEventListener("click", () => {
+    if (!getCloudToken()) {
+      cloudError = "请先粘贴 GitHub 令牌并保存。";
+      paintCloud();
+      syncTokenInput.focus({ preventScroll: true });
+      return;
+    }
+    cloudSyncNow();
+  });
+  $("sync-clear").addEventListener("click", clearCloudToken);
+  syncTokenInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      saveCloudToken();
+    }
+  });
+  syncDialog.addEventListener("close", () => { syncTokenInput.value = ""; });
+  window.addEventListener("online", () => { if (getCloudToken()) cloudSyncNow(); });
   window.addEventListener("storage", event => {
     if (!event.key || event.key.startsWith(rewardPrefix)) syncBasket();
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) syncBasket();
+    if (!document.hidden) {
+      syncBasket();
+      if (getCloudToken()) cloudSyncNow();
+    }
   });
   function scheduleMidnight() {
     const midnight = new Date();
@@ -1305,9 +1640,20 @@ function startApp() {
   });
   soundSetting();
   setLevel(0);
+  paintCloud();
+  if (getCloudToken()) cloudSyncNow();
+  window.setInterval(() => {
+    if (!document.hidden && getCloudToken()) cloudSyncNow();
+  }, 300000);
+  if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) $("browser-warning").hidden = false;
 }
 
 if (typeof document !== "undefined") startApp();
-if (typeof module !== "undefined") module.exports = { createLevel, isOpen, newGame, takeTile, undoMove, shuffleBoard };
+if (typeof module !== "undefined") module.exports = {
+  createLevel, isOpen, newGame, takeTile, undoMove, shuffleBoard,
+  readBasket, readCloudSave, mergeCloudSave, cloudErrorText,
+  getCloudToken, setCloudToken, getCloudGistId, setCloudGistId,
+  githubRequest, findCloudGist,
+};
 </script></body>
 </html>

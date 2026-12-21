@@ -257,6 +257,10 @@ function localDay(date = new Date()) {
 
 // Each local date has a single slot, even when the game is open in two tabs.
 const rewardPrefix = "eggs:daily:";
+const cloudTokenKey = "eggs-cloud-token";
+const cloudGistKey = "eggs-cloud-gist";
+const cloudFileName = "eggs-save.json";
+const cloudDescription = "蛋了个蛋 · 云存档";
 const eggCollection = [
   { id: "toast-egg", name: "黄油吐司蛋", src: "assets/toast-egg.svg" },
   { id: "strawberry-egg", name: "草莓奶油蛋", src: "assets/strawberry-egg.svg" },
@@ -359,6 +363,117 @@ function readBasket() {
   return days;
 }
 
+function getCloudToken() {
+  try { return localStorage.getItem(cloudTokenKey) || ""; } catch { return ""; }
+}
+
+function setCloudToken(token) {
+  try {
+    if (token) localStorage.setItem(cloudTokenKey, token);
+    else localStorage.removeItem(cloudTokenKey);
+    return true;
+  } catch { return false; }
+}
+
+function getCloudGistId() {
+  try { return localStorage.getItem(cloudGistKey) || ""; } catch { return ""; }
+}
+
+function setCloudGistId(id) {
+  try {
+    if (id) localStorage.setItem(cloudGistKey, id);
+    else localStorage.removeItem(cloudGistKey);
+  } catch {}
+}
+
+function readCloudSave() {
+  const days = {};
+  try {
+    for (const key of Object.keys(localStorage).sort()) {
+      if (!key.startsWith(rewardPrefix)) continue;
+      const day = key.slice(rewardPrefix.length);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue;
+      const id = localStorage.getItem(key);
+      if (id) days[day] = id;
+    }
+  } catch {}
+  return { app: "dan-le-ge-dan", version: 1, updatedAt: new Date().toISOString(), days };
+}
+
+function mergeCloudSave(days) {
+  if (!days || typeof days !== "object") return false;
+  let merged = false;
+  for (const [day, id] of Object.entries(days)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || typeof id !== "string") continue;
+    if (id !== "pumpkin-egg" && !eggCollection.some(egg => egg.id === id)) continue;
+    const key = rewardPrefix + day;
+    try {
+      if (localStorage.getItem(key) !== null) continue;
+      localStorage.setItem(key, id);
+      merged = true;
+    } catch { break; }
+  }
+  return merged;
+}
+
+function cloudErrorText(error) {
+  if (error && error.status === 401) return "令牌无效或已过期，请重新生成后再试。";
+  if (error && error.status === 403) return "令牌缺少 Gists 权限，或 GitHub 暂时限流。";
+  if (error && error.status === 404) return "云端存档 Gist 找不到（可能已被删除）。";
+  if (error && error.status === 422) return "GitHub 拒绝了存档格式，请稍后再试。";
+  if (error instanceof TypeError) return "网络连接失败，请检查网络后重试。";
+  return "同步失败：" + (error && error.message ? error.message : "未知错误");
+}
+
+async function githubRequest(path, options = {}, token) {
+  const res = await fetch("https://api.github.com" + path, {
+    method: options.method || "GET",
+    headers: {
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + token,
+      "X-GitHub-Api-Version": "2022-11-28",
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
+    },
+    body: options.body,
+    cache: "no-store",
+    credentials: "omit",
+  });
+  if (!res.ok) {
+    let message = "";
+    try { const data = await res.json(); message = data && data.message ? data.message : ""; } catch {}
+    const error = new Error(message || `GitHub ${res.status}`);
+    error.status = res.status;
+    throw error;
+  }
+  if (res.status === 204) return null;
+  return res.json();
+}
+
+async function findCloudGist(token) {
+  const cached = getCloudGistId();
+  if (cached) {
+    try {
+      const gist = await githubRequest(`/gists/${encodeURIComponent(cached)}`, {}, token);
+      if (gist && gist.files && gist.files[cloudFileName]) return gist;
+      setCloudGistId("");
+    } catch (error) {
+      if (error && error.status === 404) setCloudGistId("");
+      else throw error;
+    }
+  }
+  for (let page = 1; page <= 5; page++) {
+    const gists = await githubRequest(`/gists?per_page=100&page=${page}`, {}, token);
+    if (!Array.isArray(gists)) break;
+    const found = gists.find(gist => gist.description === cloudDescription && gist.files && gist.files[cloudFileName]);
+    if (found) {
+      setCloudGistId(found.id);
+      return found;
+    }
+    if (gists.length < 100) break;
+  }
+  return null;
+}
+
 function startApp() {
   const $ = (id) => document.getElementById(id);
   const board = $("board");
@@ -369,6 +484,8 @@ function startApp() {
   const reward = $("reward");
   const collection = $("collection");
   const basketEggs = collection.querySelector(".basket-eggs");
+  const syncDialog = $("sync-dialog");
+  const syncTokenInput = $("sync-token");
   let days = new Map();
   let temporary = false;
   const levelButtons = [$("level-one"), $("level-two")];
@@ -386,6 +503,11 @@ function startApp() {
   let audioContext;
   let sound = false;
   try { sound = localStorage.getItem("eggs-sound") === "on"; } catch {}
+  let cloudBusy = false;
+  let cloudQueued = false;
+  let cloudError = "";
+  let cloudLastSync = 0;
+  let cloudTimer = 0;
 
   function paintBasket() {
     const today = days.get(localDay());
@@ -431,6 +553,151 @@ function startApp() {
     paintBasket();
   }
 
+  function paintCloud() {
+    const token = getCloudToken();
+    const badge = $("sync-badge");
+    const status = $("sync-status");
+    let state = "off";
+    let badgeText = "未开启";
+    let statusText = cloudError || "未开启云同步";
+    if (!token) {
+      state = cloudError ? "error" : "off";
+      badgeText = cloudError ? "失败" : badgeText;
+    } else if (cloudBusy) {
+      state = "busy";
+      badgeText = "同步中";
+      statusText = "正在同步…";
+    } else if (cloudError) {
+      state = "error";
+      badgeText = "失败";
+      statusText = cloudError;
+    } else if (cloudLastSync) {
+      state = "ok";
+      badgeText = "已同步";
+      statusText = `已同步 · ${new Date(cloudLastSync).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
+    } else {
+      state = "idle";
+      badgeText = "已连接";
+      statusText = "已连接，等待同步";
+    }
+    badge.dataset.state = state;
+    badge.textContent = badgeText;
+    status.dataset.state = state;
+    status.textContent = statusText;
+    $("sync-now").disabled = !token || cloudBusy;
+    $("sync-save").disabled = cloudBusy;
+    $("sync-clear").hidden = !token;
+    syncTokenInput.placeholder = token ? "已保存，留空则使用现有令牌" : "github_pat_... 或 ghp_...";
+  }
+
+  async function cloudSyncNow() {
+    const token = getCloudToken();
+    if (!token) {
+      cloudBusy = false;
+      cloudQueued = false;
+      paintCloud();
+      return;
+    }
+    if (cloudBusy) {
+      cloudQueued = true;
+      return;
+    }
+    cloudBusy = true;
+    cloudError = "";
+    paintCloud();
+    try {
+      let gist = await findCloudGist(token);
+      let remote = null;
+      if (gist) {
+        const file = gist.files[cloudFileName];
+        if (file && file.content) {
+          try { remote = JSON.parse(file.content); } catch {}
+        }
+      }
+      if (remote && remote.days && mergeCloudSave(remote.days)) syncBasket();
+      const content = JSON.stringify(readCloudSave());
+      if (!gist) {
+        gist = await githubRequest("/gists", {
+          method: "POST",
+          body: JSON.stringify({
+            description: cloudDescription,
+            public: false,
+            files: { [cloudFileName]: { content } },
+          }),
+        }, token);
+        if (gist && gist.id) setCloudGistId(gist.id);
+      } else {
+        await githubRequest(`/gists/${encodeURIComponent(gist.id)}`, {
+          method: "PATCH",
+          body: JSON.stringify({
+            description: cloudDescription,
+            files: { [cloudFileName]: { content } },
+          }),
+        }, token);
+      }
+      cloudLastSync = Date.now();
+    } catch (error) {
+      cloudError = cloudErrorText(error);
+    } finally {
+      cloudBusy = false;
+      paintCloud();
+      if (cloudQueued) {
+        cloudQueued = false;
+        cloudSyncNow();
+      }
+    }
+  }
+
+  function queueCloudSync() {
+    if (!getCloudToken()) return;
+    clearTimeout(cloudTimer);
+    cloudTimer = setTimeout(() => {
+      cloudTimer = 0;
+      if (getCloudToken()) cloudSyncNow();
+    }, 900);
+  }
+
+  function openCloudDialog() {
+    syncTokenInput.value = "";
+    paintCloud();
+    if (!syncDialog.open) syncDialog.showModal();
+    syncDialog.scrollTop = 0;
+    $("sync-save").focus({ preventScroll: true });
+  }
+
+  function saveCloudToken() {
+    const typed = syncTokenInput.value.trim();
+    const current = getCloudToken();
+    if (!typed && !current) {
+      cloudError = "请先粘贴 GitHub 令牌。";
+      paintCloud();
+      syncTokenInput.focus({ preventScroll: true });
+      return;
+    }
+    if (typed) {
+      if (!setCloudToken(typed)) {
+        cloudError = "浏览器无法保存令牌（可能禁用了本地存储）。";
+        paintCloud();
+        return;
+      }
+      if (typed !== current) setCloudGistId("");
+      syncTokenInput.value = "";
+    }
+    cloudError = "";
+    cloudLastSync = 0;
+    cloudSyncNow();
+  }
+
+  function clearCloudToken() {
+    if (typeof window.confirm === "function" && !window.confirm("退出云同步？本机和云端的收藏都会保留。")) return;
+    setCloudToken("");
+    setCloudGistId("");
+    cloudError = "";
+    cloudLastSync = 0;
+    syncTokenInput.value = "";
+    paintCloud();
+  }
+
   function awardDailyEgg(today) {
     loadBasket();
     const egg = drawDailyEgg(days, today);
@@ -451,11 +718,13 @@ function startApp() {
     reward.setAttribute("aria-label", `挑战成功！获得${egg.name}`);
     $("reward-note").textContent = temporary ? "已放入蛋筐，仅当前页面有效" :
       days.size === eggCollection.length ? "恭喜你，已集齐全套鸡蛋！" : `已放入蛋筐 · ${days.size} / ${eggCollection.length}`;
+    if (!temporary) queueCloudSync();
     return true;
   }
 
   function openBasket() {
     syncBasket();
+    if (getCloudToken()) cloudSyncNow();
     const completed = state.level === 1 && state.status === "won";
     $("basket-play").textContent = completed ? "再挑战一次" : "返回游戏";
     $("basket-home").hidden = !completed;
@@ -791,11 +1060,35 @@ function startApp() {
     reward.close();
     openBasket();
   });
+  $("basket-sync").addEventListener("click", openCloudDialog);
+  $("sync-close").addEventListener("click", () => syncDialog.close());
+  $("sync-save").addEventListener("click", saveCloudToken);
+  $("sync-now").addEventListener("click", () => {
+    if (!getCloudToken()) {
+      cloudError = "请先粘贴 GitHub 令牌并保存。";
+      paintCloud();
+      syncTokenInput.focus({ preventScroll: true });
+      return;
+    }
+    cloudSyncNow();
+  });
+  $("sync-clear").addEventListener("click", clearCloudToken);
+  syncTokenInput.addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      saveCloudToken();
+    }
+  });
+  syncDialog.addEventListener("close", () => { syncTokenInput.value = ""; });
+  window.addEventListener("online", () => { if (getCloudToken()) cloudSyncNow(); });
   window.addEventListener("storage", event => {
     if (!event.key || event.key.startsWith(rewardPrefix)) syncBasket();
   });
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) syncBasket();
+    if (!document.hidden) {
+      syncBasket();
+      if (getCloudToken()) cloudSyncNow();
+    }
   });
   function scheduleMidnight() {
     const midnight = new Date();
@@ -826,7 +1119,18 @@ function startApp() {
   });
   soundSetting();
   setLevel(0);
+  paintCloud();
+  if (getCloudToken()) cloudSyncNow();
+  window.setInterval(() => {
+    if (!document.hidden && getCloudToken()) cloudSyncNow();
+  }, 300000);
+  if (/MicroMessenger|QQ\//i.test(navigator.userAgent)) $("browser-warning").hidden = false;
 }
 
 if (typeof document !== "undefined") startApp();
-if (typeof module !== "undefined") module.exports = { createLevel, isOpen, newGame, takeTile, undoMove, shuffleBoard };
+if (typeof module !== "undefined") module.exports = {
+  createLevel, isOpen, newGame, takeTile, undoMove, shuffleBoard,
+  readBasket, readCloudSave, mergeCloudSave, cloudErrorText,
+  getCloudToken, setCloudToken, getCloudGistId, setCloudGistId,
+  githubRequest, findCloudGist,
+};
