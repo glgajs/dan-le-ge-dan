@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -163 244 269" stroke="#4b271b" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shell" cx=".38" cy=".3" r=".68">
+<stop stop-color="white"/>
+<stop offset=".74" stop-color="#fff9ea"/>
+<stop offset=".93" stop-color="#ffe9bb"/>
+<stop offset="1" stop-color="#ffc269"/>
+</radialGradient>
+</defs>
+<g transform="rotate(-4)">
+<path d="M-39 66Q-84 56-77 81Q-70 101-43 89L-24 79M40 66Q81 47 77 74Q74 91 48 86L28 79" fill="#f08a27"/>
+<path d="M-69 71q-2-5 13-3m120-3q4-1 6 3" stroke="#fff5be" stroke-width="4"/>
+<path d="M-78 19C-78-22-39-95 0-95S78-22 78 19C78 61 49 83 0 83S-78 61-78 19Z" fill="url(#shell)"/>
+<path d="M-68 38Q0 68 68 38L55 70Q0 93-55 70Z" fill="#e54a39"/>
+<path d="M-44 56Q0 72 44 56" stroke="#ffd15a" stroke-width="6" fill="none"/>
+<path d="M-69 35Q-90 32-101 10C-108-10-89-11-72 8M68 27Q92 27 100 2C105-16 87-17 74 1" fill="url(#shell)"/>
+<g fill="#ffad92" stroke="none">
+<ellipse cx="-48" cy="9" rx="12" ry="8"/>
+<ellipse cx="47" cy="9" rx="12" ry="8"/>
+</g>
+<path d="M-54 10l3-4m4 5 3-4m86 3 3-4m4 5 3-4" stroke="#f37968" stroke-width="2.2"/>
+<path d="M-41-15L-23-6L-42 1" fill="none" stroke-width="6"/>
+<g transform="scale(-1 1)">
+<path d="M-41-15L-23-6L-42 1" fill="none" stroke-width="6"/>
+</g>
+<path d="M-16 3Q-1 9 18 0Q22 30-2 27Q-14 25-16 3Z" fill="#a64548" stroke-width="4"/>
+<path d="M-9 18Q0 12 12 18Q4 30-9 18Z" fill="#ff9381" stroke-width="0"/>
+<path d="M-64-85Q-103-101-99-77Q-96-61-66-61M64-85Q103-101 99-77Q96-61 66-61" fill="none" stroke-width="8"/>
+<path d="M-76-86Q-72-44-47-39Q0-29 47-39Q72-44 76-86Z" fill="#cc4931"/>
+<ellipse cy="-86" rx="76" ry="19" fill="#ffc348"/>
+<ellipse cy="-86" rx="65" ry="13" fill="#ff6334" stroke-width="3"/>
+<path d="M-16-79L-9-133H9L16-79Q1-73-16-79Z" fill="#ffa83f"/>
+<ellipse cy="-132" rx="11" ry="4" fill="#7c3a19" stroke-width="3"/>
+<path d="M-56-83Q-79-121-42-107Q-34-133-22-112L-28-87Z" fill="#87cc55" stroke-width="4"/>
+<path d="M25-86L42-115L64-103L49-84Z" fill="#fff2ac" stroke-width="4"/>
+<path d="M-4-55Q9-57 11-46Q-1-38-11-48Z" fill="#ffdf62" stroke-width="3"/>
+<path d="M-35-129q-12-10 1-22m64 22q-9-10 2-19" fill="none" stroke="#b87853" stroke-width="4"/>
+<path d="M66 10Q68-17 90-24Q98 12 73 23Q55 33 43 23Q58 22 66 10Z" fill="#ff3d29" stroke-width="4"/>
+<path d="M78-20Q83-24 92-19L94-32" fill="none" stroke="#3c8c38" stroke-width="6"/>
+</g>
+</svg>

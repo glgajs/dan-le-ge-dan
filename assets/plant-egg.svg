@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -163 244 269" stroke="#4b271b" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shell" cx=".38" cy=".3" r=".68">
+<stop stop-color="white"/>
+<stop offset=".74" stop-color="#fff9ea"/>
+<stop offset=".93" stop-color="#ffe9bb"/>
+<stop offset="1" stop-color="#ffc269"/>
+</radialGradient>
+</defs>
+<g transform="rotate(5)">
+<path d="M-39 66Q-84 56-77 81Q-70 101-43 89L-24 79M40 66Q81 47 77 74Q74 91 48 86L28 79" fill="#5ba24f"/>
+<path d="M-69 71q-2-5 13-3m120-3q4-1 6 3" stroke="#fff5be" stroke-width="4"/>
+<path d="M-78 19C-78-22-39-95 0-95S78-22 78 19C78 61 49 83 0 83S-78 61-78 19Z" fill="url(#shell)"/>
+<path d="M-66 33Q0 61 66 33L55 72Q0 90-55 72Z" fill="#6bb85a"/>
+<path d="M-17 46Q-4 58 16 46" fill="none" stroke="#d9ef95" stroke-width="6"/>
+<path d="M-76 9Q-52 4-45 26Q-46 43-71 30M76 9Q52 4 45 26Q46 43 71 30" fill="url(#shell)" stroke-width="5"/>
+<g fill="#ffad92" stroke="none">
+<ellipse cx="-48" cy="9" rx="12" ry="8"/>
+<ellipse cx="47" cy="9" rx="12" ry="8"/>
+</g>
+<path d="M-54 10l3-4m4 5 3-4m86 3 3-4m4 5 3-4" stroke="#f37968" stroke-width="2.2"/>
+<path d="M-41-9Q-32 3-22-9" fill="none" stroke-width="6"/>
+<g transform="scale(-1 1)">
+<path d="M-41-9Q-32 3-22-9" fill="none" stroke-width="6"/>
+</g>
+<path d="M-12 9Q0 24 12 9" fill="none" stroke-width="5"/>
+<g stroke-width="4.5">
+<path d="M-14-87Q-45-104-72-128Q-85-74-31-66Z" fill="#65ae61"/>
+<path d="M28-69Q76-61 80-124Q34-121 15-91Z" fill="#72c5a5"/>
+<path d="M0-75Q-49-105-6-153Q37-125 0-75Z" fill="#9bdc85"/>
+<path d="M0-62Q-48-54-41-117Q-6-112 0-62Q38-65 39-123Q0-111 0-62Z" fill="#42b98d"/>
+<path d="M-61-80H61L48-41Q0-33-48-41Z" fill="#cb7245"/>
+<rect x="-69" y="-86" width="138" height="19" rx="6" fill="#ffad69"/>
+<path d="M-27-57l7 8 9-8 10 8 8-8 10 8 9-9" stroke="#ffe3aa" fill="none" stroke-width="4"/>
+</g>
+<path d="M-27 39Q0 54 27 39L23 67Q0 79-23 67Z" fill="#fbd875" stroke-width="4"/>
+<path d="M2 54Q-8 28-28 35Q-24 54 2 54Q29 47 18 27Q0 31 2 54" fill="#70b848" stroke-width="3.4"/>
+</g>
+</svg>

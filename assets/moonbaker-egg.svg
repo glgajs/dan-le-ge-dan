@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-122 -163 244 269" stroke="#4b271b" stroke-width="5.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<radialGradient id="shell" cx=".38" cy=".3" r=".68">
+<stop stop-color="white"/>
+<stop offset=".74" stop-color="#fff9ea"/>
+<stop offset=".93" stop-color="#ffe9bb"/>
+<stop offset="1" stop-color="#ffc269"/>
+</radialGradient>
+</defs>
+<g transform="rotate(-5)">
+<path d="M-39 66Q-84 56-77 81Q-70 101-43 89L-24 79M40 66Q81 47 77 74Q74 91 48 86L28 79" fill="#9b67a5"/>
+<path d="M-69 71q-2-5 13-3m120-3q4-1 6 3" stroke="#fff5be" stroke-width="4"/>
+<path d="M-78 19C-78-22-39-95 0-95S78-22 78 19C78 61 49 83 0 83S-78 61-78 19Z" fill="url(#shell)"/>
+<path d="M-65 34Q0 60 65 34L54 71Q0 90-54 71Z" fill="#a879bb"/>
+<path d="M-28 55Q0 69 28 55" fill="none" stroke="#ffe49a" stroke-width="6"/>
+<path d="M-76 9Q-52 4-45 26Q-46 43-71 30M76 9Q52 4 45 26Q46 43 71 30" fill="url(#shell)" stroke-width="5"/>
+<g fill="#ffad92" stroke="none">
+<ellipse cx="-48" cy="9" rx="12" ry="8"/>
+<ellipse cx="47" cy="9" rx="12" ry="8"/>
+</g>
+<path d="M-54 10l3-4m4 5 3-4m86 3 3-4m4 5 3-4" stroke="#f37968" stroke-width="2.2"/>
+<path d="M-41-9Q-32 3-22-9" fill="none" stroke-width="6"/>
+<g transform="scale(-1 1)">
+<path d="M-42-2Q-33-20-22-4" fill="none" stroke-width="6"/>
+</g>
+<path d="M-12 9Q0 24 12 9" fill="none" stroke-width="5"/>
+<path d="M-72-47Q-65-126 13-124Q72-121 91-61L54-79L64-51Z" fill="#6350a5"/>
+<path d="M-73-62Q-3-81 68-57L62-39Q0-56-71-35Z" fill="#c6a3f6"/>
+<circle cx="91" cy="-59" r="13" fill="#ffdf70"/>
+<path d="M11-117Q-14-97 16-88Q-20-69-26-98Q-21-125 11-117Z" fill="#ffdb6c" stroke-width="3"/>
+<path d="M38-109l5 10 11 2-9 7 2 11-9-6-10 6 3-11-9-7 11-2Z" fill="#fff2aa" stroke-width="3"/>
+<g transform="translate(0 53) rotate(-6)">
+<rect x="-64" y="-12" width="128" height="39" rx="13" fill="#544064"/>
+<path d="M-19-21Q-43 18-3 13Q-35 37-49 4Q-55-20-19-21Z" fill="#fdb949" stroke-width="4"/>
+<path d="M25-29L34-12L53-10L39 3L43 22L25 12L7 22L12 3L-2-10L17-12Z" fill="#ffd85b" stroke-width="4"/>
+<path d="M19-6l3-5m6 13 4-3" stroke="#b76a33" stroke-width="4"/>
+</g>
+</g>
+</svg>
