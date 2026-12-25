@@ -1,6 +1,6 @@
 /* 蛋了个蛋 — 离线外壳（PWA）
    网络正常时打开最新网页；GitHub Pages 打不开或断网时，用缓存的单文件版兜底。 */
-const CACHE = "eggs-shell-v4";
+const CACHE = "eggs-shell-v5";
 const SCOPE = new URL("./", self.location.href);
 const OFFLINE_URL = new URL("eggs-mobile.html", SCOPE).href;
 const SHELL = [

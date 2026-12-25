@@ -22,6 +22,9 @@ const layouts = [
   { name: "早餐牌桌", faces: foods, seed: 2 },
   { name: "家务日常", faces: household, seed: 26 },
 ];
+const extraFaces = [
+  { icon: "hard-mushroom", name: "红蘑菇" }, { icon: "hard-fish", name: "小蓝鱼" },
+];
 const levelNames = ["早餐入门", "满桌大考验"];
 const trayLimit = 7;
 const tileWidth = 64;
@@ -33,14 +36,26 @@ function grid(columns, rows) {
   return rows.flatMap(row => columns.map(column => [14 + column * 68, 12 + row * 69]));
 }
 
-function addBottomFans(layers) {
-  for (let i = 0; i < 11; i++) {
-    layers[i].push([14 + i * 9, 570], [422 - i * 9, 570]);
+function finishLayout(layers, hard) {
+  if (hard) {
+    // 32 extra tiles under the centre, plus five more in each fan.
+    layers.unshift(
+      grid([2, 3, 4], [2, 3, 4]),
+      grid([2.5, 3.5], [2.5, 3.5]),
+      grid([2, 3, 4], [2, 3]),
+      grid([2.5, 3.5], [2.5, 3.5]),
+      grid([2, 3, 4], [2, 3, 4]),
+    );
+  }
+  const count = hard ? 16 : 11;
+  const spacing = hard ? 8 : 9;
+  for (let i = 0; i < count; i++) {
+    layers[i].push([14 + i * spacing, 570], [422 - i * spacing, 570]);
   }
   return layers;
 }
 
-function householdPositions() {
+function householdPositions(hard) {
   const layers = [];
   // The upper block alternates full and half steps beneath the seven exposed caps.
   for (let tier = 0; tier < 7; tier++) {
@@ -68,15 +83,15 @@ function householdPositions() {
     const tip = layers[i + 5] ??= [];
     tip.push(...grid([3], [7.5]));
   }
-  return addBottomFans(layers);
+  return finishLayout(layers, hard);
 }
 
-function positions(level, variant = 0) {
+function positions(level, variant, hard) {
   if (level === 0) return [
     [[84, 34], [152, 34], [220, 34], [288, 34], [84, 102], [152, 102], [220, 102], [288, 102], [356, 102], [152, 170], [220, 170], [288, 170]],
     [[118, 55], [254, 55], [186, 123], [322, 123], [118, 191], [254, 191]],
   ];
-  if (variant === 1) return householdPositions();
+  if (variant === 1) return householdPositions(hard);
 
   const layers = [grid([3], [3.5])];
   const wings = [0, 1, 5, 6];
@@ -104,7 +119,7 @@ function positions(level, variant = 0) {
     ],
     grid([0, 6], [0, 7]),
   );
-  return addBottomFans(layers);
+  return finishLayout(layers, hard);
 }
 
 function randomFrom(seed) {
@@ -145,9 +160,11 @@ function isOpen(tile, remaining) {
   return remaining.has(tile.id) && tile.blockedBy.every((id) => !remaining.has(id));
 }
 
-function createLevel(level, variant = 0) {
+function createLevel(level, variant = 0, hardDay = null) {
+  const hard = level === 1 && Boolean(hardDay);
+  const faces = hard ? layouts[variant].faces.concat(extraFaces) : layouts[variant].faces;
   const tiles = [];
-  for (const [layer, coords] of positions(level, variant).entries()) {
+  for (const [layer, coords] of positions(level, variant, hard).entries()) {
     for (const [x, y] of coords) tiles.push({ id: tiles.length, x, y, layer, kind: -1, blockedBy: [] });
   }
   for (const tile of tiles) {
@@ -155,7 +172,8 @@ function createLevel(level, variant = 0) {
   }
 
   // Deal the faces along a legal removal order, so each fixed board has a solution.
-  const random = randomFrom(level === 0 ? 73 : layouts[variant].seed);
+  const seed = hard ? Number(hardDay.replaceAll("-", "")) : layouts[variant].seed;
+  const random = randomFrom(level === 0 ? 73 : seed);
   const remaining = new Set(tiles.map((tile) => tile.id));
   const solution = [];
   if (level === 0) {
@@ -173,15 +191,20 @@ function createLevel(level, variant = 0) {
 
   const deal = level === 0
     ? [0, 0, 0, 3, 4, 5, 3, 5, 4, 4, 3, 5, 1, 2, 1, 2, 1, 2]
-    : challengeDeal(tiles.length, random, layouts[variant].faces.length);
+    : challengeDeal(tiles.length, random, faces.length);
   solution.forEach((id, index) => { tiles[id].kind = deal[index]; });
-  return { tiles, solution };
+  return { tiles, solution, faces };
 }
 
-function newGame(level, variant = level === 1 ? Math.floor(Math.random() * layouts.length) : 0) {
-  const { tiles } = createLevel(level, variant);
+function newGame(level, variant, hardDay = null) {
+  if (level === 0) hardDay = null;
+  if (variant === undefined) {
+    const random = hardDay ? randomFrom(Math.imul(Number(hardDay.replaceAll("-", "")), 2654435761)) : Math.random;
+    variant = level === 1 ? Math.floor(random() * layouts.length) : 0;
+  }
+  const { tiles, faces } = createLevel(level, variant, hardDay);
   return {
-    level, variant, faces: layouts[variant].faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
+    level, variant, hardDay, faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
     status: "playing", snapshot: null, undoUsed: false, shuffleUsed: false, reviveUsed: false,
   };
 }
@@ -334,11 +357,14 @@ const eggCollection = [
   { id: "moonbaker-egg", name: "月光烘焙蛋", src: "assets/moonbaker-egg.svg", motto: "等月亮烤得金黄，就可以出炉啦。" },
 ];
 
-function drawDailyEgg(days, today) {
-  if (days.has(today)) return null;
+function drawEggs(days, count) {
   const owned = new Set(days.values());
   const pool = eggCollection.filter(egg => !owned.has(egg));
-  return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  const result = [];
+  while (pool.length && result.length < count) {
+    result.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));
+  }
+  return result;
 }
 
 function readBasket() {
@@ -482,6 +508,10 @@ function startApp() {
   const shuffle = $("shuffle");
   const dialog = $("dialog");
   const reward = $("reward");
+  const choice = $("egg-choice");
+  const pickList = $("choice-list");
+  const confirmChoice = $("choice-confirm");
+  const choiceKey = day => "eggs:pending-choice:" + day;
   const collection = $("collection");
   const basketEggs = collection.querySelector(".basket-eggs");
   const syncDialog = $("sync-dialog");
@@ -515,10 +545,10 @@ function startApp() {
     const entries = [...days].sort(([a], [b]) => b.localeCompare(a));
     $("basket-count").textContent = days.size;
     $("daily-status").textContent = complete ? "全套鸡蛋已集齐！" :
-      today ? `今日已获得「${today.name}」` : "每日首通第二关，随机获得 1 枚新蛋";
+      today ? `今日已获得「${today.name}」` : "每日限领一枚 · 普通随机，困难三选一";
     $("basket-contents").textContent = `${complete ? "已集齐" : "已收集"} ${days.size} / ${eggCollection.length}`;
     $("basket-status").textContent = complete ? "全套到齐，满满一筐！" :
-      today ? `今日获得「${today.name}」，明天再来吧！` : "每天首次通关第二关，随机获得一枚未收集的蛋。";
+      today ? `今日获得「${today.name}」，明天再来吧！` : "每天首通第二关可领一枚新蛋。普通随机，困难三选一。";
     $("basket-warning").hidden = !temporary;
     $("completed").querySelector("img").src = (today ?? entries[0]?.[1] ?? eggCollection[0]).src;
     basketEggs.replaceChildren();
@@ -698,13 +728,7 @@ function startApp() {
     paintCloud();
   }
 
-  function awardDailyEgg(today) {
-    loadBasket();
-    const egg = drawDailyEgg(days, today);
-    if (!egg) {
-      paintBasket();
-      return false;
-    }
+  function awardDailyEgg(today, egg) {
     if (!temporary) {
       try { localStorage.setItem(rewardPrefix + today, egg.id); }
       catch { temporary = true; }
@@ -719,7 +743,83 @@ function startApp() {
     $("reward-note").textContent = temporary ? "已放入蛋筐，仅当前页面有效" :
       days.size === eggCollection.length ? "恭喜你，已集齐全套鸡蛋！" : `已放入蛋筐 · ${days.size} / ${eggCollection.length}`;
     if (!temporary) queueCloudSync();
-    return true;
+    reward.showModal();
+  }
+
+  function pendingChoices(day) {
+    try {
+      const ids = JSON.parse(localStorage.getItem(choiceKey(day)));
+      if (!Array.isArray(ids)) return [];
+      const owned = new Set(days.values());
+      return [...new Set(ids)].map(id => eggCollection.find(egg => egg.id === id))
+        .filter(egg => egg && !owned.has(egg)).slice(0, 3);
+    } catch { return []; }
+  }
+
+  function showChoices(day, eggs) {
+    let selected = null;
+    try { localStorage.setItem(choiceKey(day), JSON.stringify(eggs.map(egg => egg.id))); } catch {}
+    confirmChoice.disabled = true;
+    const last = days.size === eggCollection.length - 1;
+    $("choice-title").textContent = last ? "最后一枚新蛋" : "选一枚带回家";
+    $("choice-copy").textContent = last ? "收下它，就集齐全套啦！" :
+      eggs.length === 3 ? "今日奖励三选一，选好后放入蛋筐。" : "选一枚新蛋放入蛋筐。";
+    pickList.replaceChildren(...eggs.map(egg => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.setAttribute("aria-pressed", "false");
+      const image = new Image();
+      image.alt = "";
+      image.src = egg.src;
+      card.append(image, egg.name);
+      card.onclick = () => {
+        selected = egg;
+        for (const item of pickList.children) item.setAttribute("aria-pressed", String(item === card));
+        confirmChoice.disabled = false;
+      };
+      return card;
+    }));
+    confirmChoice.onclick = () => {
+      if (!selected || confirmChoice.disabled) return;
+      confirmChoice.disabled = true;
+      resolveReward(day, true, selected);
+    };
+    if (!choice.open) choice.showModal();
+    if (eggs.length === 1) pickList.firstChild.click();
+  }
+
+  // Recheck ownership inside the lock both when offering and claiming an egg.
+  function resolveReward(day, hard, selected = null) {
+    const game = state;
+    const resolve = () => {
+      if (state !== game) return;
+      syncBasket();
+      const full = days.size === eggCollection.length;
+      const choices = pendingChoices(day);
+      const available = !full && !days.has(day);
+      const choose = hard || choices.length > 0;
+      const valid = selected && ![...days.values()].includes(selected) && (!choices.length || choices.includes(selected));
+      if (available && choose && !valid) {
+        showChoices(day, choices.length ? choices : drawEggs(days, 3));
+        return;
+      }
+      if (choice.open) choice.close();
+      if (available) {
+        awardDailyEgg(day, selected ?? drawEggs(days, 1)[0]);
+      } else {
+        showDialog({
+          title: hard ? "困难模式通关！" : "两关都通关了！",
+          copy: full ? "全套鸡蛋已集齐，可以去蛋筐查看收藏。" : "今天已经领过一枚蛋了，明天再来吧！",
+          icon: "tart", primary: "再挑战一次", onPrimary: replay,
+          secondary: "查看蛋筐", onSecondary: openBasket,
+        });
+      }
+      if (hard) {
+        try { localStorage.removeItem(choiceKey(day)); } catch {}
+      }
+    };
+    if (navigator.locks) return navigator.locks.request("eggs:draw", resolve);
+    resolve();
   }
 
   function openBasket() {
@@ -861,6 +961,7 @@ function startApp() {
 
   window.render_game_to_text = () => JSON.stringify({
     level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
+    hardDay: state.hardDay, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
     tray: slots.map(slot => slot.getAttribute("aria-label")),
     matching: Boolean(pendingMatch), reserve: state.reserve.map(tile => state.faces[tile.kind].name),
     remaining: state.remaining.size, collected: days.size, total: eggCollection.length,
@@ -924,16 +1025,23 @@ function startApp() {
     next?.focus({ preventScroll: true });
   }
 
-  function setLevel(level, moveFocus = false) {
-    state = newGame(level);
+  function replay() {
+    setLevel(state.level, true, Boolean(state.hardDay));
+  }
+
+  function setLevel(level, moveFocus = false, hard = false) {
+    state = newGame(level, undefined, hard ? localDay() : null);
     board.classList.remove("shuffled");
     const boardHeight = boardHeights[level];
     document.body.classList.toggle("challenge", level === 1);
     const layout = layouts[state.variant];
+    $("level-two").querySelector("small").textContent = level === 1
+      ? `${hard ? "困难模式" : "普通模式"} · ${state.tiles.length} 张`
+      : "双棋盘随机挑战 · 294 张";
     $("layout-name").textContent = level === 1 ? `第二关 · ${layout.name}` : "本局菜单";
     board.setAttribute("aria-label", layout.name + "牌堆");
     board.style.aspectRatio = `500 / ${boardHeight}`;
-    $("level-title").textContent = levelNames[level];
+    $("level-title").textContent = hard ? "困难模式" : levelNames[level];
     buttons = state.tiles.map((tile) => {
       const button = document.createElement("button");
       button.className = "tile";
@@ -948,15 +1056,16 @@ function startApp() {
     board.replaceChildren(...buttons);
     resetTray();
     refresh();
-    $("announcement").textContent = `${levelNames[level]}，${layout.name}，共 ${state.remaining.size} 张牌。`;
+    $("announcement").textContent = `${$("level-title").textContent}，${layout.name}，共 ${state.remaining.size} 张牌。`;
     if (moveFocus) focusTile();
   }
 
-  function showDialog({ title, copy, icon = "egg", primary, onPrimary, secondary, onSecondary }) {
+  function showDialog({ title, copy, icon = "egg", primary, onPrimary, secondary, onSecondary, modes = false }) {
     $("dialog-title").textContent = title;
     $("dialog-copy").textContent = copy;
     $("dialog-icon").setAttribute("href", `#${icon}`);
     $("dialog-primary").textContent = primary;
+    $("dialog-hard").hidden = !modes;
     $("dialog-secondary").hidden = !secondary;
     $("dialog-secondary").textContent = secondary ?? "";
     primaryAction = onPrimary;
@@ -976,29 +1085,22 @@ function startApp() {
     restored.focus({ preventScroll: true });
   }
 
-  async function finish(today) {
+  function chooseMode() {
+    loadBasket();
+    const copy = days.size === eggCollection.length ? "全套已集齐，两种模式都可以继续挑战。" :
+      days.has(localDay()) ? "今日奖励已领取，两种模式都可以继续挑战。" :
+      "每日首通只领一枚蛋。普通随机获得，困难可从三枚新蛋中挑一枚。";
+    showDialog({ title: "第一关通关！", copy, modes: true, primary: "挑战第二关 →", onPrimary: () => setLevel(1, true), secondary: "再玩一次", onSecondary: () => setLevel(0, true) });
+  }
+
+  function finish(today) {
     if (state.status === "won") {
-      if (state.level === 0) {
-        showDialog({ title: "第一关通关！", copy: "热身完毕，下一桌的牌叠得更高。", primary: "挑战第二关 →", onPrimary: () => setLevel(1, true), secondary: "再玩一次", onSecondary: () => setLevel(0, true) });
-        return;
-      }
-      const wonGame = state;
-      // Serialize draws from multiple tabs where Web Locks are supported.
-      const awarded = navigator.locks
-        ? await navigator.locks.request("eggs:draw", () => awardDailyEgg(today)).catch(() => awardDailyEgg(today))
-        : awardDailyEgg(today);
-      if (state !== wonGame) return;
-      if (awarded) reward.showModal();
-      else showDialog({
-        title: "两关都通关了！",
-        copy: days.size === eggCollection.length ? "全套鸡蛋已集齐，可以去蛋筐查看收藏。" : "今日首通奖励已放入蛋筐，明天再来领新蛋吧！",
-        icon: "tart", primary: "再挑战一次", onPrimary: () => setLevel(1, true),
-        secondary: "查看蛋筐", onSecondary: openBasket,
-      });
+      if (state.level === 0) chooseMode();
+      else resolveReward(today, Boolean(state.hardDay));
     } else {
       playTone("lost");
       const canUndo = Boolean(state.snapshot && !state.undoUsed);
-      showDialog({ title: "暂存槽满啦", copy: `本局复活已用，还差 ${state.remaining.size + state.reserve.length + state.tray.length} 张牌清桌。`, icon: "tea", primary: "重开本关", onPrimary: () => setLevel(state.level, true), secondary: canUndo ? "撤回最后一步" : null, onSecondary: undo });
+      showDialog({ title: "暂存槽满啦", copy: `本局复活已用，还差 ${state.remaining.size + state.reserve.length + state.tray.length} 张牌清桌。`, icon: "tea", primary: "重开本关", onPrimary: replay, secondary: canUndo ? "撤回最后一步" : null, onSecondary: undo });
     }
   }
 
@@ -1050,7 +1152,7 @@ function startApp() {
   $("basket-close").addEventListener("click", () => collection.close());
   $("basket-play").addEventListener("click", () => {
     collection.close();
-    if (state.level === 1 && state.status === "won") setLevel(1, true);
+    if (state.level === 1 && state.status === "won") replay();
   });
   $("basket-home").addEventListener("click", () => {
     collection.close();
@@ -1101,10 +1203,12 @@ function startApp() {
   syncBasket();
   scheduleMidnight();
   $("undo").addEventListener("click", undo);
-  $("restart").addEventListener("click", () => setLevel(state.level, true));
-  $("next").addEventListener("click", () => setLevel(1, true));
+  $("restart").addEventListener("click", replay);
+  $("next").addEventListener("click", chooseMode);
+  $("dialog-hard").addEventListener("click", () => { dialog.close(); setLevel(1, true, true); });
+  choice.addEventListener("cancel", event => event.preventDefault());
   levelButtons.forEach((button, level) => button.addEventListener("click", () => { if (state.level !== level) setLevel(level, true); }));
-  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "第二关每次开局随机抽取「早餐牌桌」或「家务日常」。点击没被压住的牌，凑齐 3 张相同牌自动消除。洗牌、撤回各一次。首次满槽自动移出左侧 3 张，可随时点回。再次满槽就失败，消完所有牌即可通关。", primary: "知道了" }));
+  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，点一下放回。再次满槽就失败。每局可洗牌、撤回各一次。第二关普通随机开局，困难模式每天一局新牌，当天可反复挑战。每天只领一枚，普通随机，困难三选一。", primary: "知道了" }));
   $("sound").addEventListener("click", () => {
     sound = !sound;
     try { localStorage.setItem("eggs-sound", sound ? "on" : "off"); } catch {}
@@ -1119,6 +1223,9 @@ function startApp() {
   });
   soundSetting();
   setLevel(0);
+  const today = localDay();
+  const pending = pendingChoices(today);
+  if (!days.has(today) && pending.length) showChoices(today, pending);
   paintCloud();
   if (getCloudToken()) cloudSyncNow();
   window.setInterval(() => {

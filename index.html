@@ -84,6 +84,23 @@
       </g>
       <path d="M24 15Q29 9 36 13M12 25L15 22" fill="none" stroke="#9ae371" stroke-width="4" stroke-linecap="round"/>
     </symbol>
+    <symbol id="hard-mushroom" viewBox="0 0 64 64">
+      <path d="M24 27L17 49Q17 58 32 58T47 49L40 27Z" fill="#ffdfad" stroke="#753627" stroke-width="3"/>
+      <path d="M5 31C5 18 17 6 32 6S59 18 59 31Q59 40 32 37Q5 40 5 31Z" fill="#eb423a" stroke="#753627" stroke-width="3"/>
+      <g fill="#fff5d7"><circle cx="18" cy="25" r="5"/><circle cx="32" cy="15" r="6"/><circle cx="46" cy="26" r="5"/></g>
+    </symbol>
+    <symbol id="hard-fish" viewBox="0 0 64 64">
+      <g stroke="#1f4778" stroke-width="3" stroke-linejoin="round">
+        <path d="M24 21L37 9L42 25M23 42L36 54L39 42M42 32L57 19V46Z" fill="#3989e0"/>
+        <path d="M6 32Q22 4 49 32Q22 60 6 32Z" fill="#54ceee"/>
+        <path d="M25 21Q33 31 25 43M35 23Q41 31 35 41" fill="none"/>
+        <circle cx="17" cy="30" r="2" fill="#14254c"/>
+      </g>
+    </symbol>
+    <symbol id="hard-flame" viewBox="0 0 32 32">
+      <path d="M15 2c2 8-7 8-5 15-3-1-4-4-4-4-8 19 23 23 22 5 0-4-3-8-5-9 1 5-2 6-2 6S23 7 15 2Z" fill="#ff8734" stroke="#9a3117" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M16 16c0 4-5 5-5 9a5.5 5.5 0 0 0 11-1c0-2-2-5-6-8Z" fill="#ffe881"/>
+    </symbol>
     <symbol id="mascot" viewBox="0 0 230 178">
       <ellipse cx="119" cy="151" rx="87" ry="13" fill="#e7bb75" opacity=".27"/>
       <path d="M49 115c-10-14 1-29 19-30 10-1 17-7 22-18 8-19 25-29 45-25 17 3 18 17 31 22 16 6 31 6 36 20 7 19-9 33-17 40-7 6-4 16-15 22-16 9-30 0-42 0-12 1-21 12-40 8-12-2-13-12-21-17-8-5-13-11-18-22Z" fill="#e1a654" opacity=".38" transform="translate(0 4)"/>
@@ -177,7 +194,7 @@
           <button id="undo" class="quiet-button control" type="button" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-undo"/></svg>撤回一步</button>
           <button id="shuffle" class="quiet-button control" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-shuffle"/></svg><span>洗牌</span><b class="power-count">1</b></button>
           <button id="restart" class="quiet-button control" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-restart"/></svg>重开本关</button>
-          <button id="next" class="strong-button" type="button" hidden>挑战第二关 →</button>
+          <button id="next" class="strong-button" type="button" hidden>选择第二关模式 →</button>
         </div>
         <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
       </section>
@@ -202,6 +219,14 @@
     </div>
     <footer class="site-footer"><span></span> 今天的快乐，从一颗蛋开始。 <span></span></footer>
   </main>
+
+  <dialog id="egg-choice" aria-labelledby="choice-title" aria-describedby="choice-copy">
+    <div class="choice-label"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#hard-flame"/></svg>困难模式通关</div>
+    <h2 id="choice-title">选一枚带回家</h2>
+    <p id="choice-copy">今天的首通奖励，选好后放入蛋筐。</p>
+    <div id="choice-list" role="group" aria-label="可选的鸡蛋"></div>
+    <button type="button" id="choice-confirm" class="strong-button" disabled>放入蛋筐</button>
+  </dialog>
 
   <dialog id="reward" aria-label="挑战成功" aria-describedby="reward-note">
     <div class="reward-scene">
@@ -272,6 +297,7 @@
     <p id="dialog-copy"></p>
     <div class="dialog-actions">
       <button id="dialog-primary" class="strong-button" type="button"></button>
+      <button id="dialog-hard" class="strong-button" type="button" hidden><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#hard-flame"/></svg>困难模式<small>336 张 · 三选一</small></button>
       <button id="dialog-secondary" class="quiet-button" type="button" hidden></button>
     </div>
   </dialog>
