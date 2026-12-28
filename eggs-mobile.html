@@ -592,8 +592,8 @@ const household = [
   { icon: "home-basket", name: "洗衣篮" }, { icon: "home-soap", name: "香皂" },
 ];
 const layouts = [
-  { name: "早餐牌桌", faces: foods, seed: 2 },
-  { name: "家务日常", faces: household, seed: 26 },
+  { name: "早餐牌桌", faces: foods },
+  { name: "家务日常", faces: household },
 ];
 const extraFaces = [
   { icon: "hard-mushroom", name: "红蘑菇" }, { icon: "hard-fish", name: "小蓝鱼" },
@@ -744,9 +744,9 @@ function createLevel(level, variant = 0, hardDay = null) {
     tile.blockedBy = tiles.filter((above) => above.layer > tile.layer && overlaps(tile, above)).map((above) => above.id);
   }
 
-  // Deal the faces along a legal removal order, so each fixed board has a solution.
-  const seed = hard ? Number(hardDay.replaceAll("-", "")) : layouts[variant].seed;
-  const random = randomFrom(level === 0 ? 73 : seed);
+  // Only the tutorial and daily hard mode repeat a deal.
+  const random = level === 0 ? randomFrom(73)
+    : hard ? randomFrom(Number(hardDay.replaceAll("-", ""))) : Math.random;
   const remaining = new Set(tiles.map((tile) => tile.id));
   const solution = [];
   if (level === 0) {
