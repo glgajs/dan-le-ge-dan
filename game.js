@@ -22,9 +22,6 @@ const layouts = [
   { name: "早餐牌桌", faces: foods },
   { name: "家务日常", faces: household },
 ];
-const extraFaces = [
-  { icon: "hard-mushroom", name: "红蘑菇" }, { icon: "hard-fish", name: "小蓝鱼" },
-];
 const levelNames = ["早餐入门", "满桌大考验"];
 const trayLimit = 7;
 const tileWidth = 64;
@@ -48,7 +45,7 @@ function finishLayout(layers, hard) {
     );
   }
   const count = hard ? 16 : 11;
-  const spacing = hard ? 8 : 9;
+  const spacing = 90 / (count - 1);
   for (let i = 0; i < count; i++) {
     layers[i].push([14 + i * spacing, 570], [422 - i * spacing, 570]);
   }
@@ -160,9 +157,8 @@ function isOpen(tile, remaining) {
   return remaining.has(tile.id) && tile.blockedBy.every((id) => !remaining.has(id));
 }
 
-function createLevel(level, variant = 0, hardDay = null) {
-  const hard = level === 1 && Boolean(hardDay);
-  const faces = hard ? layouts[variant].faces.concat(extraFaces) : layouts[variant].faces;
+function createLevel(level, variant = 0, hard = false) {
+  const faces = layouts[variant].faces;
   const tiles = [];
   for (const [layer, coords] of positions(level, variant, hard).entries()) {
     for (const [x, y] of coords) tiles.push({ id: tiles.length, x, y, layer, kind: -1, blockedBy: [] });
@@ -171,9 +167,8 @@ function createLevel(level, variant = 0, hardDay = null) {
     tile.blockedBy = tiles.filter((above) => above.layer > tile.layer && overlaps(tile, above)).map((above) => above.id);
   }
 
-  // Only the tutorial and daily hard mode repeat a deal.
-  const random = level === 0 ? randomFrom(73)
-    : hard ? randomFrom(Number(hardDay.replaceAll("-", ""))) : Math.random;
+  // Only the tutorial repeats a deal.
+  const random = level === 0 ? randomFrom(73) : Math.random;
   const remaining = new Set(tiles.map((tile) => tile.id));
   const solution = [];
   if (level === 0) {
@@ -196,15 +191,12 @@ function createLevel(level, variant = 0, hardDay = null) {
   return { tiles, solution, faces };
 }
 
-function newGame(level, variant, hardDay = null) {
-  if (level === 0) hardDay = null;
-  if (variant === undefined) {
-    const random = hardDay ? randomFrom(Math.imul(Number(hardDay.replaceAll("-", "")), 2654435761)) : Math.random;
-    variant = level === 1 ? Math.floor(random() * layouts.length) : 0;
-  }
-  const { tiles, faces } = createLevel(level, variant, hardDay);
+function newGame(level, variant, hard = false) {
+  if (level === 0) hard = false;
+  variant ??= level === 1 ? Math.floor(Math.random() * layouts.length) : 0;
+  const { tiles, faces } = createLevel(level, variant, hard);
   return {
-    level, variant, hardDay, faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
+    level, variant, hard, faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
     status: "playing", snapshot: null, undoUsed: false, shuffleUsed: false, reviveUsed: false,
   };
 }
@@ -961,7 +953,7 @@ function startApp() {
 
   window.render_game_to_text = () => JSON.stringify({
     level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
-    hardDay: state.hardDay, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
+    hard: state.hard, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
     tray: slots.map(slot => slot.getAttribute("aria-label")),
     matching: Boolean(pendingMatch), reserve: state.reserve.map(tile => state.faces[tile.kind].name),
     remaining: state.remaining.size, collected: days.size, total: eggCollection.length,
@@ -1026,11 +1018,11 @@ function startApp() {
   }
 
   function replay() {
-    setLevel(state.level, true, Boolean(state.hardDay));
+    setLevel(state.level, true, state.hard);
   }
 
   function setLevel(level, moveFocus = false, hard = false) {
-    state = newGame(level, undefined, hard ? localDay() : null);
+    state = newGame(level, undefined, hard);
     board.classList.remove("shuffled");
     const boardHeight = boardHeights[level];
     document.body.classList.toggle("challenge", level === 1);
@@ -1096,7 +1088,7 @@ function startApp() {
   function finish(today) {
     if (state.status === "won") {
       if (state.level === 0) chooseMode();
-      else resolveReward(today, Boolean(state.hardDay));
+      else resolveReward(today, state.hard);
     } else {
       playTone("lost");
       const canUndo = Boolean(state.snapshot && !state.undoUsed);
@@ -1208,7 +1200,7 @@ function startApp() {
   $("dialog-hard").addEventListener("click", () => { dialog.close(); setLevel(1, true, true); });
   choice.addEventListener("cancel", event => event.preventDefault());
   levelButtons.forEach((button, level) => button.addEventListener("click", () => { if (state.level !== level) setLevel(level, true); }));
-  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，点一下放回。再次满槽就失败。每局可洗牌、撤回各一次。第二关普通随机开局，困难模式每天一局新牌，当天可反复挑战。每天只领一枚，普通随机，困难三选一。", primary: "知道了" }));
+  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，点一下放回。再次满槽就失败。每局可洗牌、撤回各一次。第二关每局随机发牌，普通 294 张，困难 336 张。每天只领一枚，普通随机，困难三选一。", primary: "知道了" }));
   $("sound").addEventListener("click", () => {
     sound = !sound;
     try { localStorage.setItem("eggs-sound", sound ? "on" : "off"); } catch {}
