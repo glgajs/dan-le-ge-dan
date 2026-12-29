@@ -562,7 +562,7 @@ function startApp() {
     });
   }
 
-  // 只切换视图，不清空对局；从蛋筐回来或点「开饭啦」都会接着当前牌局。
+  // 第一关可以续玩，离开第二关回主页后从第一关重新开始。
   function enterGame(level = null) {
     if (collection.open) collection.close();
     setMobileMenu(false);
@@ -581,6 +581,7 @@ function startApp() {
     if (collection.open) collection.close();
     setMobileMenu(false);
     document.body.classList.add("home-mode");
+    if (state.level === 1) setLevel(0);
     homeView.hidden = false;
     fitHomeStage();
     paintHomeProgress();
@@ -1094,7 +1095,12 @@ function startApp() {
     }
   }
 
+  let touchInput = false;
+  document.addEventListener("pointerdown", event => { touchInput = event.pointerType === "touch"; });
+  document.addEventListener("keydown", () => { touchInput = false; });
+
   function focusTile() {
+    if (touchInput) return;
     const next = buttons.find(button => !button.hidden && !button.disabled) ?? reserve.firstElementChild;
     next?.focus({ preventScroll: true });
   }
@@ -1156,7 +1162,7 @@ function startApp() {
     playTone("undo");
     $("announcement").textContent = "已撤回上一步。";
     const restored = state.remaining.has(id) ? buttons[id] : reserve.querySelector(`[data-id="${id}"]`);
-    restored.focus({ preventScroll: true });
+    if (!touchInput) restored.focus({ preventScroll: true });
   }
 
   function chooseMode() {
