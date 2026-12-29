@@ -531,6 +531,7 @@ function startApp() {
   let cloudLastSync = 0;
   let cloudTimer = 0;
   const homeView = $("home-view");
+  const gameMenu = $("game-menu-dialog");
   const homeMenuButton = homeView.querySelector(".hm-mobile .menu-btn");
   const homeMobileMenu = $("hm-mobile-menu");
 
@@ -1032,6 +1033,7 @@ function startApp() {
 
   window.render_game_to_text = () => JSON.stringify({
     view: document.body.classList.contains("home-mode") ? "home" : "game",
+    menuOpen: gameMenu.open,
     level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
     hard: state.hard, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
     tray: slots.map(slot => slot.getAttribute("aria-label")),
@@ -1332,6 +1334,17 @@ function startApp() {
     }
   });
   $("brand-home").addEventListener("click", openHome);
+  $("game-menu").addEventListener("click", () => {
+    const first = state.level === 0;
+    $("game-menu-title").textContent = first ? "第一关菜单" : "第二关菜单";
+    $("menu-first").hidden = first;
+    $("menu-restart").textContent = first ? "重开第一关" : "重开";
+    gameMenu.showModal();
+  });
+  $("menu-close").addEventListener("click", () => gameMenu.close());
+  $("menu-home").addEventListener("click", () => { gameMenu.close(); openHome(); });
+  $("menu-first").addEventListener("click", () => { gameMenu.close(); enterGame(0); });
+  $("menu-restart").addEventListener("click", () => { gameMenu.close(); replay(); });
   window.addEventListener("resize", fitHomeStage);
   fitHomeStage();
   soundSetting();

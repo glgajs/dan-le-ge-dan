@@ -134,6 +134,10 @@ dialog::backdrop { background: #432d246e; }
 dialog h2 { margin: 0; font-size: 24px; }
 dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7; }
 .dialog-actions { display: grid; gap: 7px; }
+#game-menu { background: #ffd27a; border-color: #eab257; color: #583018; }
+#game-menu:hover { background: #ffc55a; }
+#game-menu-dialog .dialog-actions { margin-top: 18px; gap: 10px; }
+#game-menu-dialog .dialog-actions button { min-height: 44px; font-size: 15px; }
 #dialog-hard { background: #fff0e3; border-color: #ec9660; color: #923612; gap: 7px; }
 #dialog-hard:hover { background: #ffe1bf; }
 #dialog-hard svg, .choice-label svg { width: 21px; height: 21px; }
@@ -252,12 +256,15 @@ dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7
   .revive-heading small { font-size: 11px; }
   .side { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 460px) {
+  .header-actions #sound span, .header-actions #help span { display: none; }
+  .header-actions #sound, .header-actions #help { width: 35px; }
+}
 @media (max-width: 370px) {
   .game-footer .control svg { display: none; }
   .revive-heading small { max-width: 8em; }
   .header-inner { gap: 4px; padding: 0 7px; }
   .header-actions .quiet-button { gap: 4px; padding: 5px; }
-  .header-actions .quiet-button:not(#basket) span { display: none; }
-  .header-actions .quiet-button:not(#basket) { width: 33px; }
+  #brand-home > span:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

@@ -147,6 +147,10 @@ dialog::backdrop { background: #432d246e; }
 dialog h2 { margin: 0; font-size: 24px; }
 dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7; }
 .dialog-actions { display: grid; gap: 7px; }
+#game-menu { background: #ffd27a; border-color: #eab257; color: #583018; }
+#game-menu:hover { background: #ffc55a; }
+#game-menu-dialog .dialog-actions { margin-top: 18px; gap: 10px; }
+#game-menu-dialog .dialog-actions button { min-height: 44px; font-size: 15px; }
 #dialog-hard { background: #fff0e3; border-color: #ec9660; color: #923612; gap: 7px; }
 #dialog-hard:hover { background: #ffe1bf; }
 #dialog-hard svg, .choice-label svg { width: 21px; height: 21px; }
@@ -265,13 +269,16 @@ dialog p { margin: 8px 0 19px; color: #6d5140; font-size: 14px; line-height: 1.7
   .revive-heading small { font-size: 11px; }
   .side { grid-template-columns: minmax(0, 1fr); }
 }
+@media (max-width: 460px) {
+  .header-actions #sound span, .header-actions #help span { display: none; }
+  .header-actions #sound, .header-actions #help { width: 35px; }
+}
 @media (max-width: 370px) {
   .game-footer .control svg { display: none; }
   .revive-heading small { max-width: 8em; }
   .header-inner { gap: 4px; padding: 0 7px; }
   .header-actions .quiet-button { gap: 4px; padding: 5px; }
-  .header-actions .quiet-button:not(#basket) span { display: none; }
-  .header-actions .quiet-button:not(#basket) { width: 33px; }
+  #brand-home > span:last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -942,6 +949,9 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
         <button id="basket" class="quiet-button" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-basket"/></svg>蛋筐<span id="basket-count">0</span></button>
         <button id="sound" class="quiet-button" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use id="sound-icon" href="#sound-off"/></svg><span>音效</span></button>
         <button id="help" class="quiet-button" type="button" aria-label="怎么玩"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-help"/></svg><span>怎么玩</span></button>
+        <button id="game-menu" class="quiet-button" type="button" aria-haspopup="dialog" aria-controls="game-menu-dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>菜单
+        </button>
       </div>
     </div>
   </header>
@@ -1083,6 +1093,16 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
     </div>
   </dialog>
 
+  <dialog id="game-menu-dialog" aria-labelledby="game-menu-title">
+    <button id="menu-close" class="quiet-button dialog-close" type="button" aria-label="关闭菜单" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <div class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></div>
+    <h2 id="game-menu-title">游戏菜单</h2>
+    <div class="dialog-actions">
+      <button id="menu-home" class="strong-button" type="button">返回主页</button>
+      <button id="menu-first" class="quiet-button" type="button" hidden>返回第一关</button>
+      <button id="menu-restart" class="quiet-button" type="button">重开第一关</button>
+    </div>
+  </dialog>
   <dialog id="dialog" aria-labelledby="dialog-title">
     <button id="dialog-close" class="quiet-button dialog-close" type="button" aria-label="关闭"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
     <div class="dialog-icon" aria-hidden="true"><svg viewBox="0 0 64 64"><use id="dialog-icon" href="#egg"/></svg></div>
@@ -1634,6 +1654,7 @@ function startApp() {
   let cloudLastSync = 0;
   let cloudTimer = 0;
   const homeView = $("home-view");
+  const gameMenu = $("game-menu-dialog");
   const homeMenuButton = homeView.querySelector(".hm-mobile .menu-btn");
   const homeMobileMenu = $("hm-mobile-menu");
 
@@ -2135,6 +2156,7 @@ function startApp() {
 
   window.render_game_to_text = () => JSON.stringify({
     view: document.body.classList.contains("home-mode") ? "home" : "game",
+    menuOpen: gameMenu.open,
     level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
     hard: state.hard, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
     tray: slots.map(slot => slot.getAttribute("aria-label")),
@@ -2435,6 +2457,17 @@ function startApp() {
     }
   });
   $("brand-home").addEventListener("click", openHome);
+  $("game-menu").addEventListener("click", () => {
+    const first = state.level === 0;
+    $("game-menu-title").textContent = first ? "第一关菜单" : "第二关菜单";
+    $("menu-first").hidden = first;
+    $("menu-restart").textContent = first ? "重开第一关" : "重开";
+    gameMenu.showModal();
+  });
+  $("menu-close").addEventListener("click", () => gameMenu.close());
+  $("menu-home").addEventListener("click", () => { gameMenu.close(); openHome(); });
+  $("menu-first").addEventListener("click", () => { gameMenu.close(); enterGame(0); });
+  $("menu-restart").addEventListener("click", () => { gameMenu.close(); replay(); });
   window.addEventListener("resize", fitHomeStage);
   fitHomeStage();
   soundSetting();
