@@ -530,6 +530,83 @@ function startApp() {
   let cloudError = "";
   let cloudLastSync = 0;
   let cloudTimer = 0;
+  const homeView = $("home-view");
+  const homeMenuButton = homeView.querySelector(".hm-mobile .menu-btn");
+  const homeMobileMenu = $("hm-mobile-menu");
+
+  // 主页桌面稿以 1600×1000 为基准等比缩放；窄屏改走独立的竖排版式。
+  function fitHomeStage() {
+    const viewport = document.documentElement.clientWidth;
+    const scale = Math.min(1.6, Math.max(.75, viewport / 1600));
+    homeView.style.setProperty("--hm-scale", String(scale));
+    if (viewport >= 1200) setMobileMenu(false);
+  }
+
+  function setMobileMenu(open) {
+    if (!homeMobileMenu || !homeMenuButton) return;
+    homeMobileMenu.hidden = !open;
+    homeMenuButton.setAttribute("aria-expanded", String(open));
+    homeMenuButton.setAttribute("aria-label", open ? "关闭菜单" : "打开菜单");
+  }
+
+  function paintHomeProgress() {
+    const count = days.size;
+    const total = eggCollection.length;
+    const remaining = Math.max(0, total - count);
+    document.querySelectorAll("[data-home-count]").forEach(node => { node.textContent = String(count); });
+    document.querySelectorAll("[data-home-bar]").forEach(node => { node.style.width = `${count / total * 100}%`; });
+    document.querySelectorAll("[data-home-left]").forEach(node => {
+      node.textContent = count === total ? "全套到齐，满满一筐！" :
+        count === 0 ? "第一枚新蛋，等你开饭" : `再收 ${remaining} 枚就集齐啦`;
+    });
+  }
+
+  // 只切换视图，不清空对局；从蛋筐回来或点「开饭啦」都会接着当前牌局。
+  function enterGame(level = null) {
+    if (collection.open) collection.close();
+    setMobileMenu(false);
+    if (level !== null) setLevel(level, false);
+    else if (state.status !== "playing") setLevel(state.level, false, state.hard);
+    document.body.classList.remove("home-mode");
+    homeView.hidden = true;
+    window.scrollTo(0, 0);
+    requestAnimationFrame(() => {
+      if (state.status === "playing") focusTile();
+      else $("restart").focus({ preventScroll: true });
+    });
+  }
+
+  function openHome() {
+    if (collection.open) collection.close();
+    setMobileMenu(false);
+    document.body.classList.add("home-mode");
+    homeView.hidden = false;
+    fitHomeStage();
+    paintHomeProgress();
+    window.scrollTo(0, 0);
+  }
+
+  function openFullTable() {
+    if (cleared[0]) {
+      enterGame(1);
+      return;
+    }
+    showDialog({
+      title: "先过第一桌",
+      copy: "通关「早餐入门」后，就能挑战 294 张的满桌大考验啦。",
+      icon: "flag",
+      primary: "去早餐入门 →",
+      onPrimary: () => enterGame(0),
+    });
+  }
+
+  function showHelpDialog() {
+    showDialog({
+      title: "怎么玩？",
+      copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，点一下放回。再次满槽就失败。每局可洗牌、撤回各一次。第二关每局随机发牌，普通 294 张，困难 336 张。每天只领一枚，普通随机，困难三选一。",
+      primary: "知道了",
+    });
+  }
 
   function paintBasket() {
     const today = days.get(localDay());
@@ -562,6 +639,7 @@ function startApp() {
       if (egg.motto) card.title = egg.motto;
       gallery.append(card);
     });
+    paintHomeProgress();
   }
 
   function loadBasket() {
@@ -817,9 +895,10 @@ function startApp() {
   function openBasket() {
     syncBasket();
     if (getCloudToken()) cloudSyncNow();
+    const fromHome = document.body.classList.contains("home-mode");
     const completed = state.level === 1 && state.status === "won";
-    $("basket-play").textContent = completed ? "再挑战一次" : "返回游戏";
-    $("basket-home").hidden = !completed;
+    $("basket-play").textContent = fromHome ? "开饭啦！" : completed ? "再挑战一次" : "返回游戏";
+    $("basket-home").hidden = fromHome || !completed;
     collection.showModal();
     collection.scrollTop = 0;
     $("basket-gallery").scrollTop = 0;
@@ -952,6 +1031,7 @@ function startApp() {
   }
 
   window.render_game_to_text = () => JSON.stringify({
+    view: document.body.classList.contains("home-mode") ? "home" : "game",
     level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
     hard: state.hard, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
     tray: slots.map(slot => slot.getAttribute("aria-label")),
@@ -1144,6 +1224,10 @@ function startApp() {
   $("basket-close").addEventListener("click", () => collection.close());
   $("basket-play").addEventListener("click", () => {
     collection.close();
+    if (document.body.classList.contains("home-mode")) {
+      enterGame();
+      return;
+    }
     if (state.level === 1 && state.status === "won") replay();
   });
   $("basket-home").addEventListener("click", () => {
@@ -1200,7 +1284,7 @@ function startApp() {
   $("dialog-hard").addEventListener("click", () => { dialog.close(); setLevel(1, true, true); });
   choice.addEventListener("cancel", event => event.preventDefault());
   levelButtons.forEach((button, level) => button.addEventListener("click", () => { if (state.level !== level) setLevel(level, true); }));
-  $("help").addEventListener("click", () => showDialog({ title: "怎么玩？", copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，点一下放回。再次满槽就失败。每局可洗牌、撤回各一次。第二关每局随机发牌，普通 294 张，困难 336 张。每天只领一枚，普通随机，困难三选一。", primary: "知道了" }));
+  $("help").addEventListener("click", showHelpDialog);
   $("sound").addEventListener("click", () => {
     sound = !sound;
     try { localStorage.setItem("eggs-sound", sound ? "on" : "off"); } catch {}
@@ -1213,6 +1297,43 @@ function startApp() {
   dialog.addEventListener("close", () => {
     if (document.activeElement === document.body) (state.status === "won" && state.level === 0 ? $("next") : $("restart")).focus({ preventScroll: true });
   });
+
+  // 主页：按钮全部用事件委托绑定，桌面版与手机版共用同一套动作。
+  homeView.addEventListener("click", event => {
+    const trigger = event.target.closest("[data-home-action]");
+    if (!trigger || !homeView.contains(trigger)) return;
+    if (trigger.tagName === "A") event.preventDefault();
+    const action = trigger.dataset.homeAction;
+    setMobileMenu(false);
+    if (action === "home") {
+      window.scrollTo(0, 0);
+    } else if (action === "play") {
+      enterGame();
+    } else if (action === "first") {
+      enterGame(0);
+    } else if (action === "second") {
+      openFullTable();
+    } else if (action === "basket") {
+      openBasket();
+    } else if (action === "help") {
+      showHelpDialog();
+    }
+  });
+  homeMenuButton.addEventListener("click", () => setMobileMenu(homeMobileMenu.hidden));
+  document.addEventListener("click", event => {
+    if (homeMobileMenu.hidden) return;
+    if (homeMobileMenu.contains(event.target) || homeMenuButton.contains(event.target)) return;
+    setMobileMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !homeMobileMenu.hidden) {
+      setMobileMenu(false);
+      homeMenuButton.focus({ preventScroll: true });
+    }
+  });
+  $("brand-home").addEventListener("click", openHome);
+  window.addEventListener("resize", fitHomeStage);
+  fitHomeStage();
   soundSetting();
   setLevel(0);
   const today = localDay();

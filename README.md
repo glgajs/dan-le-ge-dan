@@ -2,6 +2,8 @@
 
 早餐主题的叠牌三消小游戏。支持手机触控和电脑鼠标，打开网页即可游玩。
 
+打开网页先看到「晨间小食堂」主页：电脑和手机各有独立排版，可以从「开饭啦！」进入牌桌，也可以直接逛蛋筐、看玩法。进入游戏后，点左上角「蛋了个蛋」可以回到主页，牌局进度会保留。
+
 ## 怎么玩
 
 点击没有被压住的牌，凑齐 3 张相同牌就能消除。暂存槽有 7 格。首次满槽会自动复活，左侧 3 张牌移到下方，点击就能取回。再次满槽则挑战失败。每局还能洗牌和撤回各一次。
@@ -46,4 +48,4 @@
 
 ## 更新离线版
 
-修改 `index.html`、`style.css`、`game.js` 或 `assets/` 下的图案后，在项目根目录用 Node.js 运行 `node build-mobile.cjs`。它会重新生成 `eggs-mobile.html`，并自动把 `sw.js` 的缓存版本 `eggs-shell-vN` 加 1。上传时 `eggs-mobile.html` 和 `sw.js` 要一起更新；新增图标或修改清单时还要上传 `manifest.json` 和 `icons/`。
+修改 `index.html`、`style.css`、`home.css`、`game.js` 或 `assets/` 下的图案后，在项目根目录用 Node.js 运行 `node build-mobile.cjs`。它会重新生成 `eggs-mobile.html`，并自动把 `sw.js` 的缓存版本 `eggs-shell-vN` 加 1。上传时 `eggs-mobile.html` 和 `sw.js` 要一起更新；新增图标或修改清单时还要上传 `manifest.json` 和 `icons/`。

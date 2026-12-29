@@ -12,9 +12,10 @@
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="home.css">
   <script src="game.js" defer></script>
 </head>
-<body>
+<body class="home-mode">
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
     <symbol id="egg" viewBox="0 0 64 64"><path d="M17 16c7-1 9-9 18-8 10 1 9 8 16 13 10 6 12 17 3 23-5 4-5 12-15 12-7 0-10-5-16-4C11 54 5 46 9 38c2-4-4-9-1-15 2-4 4-6 9-7Z" fill="#fffdf3" stroke="#99613a" stroke-width="2.5"/><path d="M13 43c0 4 5 7 10 6 6-1 9 4 15 4 5 0 7-3 9-6" fill="none" stroke="#f1dabe" stroke-width="2" stroke-linecap="round"/><circle cx="33" cy="31" r="12" fill="#ffc054" stroke="#b87520" stroke-width="2.2"/><path d="M26 29c1-3 3-5 6-5" fill="none" stroke="#fff0a4" stroke-width="2.5" stroke-linecap="round"/></symbol>
     <symbol id="marinated" viewBox="0 0 64 64"><g transform="rotate(24 32 32)"><ellipse cx="32" cy="34" rx="18" ry="25" fill="#bd7749" stroke="#794832" stroke-width="2.5"/><ellipse cx="32" cy="31.5" rx="16" ry="22.5" fill="#f8ddb3" stroke="#925335" stroke-width="2"/><ellipse cx="32" cy="36" rx="10.4" ry="11.6" fill="#e89b43" stroke="#b37131" stroke-width="2"/><path d="M27 36c0-4 2-6 5-7M23 17c1-2 3-3 5-4" fill="none" stroke="#fff2d2" stroke-width="2.2" stroke-linecap="round"/></g></symbol>
@@ -129,9 +130,220 @@
     <symbol id="lock" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="2"/><path d="M9 10V7a3 3 0 0 1 6 0v3m-3 4v2"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
   </svg>
+
+  <!-- 晨间小食堂主页：桌面与手机为两套独立布局，由 home.css 与 game.js 驱动 -->
+  <div id="home-view" class="home-view">
+    <div class="hm-desktop"><div class="hm-fit">
+<div class="page">
+  <header class="top">
+    <button type="button" class="brand home-brand" data-home-action="home" aria-label="蛋了个蛋首页">
+      <span class="brand-mark"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
+      <span class="brand-copy"><strong>蛋了个蛋</strong><small>DAN LE GE DAN · 早餐消消乐</small></span>
+    </button>
+    <nav class="nav">
+      <a class="active" href="#" data-home-action="home">首页</a><a href="#" data-home-action="first">早餐牌桌</a><a href="#" data-home-action="second">满桌大考验</a><a href="#" data-home-action="basket">蛋筐图鉴</a><a href="#" data-home-action="help">玩法</a>
+    </nav>
+    <button type="button" class="basket-chip" data-home-action="basket" aria-label="打开我的蛋筐">
+      <span class="basket-icon"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
+      <span>我的蛋筐</span><strong data-home-count>0</strong><small>/ 70</small>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="copy">
+      <div class="hello">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.1" fill="#F5A638"/><g stroke="#D5842C" stroke-width="2" stroke-linecap="round"><path d="M12 2.3v2.2M12 19.5v2.2M2.3 12h2.2M19.5 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></g></svg>
+        早安，今天也要好好吃早餐
+      </div>
+      <h1>蛋了个<span class="yolk">蛋</span><span class="bang">!</span></h1>
+      <svg class="wave" viewBox="0 0 510 24" fill="none"><path d="M4 15C54 4 93 21 145 12S246 4 300 13s93 7 144-1 47-5 61 2" stroke="#F2A646" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>
+      <p class="tagline">叠得满满一桌，<mark>凑齐三个就开吃。</mark></p>
+      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 70 枚手绘蛋仔，通通装进你的蛋筐。</p>
+      <div class="actions">
+        <a class="btn-main" href="#" data-home-action="play">开饭啦！<span class="arrow">→</span></a>
+        <a class="btn-ghost" href="#" data-home-action="basket"><span class="mini-basket"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>先逛逛蛋筐</a>
+      </div>
+      <div class="perks"><span>7 格暂存</span><i></i><span>自动复活 ×1</span><i></i><span>第二关首通得新蛋</span></div>
+    </div>
+
+    <div class="art">
+      <div class="rays"></div>
+      <div class="dotring"></div>
+      <div class="sun"></div>
+      <div class="oval-shadow"></div>
+      <div class="plate"></div>
+      <img class="egg-toy egg-panda" src="assets/panda-egg.svg" alt="">
+      <img class="egg-toy egg-matcha" src="assets/matcha-egg.svg" alt="">
+      <svg class="mascot" viewBox="0 0 230 178"><use href="#mascot"/></svg>
+      <img class="egg-toy egg-straw" src="assets/strawberry-egg.svg" alt="">
+      <img class="egg-toy egg-toast" src="assets/toast-egg.svg" alt="">
+      <img class="egg-toy egg-bunny" src="assets/bunny-egg.svg" alt="">
+      <div class="tile-fan">
+        <div class="mini-tile t1"><svg viewBox="0 0 64 64"><use href="#toast"/></svg></div>
+        <div class="mini-tile t2"><svg viewBox="0 0 64 64"><use href="#toast"/></svg></div>
+        <div class="mini-tile t3"><svg viewBox="0 0 64 64"><use href="#toast"/></svg></div>
+      </div>
+      <div class="match-note">三张同款 <b>=</b> 开吃！</div>
+      <span class="spark sp1"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+      <span class="spark sp2"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+      <span class="spark sp3"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+      <span class="spark sp4"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+      <span class="doodle d1"><svg viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M8 34c11-1 17-8 20-23M19 32c9 0 16 4 22 11"/></svg></span>
+    </div>
+  </section>
+
+  <section class="menu-rail">
+    <div class="menu-intro">
+      <small>TODAY'S MENU</small>
+      <h2>今天，<br>吃哪一桌？</h2>
+      <p>挑一桌，马上开饭</p>
+    </div>
+    <a class="mode-card card-one" href="#" data-home-action="first">
+      <div class="copy-mini">
+        <span class="tag">新手第一桌</span>
+        <h3>早餐入门</h3>
+        <p>18 张牌 · 先来热热身</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+    <a class="mode-card card-two" href="#" data-home-action="second">
+      <div class="mini-art">
+        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+      </div>
+      <div class="copy-mini">
+        <span class="tag">每日首通 +1 枚新蛋</span>
+        <h3>满桌大考验</h3>
+        <p>294 张 · 双棋盘随机挑战</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+    <a class="mode-card card-three" href="#" data-home-action="basket">
+      <div class="egg-stack"><img src="assets/panda-egg.svg" alt=""><img src="assets/bunny-egg.svg" alt=""><img src="assets/cat-egg.svg" alt=""></div>
+      <div class="copy-mini">
+        <span class="tag">我的收藏</span>
+        <h3>蛋筐</h3>
+        <div class="progress-line"><span class="bar"><i data-home-bar style="width:0%"></i></span><b><span data-home-count>0</span>/70</b></div>
+        <p style="margin-top:6px;font-size:12px;color:#758666" data-home-left>第一枚新蛋，等你开饭</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+  </section>
+</div>
+    </div></div>
+    <div class="hm-mobile">
+<div class="page">
+  <header class="top">
+    <button type="button" class="brand home-brand" data-home-action="home" aria-label="返回首页">
+      <span class="brand-mark"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
+      <span class="brand-copy"><strong>蛋了个蛋</strong><small><span class="brand-en">DAN LE GE DAN · </span>早餐消消乐</small></span>
+    </button>
+    <div class="head-right">
+      <button type="button" class="basket-chip" data-home-action="basket" aria-label="打开我的蛋筐">
+        <span class="basket-icon"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
+        <span>蛋筐</span><strong data-home-count>0</strong><small>/70</small>
+      </button>
+      <button class="menu-btn" type="button" aria-label="打开菜单" aria-haspopup="true" aria-expanded="false" aria-controls="hm-mobile-menu"><i></i><i></i><i></i></button>
+    </div>
+  </header>
+    <div class="hm-mobile-menu" id="hm-mobile-menu" role="menu" aria-label="主页导航" hidden>
+      <button type="button" class="active" role="menuitem" data-home-action="home">首页<span>→</span></button>
+      <button type="button" role="menuitem" data-home-action="first">早餐牌桌<span>→</span></button>
+      <button type="button" role="menuitem" data-home-action="second">满桌大考验<span>→</span></button>
+      <button type="button" role="menuitem" data-home-action="basket">蛋筐图鉴<span>→</span></button>
+      <button type="button" role="menuitem" data-home-action="help">怎么玩<span>→</span></button>
+    </div>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="hello">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4.1" fill="#F5A638"/><g stroke="#D5842C" stroke-width="2" stroke-linecap="round"><path d="M12 2.3v2.2M12 19.5v2.2M2.3 12h2.2M19.5 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></g></svg>
+        早安，今天也要好好吃早餐
+      </div>
+      <h1>蛋了个<span class="yolk">蛋</span><span class="bang">!</span></h1>
+      <svg class="wave" viewBox="0 0 510 24" fill="none"><path d="M4 15C54 4 93 21 145 12S246 4 300 13s93 7 144-1 47-5 61 2" stroke="#F2A646" stroke-width="6.5" stroke-linecap="round" opacity=".85"/></svg>
+      <p class="tagline">叠得满满一桌，<mark>凑齐三个就开吃。</mark></p>
+      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 70 枚手绘蛋仔，通通装进你的蛋筐。</p>
+    </div>
+
+    <div class="art">
+      <div class="rays"></div>
+      <div class="dotring"></div>
+      <div class="sun"></div>
+      <div class="oval-shadow"></div>
+      <div class="plate"></div>
+      <img class="egg-toy egg-panda" src="assets/panda-egg.svg" alt="">
+      <svg class="mascot" viewBox="0 0 230 178"><use href="#mascot"/></svg>
+      <img class="egg-toy egg-straw" src="assets/strawberry-egg.svg" alt="">
+      <img class="egg-toy egg-toast" src="assets/toast-egg.svg" alt="">
+      <img class="egg-toy egg-bunny" src="assets/bunny-egg.svg" alt="">
+      <div class="tile-fan">
+        <div class="mini-tile t1"><svg viewBox="0 0 64 64"><use href="#toast"/></svg></div>
+        <div class="mini-tile t2"><svg viewBox="0 0 64 64"><use href="#toast"/></svg></div>
+        <div class="mini-tile t3"><svg viewBox="0 0 64 64"><use href="#toast"/></svg></div>
+      </div>
+      <div class="match-note">三张同款 <b>=</b> 开吃！</div>
+      <span class="spark sp1"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+      <span class="spark sp2"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+      <span class="spark sp3"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+      <span class="spark sp4"><svg viewBox="0 0 40 40" fill="currentColor"><path d="M20 1c2.6 11.4 6.1 15 19 19-12.9 4-16.4 7.6-19 19-2.6-11.4-6.1-15-19-19C13.9 16 17.4 12.4 20 1Z"/></svg></span>
+    </div>
+  </section>
+
+  <div class="actions">
+    <a class="btn-main" href="#" data-home-action="play">开饭啦！<span class="arrow">→</span></a>
+    <a class="btn-ghost" href="#" data-home-action="basket"><span class="mini-basket"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>先逛蛋筐</a>
+  </div>
+  <div class="perks"><span>7 格暂存</span><i></i><span>自动复活 ×1</span><i></i><span>第二关首通得新蛋</span></div>
+
+  <section class="menu-sheet">
+    <div class="menu-head">
+      <div>
+        <small>TODAY'S MENU</small>
+        <h2>今天，吃哪一桌？</h2>
+      </div>
+      <span class="side-note">挑一桌，马上开饭</span>
+    </div>
+    <a class="mode-card card-one" href="#" data-home-action="first">
+      <div class="copy-mini">
+        <span class="tag">新手第一桌</span>
+        <h3>早餐入门</h3>
+        <p>18 张牌 · 先来热热身</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+    <a class="mode-card card-two" href="#" data-home-action="second">
+      <div class="mini-art">
+        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+      </div>
+      <div class="copy-mini">
+        <span class="tag">每日首通 +1 枚新蛋</span>
+        <h3>满桌大考验</h3>
+        <p>294 张 · 双棋盘随机挑战</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+    <a class="mode-card card-three" href="#" data-home-action="basket">
+      <div class="egg-stack"><img src="assets/panda-egg.svg" alt=""><img src="assets/bunny-egg.svg" alt=""><img src="assets/cat-egg.svg" alt=""></div>
+      <div class="copy-mini">
+        <span class="tag">我的收藏</span>
+        <div class="title-line"><h3>蛋筐</h3><span class="progress-num"><span data-home-count>0</span> / 70</span></div>
+        <span class="bar"><i data-home-bar style="width:0%"></i></span>
+        <p class="collect-note" data-home-left>第一枚新蛋，等你开饭</p>
+      </div>
+      <span class="go">→</span>
+    </a>
+  </section>
+
+  <div class="mobile-footer"><span></span>今天的快乐，从一颗蛋开始。<span></span></div>
+</div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#egg"/></svg></span><span>蛋了个蛋</span></div>
+      <button id="brand-home" class="brand brand-home" type="button" title="返回首页" aria-label="返回首页"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#egg"/></svg></span><span>蛋了个蛋</span></button>
       <div class="header-actions">
         <button id="basket" class="quiet-button" type="button" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-basket"/></svg>蛋筐<span id="basket-count">0</span></button>
         <button id="sound" class="quiet-button" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use id="sound-icon" href="#sound-off"/></svg><span>音效</span></button>
