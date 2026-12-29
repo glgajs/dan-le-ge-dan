@@ -614,6 +614,110 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
 .hm-mobile button:focus-visible{outline:3px solid #8d471d;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.home-view *{transition:none!important}}
 </style>
+  <style>/* 民族蛋锦 */
+.home-view .card-two .tile-big img { width: 92%; height: 92%; object-fit: contain; }
+.home-view .card-two .tile-big:last-child { background: #ffedbd; border-color: #854131; }
+#loom { --wine: #9e382d; --jade: #245554; min-height: 100dvh; background: radial-gradient(ellipse at 50% 30%,#fff9ea,transparent 70%), repeating-linear-gradient(45deg, #ffedcc30 0 2px,transparent 2px 6px),#fff3db; }
+.loom-top { display: flex; align-items: center; justify-content: space-between; padding: 11px max(14px, calc((100% - 880px) / 2)); background: #fffcf2; border-bottom: 1px solid #ebd5b3; }
+.loom-top strong { color: #893f28; font-size: 17px; letter-spacing: .12em; }
+.loom-wrap { width: min(884px, 100%); margin: auto; padding: 18px 22px 26px; }
+.loom-heading { position:relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 26px 30px; color: #fff6dc; border-radius: 18px; overflow: hidden; background: linear-gradient(115deg,#244a4f,#166967); }
+.loom-heading::before,.loom-heading::after,.silk-table::after { content:""; position:absolute; left:0; width:100%; height:10px; background: repeating-conic-gradient(from 45deg,#ecc374 0 25%,#b9523f 0 50%,#f6dc94 0 75%,#28736c 0) center/20px 20px; }
+.loom-heading::before { top: 0; }
+.loom-heading::after,.silk-table::after { bottom: 0; }
+.loom-heading h1 { margin: 5px 0 0; font-size: clamp(22px,4vw,32px); letter-spacing:.03em; }
+.loom-kicker { font-size: 13px; font-weight: 700; letter-spacing: .12em; color:#ffdc8d; }
+#loom-count { border:1px solid #ffdb9677; border-radius: 30px; padding: 7px 14px; font-size:18px; color:#ffdf99; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.loom-tabs, #chapter-nav { display:flex; gap:6px; padding:5px; margin: 16px auto 0; }
+.loom-tabs { border:1px solid #ecd9b9; border-radius:15px; background:#f3e3ca; }
+.loom-tabs button,.chapter { min-width:0; flex:1; font-size:15px; white-space:nowrap; border:none; background:none; padding:10px 3px; border-radius:11px; color:#684631; font-weight:750; }
+.loom-tabs [aria-pressed="true"] { background:#fffdf5; color:var(--wine); box-shadow:0 2px 4px #69441e1f; }
+#chapter-nav { padding:0; margin-top:13px; }
+.chapter { color:var(--jade); border:1px solid #dbd1b5; background:#fffcf2; }
+.chapter[aria-pressed="true"] { background: var(--jade); border-color:var(--jade);color:white; }
+#loom-body { text-align:center; }
+.loom-intro { margin:14px 0 12px; font-size:15px; color:#7c4229; font-weight:800; }
+.stamp-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+.stamp-card,.postal { position:relative; border: 1px solid #e5c79e; border-radius: 11px; background: #fffdf3; box-shadow:0 3px 0 #e5ccaa; }
+.stamp-card { display:grid; justify-items:center; gap:4px; padding: 12px 4px 15px; }
+.stamp-card::before,.postal::before { content:"";position:absolute;inset:5px; pointer-events:none; border:1px dashed #d7b686; border-radius:7px; }
+.stamp-card small { color: #936140; font-weight:700; }
+.stamp-card span { font-size:12px; color:#70523f; }
+.stamp-card strong { font-size:16px; }
+.stamp-card img { width:min(105px,82%); height:auto; aspect-ratio:218/244; object-fit:contain; }
+.stamp-card:disabled { background:#fbf1da; border-color:#e7d6b9; box-shadow:0 2px 0 #eddabf; }
+.stamp-card:disabled img { filter:grayscale(.82) sepia(.12); opacity:.48; }
+.stamp-card.ready { background:#fff0bf;border-color:#da8c32;box-shadow:0 3px 0 #de8f33; }
+.stamp-card.earned { box-shadow:0 3px 0 var(--thread); }
+.stamp-card:enabled:hover, .lit:hover { transform:translateY(-2px); }
+.seal { display:grid; place-items:center; position:absolute; right:8%; top:12%; width:39px; aspect-ratio:1; border: 3px double #c1362b; border-radius:50%; color:#be3229; transform:rotate(-14deg); font: bold 13px/1 serif; background:#fff7dbcc; }
+#loom-body>.strong-button { width:min(350px,100%); margin:19px auto 0; min-height:46px; background:var(--wine); border-color:#843326; color:#fffaeb; font-size:16px; }
+.loom-hint,.loom-note { font-size:12px; color:#755643; line-height:1.65; text-align:center; }
+.loom-hint { margin:10px 0 0; }
+.loom-note { display:block; margin:14px auto 0; }
+.loom-note a,#stamp-sources a { color:#306461; }
+#stamp-view { width:min(400px,calc(100% - 22px)); padding:23px 22px; background:linear-gradient(#ffefd5,#fffdf5 50%); }
+#stamp-view .loom-kicker { color:#994131; }
+.postal { width:145px; margin:13px auto; padding:10px; }
+.postal img { width:100%; display:block; }
+.stamp-pair { display:flex; align-items:center; justify-content:center; gap:19px; }
+.stamp-pair .postal { margin:13px 0; min-width:0; }
+#stamp-weave { width:44%; flex:none; }
+#stamp-weave .silk-grid { border-width:3px; }
+#stamp-weave .unlit::before { border:0; }
+#stamp-weave .latest { outline:2px solid #ba2f1d; outline-offset:-1px; z-index:1; }
+#stamp-view[open].fresh .latest { animation: postmark .65s ease-out; }
+.postal .seal { right:-15px; top:auto; bottom:8px; font-size:16px; width:55px; border-width:5px; }
+#stamp-view[open].fresh .seal { animation: postmark .55s cubic-bezier(.15,.78,.45,1.15) both; }
+@keyframes postmark { from { opacity:0; transform:rotate(-35deg) scale(2.6); } 70% { transform:rotate(-14deg) scale(.88); opacity:1; } }
+#stamp-progress { color:#914126; font-size:13px; margin:5px 0 16px; }
+#stamp-example { color:#275e59; }
+#stamp-story { margin:7px auto; text-align:left; }
+#stamp-sources { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin:8px auto 16px; font-size:12px; }
+#basket-stamps { display:flex; margin:7px auto; min-height:32px; background:#e4f0dc; color:#255d48; border-color:#cadcb4; }
+#basket-gallery .stamp-link { display:grid; place-items:center; gap:2px; border:none; background:none; padding:0; width:100%; color:#234e50; }
+.silk-target { padding:14px; text-align:center; }
+.silk-target img { display:block; width:108px; margin:4px auto; }
+.silk-target b, .silk-target small { display:block; margin-bottom:6px; }
+.silk-grid { display:grid; grid-template-columns:repeat(8,1fr); aspect-ratio:8/7; width:min(100%,640px); margin:0 auto; background-size:100% 100%; position:relative; border:6px double #ddac5e; box-shadow:0 5px 18px #3f241820; border-radius:6px; overflow:hidden; }
+.silk-grid::after { content:""; position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(0deg,#fff9c51f 0 1px,#39180917 1px 2px,transparent 2px 4px); }
+.silk-grid button { padding:0; min-height:0; min-width:0; position:relative; border:0; background:transparent; }
+.silk-grid .unlit { background:repeating-linear-gradient(45deg,#eadabc,#eadabc 3px,#ead4af 3px 5px); box-shadow:inset 0 0 0 .6px #fff6d7; }
+.unlit::before { content:""; position:absolute; inset:25%; transform:rotate(45deg); border:1px solid #cfaf80; background:#fff2d54f; }
+.lit img { width:72%; height:80%; position:absolute; inset:10% 14%; object-fit:contain; filter:drop-shadow(0 1px 1px #37150e) drop-shadow(0 0 2px #fff9da); }
+#loom.feast { background:radial-gradient(ellipse at 50% 40%,#b3442f,#682527); }
+.feast .loom-heading { background:#7f2c24; text-align:center; justify-content:center; }
+.feast .loom-tabs,.feast #loom-count { display:none; }
+.feast .loom-intro,.feast .loom-note,.feast .loom-note a { color:#fff0c5; }
+.feast .silk-grid { width:min(100%,530px); }
+.silk-table { position:relative; border-radius:50% 50% 14px 14px; width:min(100%,590px); padding:3% 3% 16px; background:#ffcc6f; border:4px solid #813a1a; display:flex; justify-content:center; margin:-1% auto 0; overflow:hidden; }
+.silk-table svg { width:14%; background:#fffaf0; border:3px double #9b6236; border-radius:50%; }
+.feast #loom-body>.strong-button { color:#5d291a; background:#ffda8a; }
+@media(max-width:750px) {
+  .loom-wrap { padding:10px 12px 18px; }
+  .loom-heading { padding:19px 14px; border-radius:14px; }
+  .loom-heading h1 { font-size:clamp(18px,5vw,24px); }
+  #loom-count { font-size:14px; padding:5px 9px; }
+  .loom-tabs { gap:2px; margin-top:10px; }
+  .loom-tabs button { font-size:13px; }
+  #chapter-nav { gap:4px; margin-top:10px; }
+  .chapter { font-size:12px; padding:10px 0; }
+  .stamp-grid { gap:8px; }
+  .stamp-card { gap:3px; padding:10px 2px; }
+  .stamp-card::before { inset:3px; }
+  .stamp-card strong { font-size:12px; }
+  .stamp-card small,.stamp-card span { font-size:10px; }
+  .stamp-card .seal { width:28px; right:2px; top:18px; font-size:10px; }
+  .loom-kicker { font-size:11px; }
+  #stamp-story { font-size:13px; }
+  .silk-target { grid-column: 1/-1; }
+}
+@media(max-width:370px) {
+  .stamp-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .stamp-card img { width:70px; }
+  .chapter { font-size:11px; }
+}
+</style>
   
 </head>
 <body class="home-mode">
@@ -742,11 +846,11 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       <span class="brand-copy"><strong>蛋了个蛋</strong><small>DAN LE GE DAN · 早餐消消乐</small></span>
     </button>
     <nav class="nav">
-      <a class="active" href="#" data-home-action="home">首页</a><a href="#" data-home-action="first">早餐牌桌</a><a href="#" data-home-action="second">满桌大考验</a><a href="#" data-home-action="basket">蛋筐图鉴</a><a href="#" data-home-action="help">玩法</a>
+      <a class="active" href="#" data-home-action="home">首页</a><a href="#" data-home-action="first">早餐牌桌</a><a href="#" data-home-action="brocade">民族蛋锦</a><a href="#" data-home-action="basket">蛋筐图鉴</a><a href="#" data-home-action="help">玩法</a>
     </nav>
     <button type="button" class="basket-chip" data-home-action="basket" aria-label="打开我的蛋筐">
       <span class="basket-icon"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
-      <span>我的蛋筐</span><strong data-home-count>0</strong><small>/ 70</small>
+      <span>我的蛋筐</span><strong data-home-count>0</strong><small>/ 126</small>
     </button>
   </header>
 
@@ -759,7 +863,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       <h1>蛋了个<span class="yolk">蛋</span><span class="bang">!</span></h1>
       <svg class="wave" viewBox="0 0 510 24" fill="none"><path d="M4 15C54 4 93 21 145 12S246 4 300 13s93 7 144-1 47-5 61 2" stroke="#F2A646" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>
       <p class="tagline">叠得满满一桌，<mark>凑齐三个就开吃。</mark></p>
-      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 70 枚手绘蛋仔，通通装进你的蛋筐。</p>
+      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 126 枚手绘蛋仔，通通装进你的蛋筐。</p>
       <div class="actions">
         <a class="btn-main" href="#" data-home-action="play">开饭啦！<span class="arrow">→</span></a>
         <a class="btn-ghost" href="#" data-home-action="basket"><span class="mini-basket"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>先逛逛蛋筐</a>
@@ -807,15 +911,15 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       </div>
       <span class="go">→</span>
     </a>
-    <a class="mode-card card-two" href="#" data-home-action="second">
+    <a class="mode-card card-two" href="#" data-home-action="brocade">
       <div class="mini-art">
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
       </div>
       <div class="copy-mini">
-        <span class="tag">每日首通 +1 枚新蛋</span>
-        <h3>满桌大考验</h3>
-        <p>294 张 · 双棋盘随机挑战</p>
+        <span class="tag">7 章 · 56 关</span>
+        <h3>民族蛋锦</h3>
+        <p>首通集邮 · 点亮织锦</p>
       </div>
       <span class="go">→</span>
     </a>
@@ -824,7 +928,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       <div class="copy-mini">
         <span class="tag">我的收藏</span>
         <h3>蛋筐</h3>
-        <div class="progress-line"><span class="bar"><i data-home-bar style="width:0%"></i></span><b><span data-home-count>0</span>/70</b></div>
+        <div class="progress-line"><span class="bar"><i data-home-bar style="width:0%"></i></span><b><span data-home-count>0</span>/126</b></div>
         <p style="margin-top:6px;font-size:12px;color:#758666" data-home-left>第一枚新蛋，等你开饭</p>
       </div>
       <span class="go">→</span>
@@ -842,7 +946,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
     <div class="head-right">
       <button type="button" class="basket-chip" data-home-action="basket" aria-label="打开我的蛋筐">
         <span class="basket-icon"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
-        <span>蛋筐</span><strong data-home-count>0</strong><small>/70</small>
+        <span>蛋筐</span><strong data-home-count>0</strong><small>/126</small>
       </button>
       <button class="menu-btn" type="button" aria-label="打开菜单" aria-haspopup="true" aria-expanded="false" aria-controls="hm-mobile-menu"><i></i><i></i><i></i></button>
     </div>
@@ -850,7 +954,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
     <div class="hm-mobile-menu" id="hm-mobile-menu" role="menu" aria-label="主页导航" hidden>
       <button type="button" class="active" role="menuitem" data-home-action="home">首页<span>→</span></button>
       <button type="button" role="menuitem" data-home-action="first">早餐牌桌<span>→</span></button>
-      <button type="button" role="menuitem" data-home-action="second">满桌大考验<span>→</span></button>
+      <button type="button" role="menuitem" data-home-action="brocade">民族蛋锦<span>→</span></button>
       <button type="button" role="menuitem" data-home-action="basket">蛋筐图鉴<span>→</span></button>
       <button type="button" role="menuitem" data-home-action="help">怎么玩<span>→</span></button>
     </div>
@@ -864,7 +968,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       <h1>蛋了个<span class="yolk">蛋</span><span class="bang">!</span></h1>
       <svg class="wave" viewBox="0 0 510 24" fill="none"><path d="M4 15C54 4 93 21 145 12S246 4 300 13s93 7 144-1 47-5 61 2" stroke="#F2A646" stroke-width="6.5" stroke-linecap="round" opacity=".85"/></svg>
       <p class="tagline">叠得满满一桌，<mark>凑齐三个就开吃。</mark></p>
-      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 70 枚手绘蛋仔，通通装进你的蛋筐。</p>
+      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 126 枚手绘蛋仔，通通装进你的蛋筐。</p>
     </div>
 
     <div class="art">
@@ -913,15 +1017,15 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       </div>
       <span class="go">→</span>
     </a>
-    <a class="mode-card card-two" href="#" data-home-action="second">
+    <a class="mode-card card-two" href="#" data-home-action="brocade">
       <div class="mini-art">
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
       </div>
       <div class="copy-mini">
-        <span class="tag">每日首通 +1 枚新蛋</span>
-        <h3>满桌大考验</h3>
-        <p>294 张 · 双棋盘随机挑战</p>
+        <span class="tag">7 章 · 56 关</span>
+        <h3>民族蛋锦</h3>
+        <p>首通集邮 · 点亮织锦</p>
       </div>
       <span class="go">→</span>
     </a>
@@ -929,7 +1033,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       <div class="egg-stack"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjIgLTE2MyAyNDQgMjY5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJzaGVsbCIgY3g9Ii4zOCIgY3k9Ii4zIiByPSIuNjgiPjxzdG9wIHN0b3AtY29sb3I9IndoaXRlIi8+PHN0b3Agb2Zmc2V0PSIuNzQiIHN0b3AtY29sb3I9IiNmZmY5ZWEiLz48c3RvcCBvZmZzZXQ9Ii45MyIgc3RvcC1jb2xvcj0iI2ZmZTliYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYzI2OSIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoNSkiIHN0cm9rZT0iIzRiMjcxYiIgc3Ryb2tlLXdpZHRoPSI1LjQiPgoKPHBhdGggZD0iTS0zOSA2NlEtODQgNTYtNzcgODFRLTcwIDEwMS00MyA4OUwtMjQgNzlNNDAgNjZRODEgNDcgNzcgNzRRNzQgOTEgNDggODZMMjggNzkiIGZpbGw9IiM1NDQwM2IiLz4KPHBhdGggZD0iTS02OSA3MXEyLTUgMTMtM20xMjAtM3E0LTEgNiAzIiBzdHJva2U9IiNmZmY1YmUiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNLTc4IDE5Qy03OC0yMi0zOS05NSAwLTk1Uzc4LTIyIDc4IDE5Qzc4IDYxIDQ5IDgzIDAgODNTLTc4IDYxLTc4IDE5WiIgZmlsbD0idXJsKCNzaGVsbCkiLz4KPHBhdGggZD0iTS03NiAzNFEwIDU3IDc2IDM0QzY2IDEwMC02NiAxMDAtNzYgMzRaIiBmaWxsPSIjNTI0MjNjIi8+PGcgc3Ryb2tlLXdpZHRoPSI0Ij48cGF0aCBkPSJNMCA1MkMtMzkgMjAtNDEgNzgtMTYgNjZMMCA1OEMzOSA5MCA0MSAyNSAxNCA0NFoiIGZpbGw9IiM2OGJjNjgiLz48Y2lyY2xlIGN5PSI1NCIgcj0iMTAiIGZpbGw9IiNjY2VkODMiLz48L2c+CjxwYXRoIGQ9Ik0tNzIgMTVRLTEwNiAzOS04OCA0OFEtNzcgNTQtNjMgMzZNNjggMjdROTIgMjcgMTAwIDJDMTA1LTE2IDg3LTE3IDc0IDEiIGZpbGw9InVybCgjc2hlbGwpIi8+CjxnIGZpbGw9IiNmZmFkOTIiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9Ii00OCIgY3k9IjkiIHJ4PSIxMiIgcnk9IjgiLz48ZWxsaXBzZSBjeD0iNDciIGN5PSI5IiByeD0iMTIiIHJ5PSI4Ii8+PC9nPgo8cGF0aCBkPSJNLTU0IDEwbDMtNG00IDVsMy00bTg2IDNsMy00bTQgNWwzLTQiIHN0cm9rZT0iI2YzNzk2OCIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPGcgZmlsbD0iIzM5MjAxNyIgc3Ryb2tlPSJub25lIj48ZWxsaXBzZSBjeD0iLTMxIiBjeT0iLTYiIHJ4PSI4LjUiIHJ5PSIxMiIvPjxjaXJjbGUgY3g9Ii0zNCIgY3k9Ii0xMCIgcj0iMyIgZmlsbD0id2hpdGUiLz48ZyB0cmFuc2Zvcm09InNjYWxlKC0xIDEpIj48ZWxsaXBzZSBjeD0iLTMxIiBjeT0iLTYiIHJ4PSI4LjUiIHJ5PSIxMiIvPjxjaXJjbGUgY3g9Ii0zNCIgY3k9Ii0xMCIgcj0iMyIgZmlsbD0id2hpdGUiLz48L2c+PC9nPgo8cGF0aCBkPSJNLTE3IDExUS05IDIyIDAgOVExMCAyMiAxNyAxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPGcgZmlsbD0iIzRkM2IzNyI+PGNpcmNsZSBjeD0iLTU1IiBjeT0iLTkyIiByPSIyNyIvPjxjaXJjbGUgY3g9IjU1IiBjeT0iLTkyIiByPSIyNyIvPjwvZz4KPHBhdGggZD0iTS03MS05Qy0xMDItMTM2IDk4LTE0NyA3Mi0xMEw2MC04QzQ4LTU5LTQ2LTYwLTU5LThaIiBmaWxsPSIjZmRmOGVjIi8+CjxnIGZpbGw9IiM0NjM3MzkiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9Ii0yNiIgY3k9Ii03MyIgcng9IjE0IiByeT0iMTkiIHRyYW5zZm9ybT0icm90YXRlKDMyIC0yNiAtNzMpIi8+PGVsbGlwc2UgY3g9IjI2IiBjeT0iLTczIiByeD0iMTQiIHJ5PSIxOSIgdHJhbnNmb3JtPSJyb3RhdGUoLTMyIDI2IC03MykiLz48cGF0aCBkPSJNLTgtNzBRMC03NSA4LTcwUTAtNTUtOC03MFoiLz48L2c+CjxnIGZpbGw9IiNmZmYiIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iLTIzIiBjeT0iLTc3IiByPSI0Ii8+PGNpcmNsZSBjeD0iMjMiIGN5PSItNzciIHI9IjQiLz48L2c+CjxwYXRoIGQ9Ik0tMi0xMTJRLTI5LTExMy0zMi0xNDJRLTEtMTQwLTItMTEyUTktMTQxIDM5LTEzMFEyNy0xMDMtMi0xMTJaIiBmaWxsPSIjNzViZDQyIiBzdHJva2Utd2lkdGg9IjQiLz4KCjwvZz4KPC9zdmc+Cg==" alt=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjIgLTE2MyAyNDQgMjY5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxkZWZzPjxyYWRpYWxHcmFkaWVudCBpZD0ic2hlbGwiIGN4PSIuMzgiIGN5PSIuMyIgcj0iLjY4Ij48c3RvcCBzdG9wLWNvbG9yPSJ3aGl0ZSIvPjxzdG9wIG9mZnNldD0iLjc0IiBzdG9wLWNvbG9yPSIjZmZmOWVhIi8+PHN0b3Agb2Zmc2V0PSIuOTMiIHN0b3AtY29sb3I9IiNmZmU5YmIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmMyNjkiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTQpIiBzdHJva2U9IiM0YjI3MWIiIHN0cm9rZS13aWR0aD0iNS40Ij4KCjxwYXRoIGQ9Ik0tMzkgNjZRLTg0IDU2LTc3IDgxUS03MCAxMDEtNDMgODlMLTI0IDc5TTQwIDY2UTgxIDQ3IDc3IDc0UTc0IDkxIDQ4IDg2TDI4IDc5IiBmaWxsPSIjZjU4Mjk3Ii8+CjxwYXRoIGQ9Ik0tNjkgNzFxMi01IDEzLTNtMTIwLTNxNC0xIDYgMyIgc3Ryb2tlPSIjZmZmNWJlIiBzdHJva2Utd2lkdGg9IjQiLz4KPHBhdGggZD0iTS03OCAxOUMtNzgtMjItMzktOTUgMC05NVM3OC0yMiA3OCAxOUM3OCA2MSA0OSA4MyAwIDgzUy03OCA2MS03OCAxOVoiIGZpbGw9InVybCgjc2hlbGwpIi8+CjxwYXRoIGQ9Ik0tNzYgMzRRMCA1NyA3NiAzNEM2NiAxMDAtNjYgMTAwLTc2IDM0WiIgZmlsbD0iI2Y1ODI5NyIvPgo8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDApIj48ZyBzdHJva2Utd2lkdGg9IjQiPjxwYXRoIGQ9Ik0wIDUyQy0zOSAyMC00MSA3OC0xNiA2NkwwIDU4QzM5IDkwIDQxIDI1IDE0IDQ0WiIgZmlsbD0iI2VjNDI2ZCIvPjxjaXJjbGUgY3k9IjU0IiByPSIxMCIgZmlsbD0iI2ZmYmY1YiIvPjwvZz48L2c+CjxwYXRoIGQ9Ik0tNzYgOVEtNTIgNC00NSAyNlEtNDYgNDMtNzEgMzBNNzYgOVE1MiA0IDQ1IDI2UTQ2IDQzIDcxIDMwIiBmaWxsPSJ1cmwoI3NoZWxsKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxnIGZpbGw9IiNmZmFkOTIiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9Ii00OCIgY3k9IjkiIHJ4PSIxMiIgcnk9IjgiLz48ZWxsaXBzZSBjeD0iNDciIGN5PSI5IiByeD0iMTIiIHJ5PSI4Ii8+PC9nPgo8cGF0aCBkPSJNLTU0IDEwbDMtNG00IDVsMy00bTg2IDNsMy00bTQgNWwzLTQiIHN0cm9rZT0iI2YzNzk2OCIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPHBhdGggZD0iTS00Mi0yUS0zMy0yMC0yMi00IiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjYiLz4KPGcgdHJhbnNmb3JtPSJzY2FsZSgtMSAxKSI+PGcgc3Ryb2tlPSJub25lIiBmaWxsPSIjMzkyMDE3Ij48ZWxsaXBzZSBjeD0iLTMxIiBjeT0iLTYiIHJ4PSI4LjUiIHJ5PSIxMiIvPjxjaXJjbGUgY3g9Ii0zNCIgY3k9Ii0xMCIgcj0iMyIgZmlsbD0id2hpdGUiIHN0cm9rZS13aWR0aD0iMCIvPjwvZz48L2c+CjxwYXRoIGQ9Ik0tMTcgMTBRLTkgMjIgMCA5UTEwIDIyIDE3IDEwIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjUiLz4KPHBhdGggZD0iTS00OS02MkMtMTA2LTEzOC01Mi0xOTMtMjAtODZaIiBmaWxsPSIjZmZmM2VmIiBzdHJva2Utd2lkdGg9IjUiLz48cGF0aCBkPSJNLTQ1LTk1US02Mi0xMzMtNTUtMTMzIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjkzYTAiIHN0cm9rZS13aWR0aD0iMTEiLz48ZyB0cmFuc2Zvcm09InNjYWxlKC0xIDEpIj48cGF0aCBkPSJNLTQ5LTYyQy0xMDYtMTM4LTUyLTE5My0yMC04NloiIGZpbGw9IiNmZmYzZWYiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0tNDUtOTVRLTYyLTEzMy01NS0xMzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmOTNhMCIgc3Ryb2tlLXdpZHRoPSIxMSIvPjwvZz48cGF0aCBkPSJNLTc0LTEyUS04OS05NS0yLTk5UTc3LTk2IDc0LTE4TDU4LTIwUTE3LTcyLTU5LTIyWiIgZmlsbD0iI2ZmYjZjNCIgc3Ryb2tlLXdpZHRoPSI1Ii8+PHBhdGggZD0iTS0xOS02NVEtMzgtOTUtOC04NlExNi0xMDkgMjAtNzdRMTctNjUgMC01OFoiIGZpbGw9IiNmZjc3N2QiIHN0cm9rZS13aWR0aD0iNCIvPjxwYXRoIGQ9Ik0tMi04NlEtNi0xMDUtMjMtMTAwUS0xNy04NS0yLTg2WiIgZmlsbD0iIzc4YmI0YyIgc3Ryb2tlLXdpZHRoPSIzIi8+CjwvZz4KPC9zdmc+" alt=""><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMjIgLTE2MyAyNDQgMjY5IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8ZGVmcz4KPHJhZGlhbEdyYWRpZW50IGlkPSJzaGVsbCIgY3g9Ii4zOCIgY3k9Ii4zIiByPSIuNjgiPjxzdG9wIHN0b3AtY29sb3I9IndoaXRlIi8+PHN0b3Agb2Zmc2V0PSIuNzQiIHN0b3AtY29sb3I9IiNmZmY5ZWEiLz48c3RvcCBvZmZzZXQ9Ii45MyIgc3RvcC1jb2xvcj0iI2ZmZTliYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmYzI2OSIvPjwvcmFkaWFsR3JhZGllbnQ+CjwvZGVmcz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTMpIiBzdHJva2U9IiM0YjI3MWIiIHN0cm9rZS13aWR0aD0iNS40Ij4KPHBhdGggZD0iTTYzIDU3QzExNCA1NiAxMjAtOCA5OCAwQzg0IDMgMTA4IDI4IDU5IDMyWiIgZmlsbD0iI2ZmYWI0ZSIvPjxwYXRoIGQ9Ik05MyAyNmwxNCA0TTg1IDM5bDggOSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2U9IiNkMzY3MTkiLz4KPHBhdGggZD0iTS0zOSA2NlEtODQgNTYtNzcgODFRLTcwIDEwMS00MyA4OUwtMjQgNzlNNDAgNjZRODEgNDcgNzcgNzRRNzQgOTEgNDggODZMMjggNzkiIGZpbGw9IiNlYjg4MzciLz4KPHBhdGggZD0iTS02OSA3MXEyLTUgMTMtM20xMjAtM3E0LTEgNiAzIiBzdHJva2U9IiNmZmY1YmUiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNLTc4IDE5Qy03OC0yMi0zOS05NSAwLTk1Uzc4LTIyIDc4IDE5Qzc4IDYxIDQ5IDgzIDAgODNTLTc4IDYxLTc4IDE5WiIgZmlsbD0idXJsKCNzaGVsbCkiLz4KPHBhdGggZD0iTS03NiAzNFEwIDU3IDc2IDM0QzY2IDEwMC02NiAxMDAtNzYgMzRaIiBmaWxsPSIjZjM3ZjM0Ii8+PGNpcmNsZSBjeT0iNTUiIHI9IjE2IiBmaWxsPSIjZmZjZjUzIiBzdHJva2Utd2lkdGg9IjQiLz48cGF0aCBkPSJNLTggNTNIOU0wIDUzVjY0IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTS03NiA5US01MiA0LTQ1IDI2US00NiA0My03MSAzME03NiA5UTUyIDQgNDUgMjZRNDYgNDMgNzEgMzAiIGZpbGw9InVybCgjc2hlbGwpIi8+CjxnIGZpbGw9IiNmZmFkOTIiIHN0cm9rZT0ibm9uZSI+PGVsbGlwc2UgY3g9Ii00OCIgY3k9IjkiIHJ4PSIxMiIgcnk9IjgiLz48ZWxsaXBzZSBjeD0iNDciIGN5PSI5IiByeD0iMTIiIHJ5PSI4Ii8+PC9nPgo8cGF0aCBkPSJNLTU0IDEwbDMtNG00IDVsMy00bTg2IDNsMy00bTQgNWwzLTQiIHN0cm9rZT0iI2YzNzk2OCIgc3Ryb2tlLXdpZHRoPSIyLjIiLz4KPGcgZmlsbD0iIzM5MjAxNyIgc3Ryb2tlPSJub25lIj48ZWxsaXBzZSBjeD0iLTMxIiBjeT0iLTYiIHJ4PSI4LjUiIHJ5PSIxMiIvPjxjaXJjbGUgY3g9Ii0zNCIgY3k9Ii0xMCIgcj0iMyIgZmlsbD0id2hpdGUiLz48ZyB0cmFuc2Zvcm09InNjYWxlKC0xIDEpIj48ZWxsaXBzZSBjeD0iLTMxIiBjeT0iLTYiIHJ4PSI4LjUiIHJ5PSIxMiIvPjxjaXJjbGUgY3g9Ii0zNCIgY3k9Ii0xMCIgcj0iMyIgZmlsbD0id2hpdGUiLz48L2c+PC9nPgo8cGF0aCBkPSJNLTE3IDExUS05IDIyIDAgOVExMCAyMiAxNyAxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KPHBhdGggZD0iTS03Mi0xMVEtODMtMzMtNjUtNzJRLTc3LTE0NC0zMC05OVEwLTExMSAzMi05OVE3OC0xNDQgNjctNzFRODMtMjkgNzMtMTFMNjEtMTVRMzktNTggMC0zOVEtNDEtNTgtNjEtMTVaIiBmaWxsPSIjZmZhNTQ0Ii8+CjxwYXRoIGQ9Ik0tNTctODBMLTU4LTEwM0wtMzgtOTJNNTctODBMNTgtMTAzTDM4LTkyIiBmaWxsPSIjZmY4ODc0IiBzdHJva2Utd2lkdGg9IjMiLz4KPHBhdGggZD0iTS0yMi05NEwtMTUtNzdNMC0xMDBWLTgwTTIyLTk0TDE1LTc3IiBzdHJva2U9IiNiMjUxMjMiIHN0cm9rZS13aWR0aD0iOCIvPgo8cGF0aCBkPSJNLTU0LTQzTC02OS00OE01NC00M0w2OS00OCIgc3Ryb2tlPSIjYjI1MTIzIiBzdHJva2Utd2lkdGg9IjciLz4KPHBhdGggZD0iTS0yMC0xMDRMLTE0LTEzMVEwLTEzNiAxNC0xMzFMMjEtMTA0WiIgZmlsbD0iI2ZmZGY2YSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PGVsbGlwc2UgY3k9Ii0xMzIiIHJ4PSIxNSIgcnk9IjUiIGZpbGw9IiNhOTQ5MjEiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3k9Ii0xNDIiIHI9IjgiIGZpbGw9IiNmYTQ1NDEiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNLTUxIDNMLTY4LTFNLTUyIDExTC02OSAxNE01MSAzTDY4LTFNNTIgMTFMNjkgMTQiIHN0cm9rZS13aWR0aD0iMyIvPjxwYXRoIGQ9Ik0tNiA1UTAgMSA2IDVMMCAxMFoiIGZpbGw9IiNlNjg0NjkiIHN0cm9rZS13aWR0aD0iMiIvPgo8L2c+Cjwvc3ZnPgo=" alt=""></div>
       <div class="copy-mini">
         <span class="tag">我的收藏</span>
-        <div class="title-line"><h3>蛋筐</h3><span class="progress-num"><span data-home-count>0</span> / 70</span></div>
+        <div class="title-line"><h3>蛋筐</h3><span class="progress-num"><span data-home-count>0</span> / 126</span></div>
         <span class="bar"><i data-home-bar style="width:0%"></i></span>
         <p class="collect-note" data-home-left>第一枚新蛋，等你开饭</p>
       </div>
@@ -942,6 +1046,25 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
     </div>
   </div>
 
+  <section id="loom" hidden aria-labelledby="loom-title">
+    <header class="loom-top">
+      <button type="button" class="quiet-button" id="loom-back">‹ 返回主页</button>
+      <strong>民族蛋锦</strong>
+      <button type="button" class="quiet-button" id="loom-basket">蛋筐</button>
+    </header>
+    <div class="loom-wrap">
+      <div class="loom-heading">
+        <div><div class="loom-kicker">七章 · 五十六枚服饰蛋</div><h1 id="loom-title">一关一印，织成一幅锦</h1></div>
+        <strong id="loom-count"></strong>
+      </div>
+      <nav class="loom-tabs" aria-label="民族蛋锦">
+        <button data-tab="journey">挑战关卡</button><button data-tab="album">我的邮册</button><button data-tab="cloth">拼花织锦</button>
+      </nav>
+      <div id="chapter-nav" aria-label="选择章节"></div>
+      <div id="loom-body"></div>
+      <footer class="loom-note">艺术化演绎 · 待审校<br>每枚蛋只取一种服饰样式。服装随地区、支系、年代及穿着场合而异。<br>名称参照<a href="https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0104.jpg" target="_blank" rel="noopener noreferrer">国家统计局《中国人口普查年鉴—2020》表 1-4</a>。</footer>
+    </div>
+  </section>
   <header class="site-header">
     <div class="header-inner">
       <button id="brand-home" class="brand brand-home" type="button" title="返回首页" aria-label="返回首页"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#egg"/></svg></span><span>蛋了个蛋</span></button>
@@ -1003,6 +1126,11 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       </section>
 
       <aside class="side" aria-label="关卡和规则">
+        <section class="surface silk-target" hidden id="silk-target">
+          <strong>本关邮票</strong><img alt="" id="target-egg">
+          <b id="target-name"></b><small id="target-note"></small>
+          <button id="stage-back" type="button" class="quiet-button">返回选关</button>
+        </section>
         <section class="surface level-card" aria-labelledby="levels-title">
           <div class="aside-heading"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flag"/></svg><h2 id="levels-title">早餐挑战</h2></div>
           <button id="level-one" class="level-row" type="button" aria-current="step"><span class="level-number">01</span><span class="level-text"><strong>早餐入门</strong><small>先来热热身</small></span><span id="level-one-status" class="level-status">进行中</span></button>
@@ -1023,6 +1151,24 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
     <footer class="site-footer"><span></span> 今天的快乐，从一颗蛋开始。 <span></span></footer>
   </main>
 
+  <dialog id="stamp-view" aria-labelledby="stamp-name">
+    <button class="quiet-button dialog-close" id="stamp-close" aria-label="关闭详情" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <div class="loom-kicker" id="stamp-heading"></div>
+    <div class="stamp-pair">
+      <div class="postal"><img id="stamp-egg" alt=""><span class="seal">首通</span></div>
+      <div id="stamp-weave" aria-hidden="true"></div>
+    </div>
+    <h2 id="stamp-name"></h2>
+    <div id="stamp-progress"></div>
+    <strong id="stamp-example"></strong>
+    <p id="stamp-story"></p>
+    <small class="loom-note">艺术化演绎 · 待审校<br>配色、纹样及比例经过简化，不代表该民族全部服饰。</small>
+    <div id="stamp-sources"></div>
+    <div class="dialog-actions">
+      <button id="stamp-next" class="strong-button" type="button"></button>
+      <button id="stamp-album" class="quiet-button" type="button">查看邮册</button>
+    </div>
+  </dialog>
   <dialog id="egg-choice" aria-labelledby="choice-title" aria-describedby="choice-copy">
     <div class="choice-label"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#hard-flame"/></svg>困难模式通关</div>
     <h2 id="choice-title">选一枚带回家</h2>
@@ -1062,6 +1208,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
       </svg>
     </div>
     <strong id="basket-contents"></strong>
+    <button id="basket-stamps" class="quiet-button" type="button"></button>
     <p id="basket-status"></p>
     <ul id="basket-gallery" aria-label="已获得的鸡蛋" hidden></ul>
     <small id="basket-warning" hidden>浏览器无法保存蛋筐，本次奖励仅在当前页面有效。</small>
@@ -1100,6 +1247,7 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
     <div class="dialog-actions">
       <button id="menu-home" class="strong-button" type="button">返回主页</button>
       <button id="menu-first" class="quiet-button" type="button" hidden>返回第一关</button>
+      <button id="menu-loom" class="quiet-button" type="button" hidden>返回选关</button>
       <button id="menu-restart" class="quiet-button" type="button">重开第一关</button>
     </div>
   </dialog>
@@ -1123,6 +1271,437 @@ body.home-mode>.site-header,body.home-mode>.main{display:none!important}
   </script>
 <script>"use strict";
 
+// Order follows the seventh national population census, table 1-4.
+// Entries describe one example. Silhouettes, palettes and small stitch motifs
+// are graphic interpretations, not assertions about every community.
+const Brocade = (() => {
+  const entries = [
+    ["汉族","赣南客家 · 蓝衫与冬头帕","赣南客家蓝衫为靛蓝大襟衫，以旋布扣扣合。取妇女的水裙和冬季防风的裹首头帕，双手露出袖口。",["23630"],"274d83 94cee0 fff3cf","side apron knots","winterWrap"],
+    ["蒙古族","察哈尔 · 男袍与高顶圆帽","取察哈尔男袍的蓝色、竖领、右衽与宽襟，配高顶圆帽。衣襟和袖摆用明暗两道线表现镶边。",["15252"],"294e89 519caa fcc85c","side robe trim","high"],
+    ["回族","宁夏 · 日常坎肩","坎肩有单、夹、棉等做法，便于活动手臂。取外穿无袖坎肩，保留浅色内衫和对襟，不采用礼拜服饰。",["15055"],"255550 f6ecd8 c69555","vest plain knots","plain"],
+    ["藏族","林芝工布 · 无袖外套","工布服装有日常、劳动和节日之分。选无袖外套的轮廓，边缘用暖色勾出，未采用特定节日礼服。",["15263"],"563549 f9e2bd d47749","vest robe trim","plain"],
+    ["维吾尔族","新疆 · 绣花四角帽与袷袢","取四角花帽、斜领长外衣的搭配。帽口小花为新绘，未采用特定地方的标志性绣样或礼仪小帽。",["shao-2-uygur.htm"],"28423d 55978a f7e5a0","side robe sash","square"],
+    ["苗族","黔西北、滇东北 · 麻衣披毯","取当地男装的一种穿法，在彩饰麻衣外搭几何纹披毯。苗族各地衣饰差异很大，这里不搭配其他支系的头冠。",["shao-2-miao.htm"],"304565 e86451 f7d36e","front cape diamond","plain"],
+    ["彝族","凉山、黔西 · 窄袖短上衣","取黑色窄袖、斜襟短衣和青蓝长布包头，保留折起的头巾末端。彝族各地区的衣装形制有别。",["shao-2-yi.htm"],"202539 314b85 ffbe40","side short trim","fold"],
+    ["壮族","桂西南 · 方巾与无领衫","取桂西南妇女的方头巾、无领左开襟上衣。蓝黑底色与浅边为本作选色，方巾保留两侧折角。",["shao-2-zhuang.htm"],"223f64 398aa7 f6e5b4","left short trim","kerchief"],
+    ["布依族","贵州 · 节庆衣裙","取贵州部分地区女盛装的头帕、围腰和褶裙，使用蓝、青、白相间的层次。节庆盛装并非日常穿法。",["15328"],"244e80 55a5ad fff3d3","side pleats apron","wrap"],
+    ["朝鲜族","延边 · 短袄长裙","从延边女装取短袄、长裙和斜襟长衣带。白色短袄上的系带代替纽扣，裙色为画面选色。",["15253"],"fff9e7 e78182 9e3047","tie pleats ribbon","plain"],
+    ["满族","吉林 · 传统旗袍","取宽直袍身、立领、右衽和盘扣，配窄袖滚边。保留传统宽松的剪裁，未使用宫廷等级纹饰。",["23801"],"477e79 e1b370 fbe7b9","side robe knots","plain"],
+    ["侗族","黔东南 · 节庆女盛装","黎平、榕江等地的女盛装可见胸巾、披肩、围腰和百褶裙。这里选胸巾与褶裙的层次，不拼接不同村寨的整套银饰。",["15329"],"293552 d84e62 e9eff3","front pleats bib","kerchief"],
+    ["瑶族","广西南丹 · 夏装","选南丹当地女子的夏季褂衣。取正面素黑方布与蓝色百褶裙、红色裙边，不借用男装上的特定纹样。",["15057"],"242534 375d92 e34b39","pullover pleats edge","plain"],
+    ["白族","大理周城 · 扎染头巾","取周城妇女头巾用白布靛蓝扎染的做法，将绞扎留白简化成细小花点。浅色上衣和背心为画面搭配。",["bz/gy/12233","14304"],"284b99 f8f2df 9bc7e8","vest short flower","tieDye"],
+    ["土家族","传统女装 · 宽袖与镶边","取短而宽的衣袖、衣边花带与包头布。参考湘西织锦的斜向组织，衣边折线为新绘。",["shao-2-tujia.htm","14282"],"304567 c44d45 efbd65","front wide chevron","wrap"],
+    ["哈尼族","西双版纳 · 靛蓝衣衫","取西双版纳地区妇女深蓝衣裙、圆帽与银饰。用浅色小圆点表达饰件，不按其他地区的穿戴组合绘制。",["shao-2-hani.htm"],"202f4d 425e87 e3f2ed","side short beads","round"],
+    ["哈萨克族","伊犁 · 冬日牧装","伊犁牧区可见圆形皮帽。取冬季外衣、腰带与圆帽，帽缘用浅色勾出厚度，避开仪礼配件。",["shao-2-kazak.htm","15271"],"844336 453336 f2d7a9","front winter sash","fur"],
+    ["傣族","新平、元江 · 花腰傣","取红河上游花腰傣女装的斗笠、筒裙和傣雅妇女束腰的彩带。色带次序与色值为设计选色。",["23631"],"243441 c64349 ffce55","front tube rainbow","sunhat"],
+    ["黎族","海南 · 织锦筒裙","取无扣短上衣配贴身筒裙的女装样式。裙面几何花带参考织锦的分区，未照搬具体方言区的标识性图纹。",["shao-2-li.htm","15255"],"34303c b63245 f3c662","pullover tube diamond","kerchief"],
+    ["傈僳族","四川德昌 · 火草布衣裙","德昌火草和火麻混纺布可制衣裙、挎包。以红白圆点表现资料中另见的傈僳族女式珠饰，搭配为艺术设计。",["14481","shao-2-lisu.htm"],"f8eacb 367582 db5b40","front tube bag","bead"],
+    ["佤族","云南西盟 · 条纹织锦","取传统女式短衣、直裙与额圈。衣裙参考西盟织锦的黑红色调与条纹，不画有特定信仰含义的图纹。",["23562","shao-2-va.htm"],"292330 c52e3c f8c357","pullover tube stripe","hoop"],
+    ["畲族","福建罗源 · 围身裙","取上衣、围身裙与耳饰，领口点缀新绘小花。避开有婚礼用途的冠饰和标识婚姻阶段的发式。",["15254","shao-2-she.htm"],"203952 ca4653 f3d279","side apron flower","ear"],
+    ["高山族","台湾 · 泰雅女性衣裙","取泰雅女子对襟长袖上衣配腰裙的穿法，用织带表现扣合处。未采用与身份有关的衣纹，也不混入其他族群头饰。",["gsz/wh/14407","shao-2-gaoshan.htm"],"f6e8cf ab3539 324469","front tube stripe","plain"],
+    ["拉祜族","云南 · 开衩长袍","取传统女袍开衩处宽彩布和银饰，将沿背后垂下的长头巾缩短，露出两侧巾尾。",["shao-2-lahu.htm"],"242334 d94e40 f1cf74","side robe panels","drape"],
+    ["水族","传统女装 · 绣花围腰","取蓝色无领上衣配黑色下装和绣花围腰，衣边以新绘花带装饰。没有采用节日银饰组合。",["shao-2-shui.htm"],"2d5e94 28283b b3e2ca","front apron flower","plain"],
+    ["东乡族","甘肃 · 女式坎肩","取圆领大襟衣外套素色坎肩的女装样式。浅底衫上留出领口弧线，以小颗玛瑙色圆珠点缀。",["dxz/gy/1163"],"627f8c f3e1cd c7613d","vest short beads","plain"],
+    ["纳西族","传统女装 · 宽袖与花腰带","取宽袖衣、装饰腰带及肩部披搭的层次。只画朴素披肩边缘，不挪用日月星辰等具体图纹。",["shao-2-naxi.htm"],"46536a ebd7ad 5198af","front wide sash","plain"],
+    ["景颇族","传统女装 · 黑衣彩裙","取前襟黑色短上衣和彩色裙装，胸前点出银饰光泽。绚丽的裙带用自创色块表达。",["shao-2-jingp.htm"],"252335 b83045 f6cc49","front tube beads","plain"],
+    ["柯尔克孜族","新疆 · 白毡帽和长外衣","取男子白毡帽「喀勒帕克」、绣边圆领白衫和驼毛长外衣。帽缝和翻边按小尺寸简化。",["15330"],"92603d fff8de 403b40","front robe trim","felt"],
+    ["土族","青海互助 · 拼色衣袖","从传统女装取偏襟上衣、绣领和彩布拼袖。以五条不同颜色的布带表现接袖，未采用特定礼服头饰。",["shao-2-tu.htm","15268"],"355387 e74450 ffc952","side wide sleeves","plain"],
+    ["达斡尔族","呼伦贝尔 · 布制长衫","取呼伦贝尔蓝色布制日常长衫的左开襟。额前白布参考达斡尔族男子夏日束额的记述。",["15324","shao-2-daur.htm"],"375788 596778 e9cea2","left robe knots","whiteBand"],
+    ["仫佬族","广西 · 青布对襟衣","选传统男装中的深蓝对襟上衣，把较大的前扣和宽松下装缩为蛋身上的一排扣和宽边。",["shao-2-mulam.htm"],"233e69 547694 f2dda5","front short buttons","plain"],
+    ["羌族","四川汶川 · 绣带和坎肩","取长衣外罩无袖羊毛坎肩，以挑花式几何小边表现绣带。图案为新绘，未使用法事服装或符号。",["shao-2-qiang.htm","14181"],"eee1bf 943c42 396469","vest robe diamond","plain"],
+    ["布朗族","云南 · 无领衣与条裙","取传统女装无领合身短上衣、条纹裙的组合。裙带横向排列，色序为设计选色。",["shao-2-blang.htm"],"418896 303048 e45045","front tube stripe","plain"],
+    ["撒拉族","青海循化 · 白衫黑坎肩","取男子白衫外罩黑坎肩、黑红布带束腰的日常搭配。省去与礼拜有关的穿戴。",["15269"],"252733 f9f4de b93738","vest short sash","plain"],
+    ["毛南族","广西 · 花竹帽与双花边","取妇女青蓝右开襟上衣的两道花边，以及花竹帽的编织形态。帽面用明暗相间的竹篾线条表示。",["mnz/gy/6658","shao-2-maonan.htm"],"265272 499485 f2cd83","side short double","bamboo"],
+    ["仡佬族","历史女装 · 三段裙","据历史服饰记述，女装可见短上衣、鱼鳞状袖绣和三段裙。红色中段上下配黑白条带，不作当代日常装束展示。",["shao-2-gelo.htm"],"31434a bf343d f2e9d8","front tube scales","plain"],
+    ["锡伯族","新疆察布查尔 · 滚边长衫","参考新疆锡伯族女式长衫的前襟、下摆和袖口镶边，并以小绣花装饰。未复用婚嫁绣品。",["shao-2-xibe.htm","14242"],"5f477b cf799b f9d99f","side robe flower","plain"],
+    ["阿昌族","云南 · 高包头与窄袖短衣","取部分地区已婚妇女用蓝布或黑布高高裹头、穿窄袖衣配裙的样式，区别于资料中其他年龄和地区的穿着。",["shao-2-achang.htm"],"224580 172c4d e7c469","front tube trim","highWrap"],
+    ["普米族","兰坪、维西 · 绣带短褂","取当地妇女蓝色长袖上衣外搭无袖褂、腰系绣带的一种穿法。腰带几何纹为新绘。",["shao-2-pumi.htm"],"3b4357 558ab4 f2c175","vest wide chevron","plain"],
+    ["塔吉克族","塔什库尔干 · 冬季男装","取高筒皮帽、无领外衣和束腰带的冬装轮廓，帽缘用深色绒边和绣线简写。",["shao-2-tajik.htm","15314"],"754650 422b36 f4c687","front winter sash","tall"],
+    ["怒族","云南福贡 · 麻衣与串饰","参考福贡等地部分已婚女性的头发饰件和胸前串饰，以小色点表现玛瑙与贝饰，位置为游戏化处理。",["shao-2-nu.htm"],"e6d3a9 976153 3a8b90","side short beads","bead"],
+    ["乌孜别克族","新疆 · 绣花帽和斜领袍","取彩线绣小帽与无扣斜领袍的穿法，腰间束三角绣带。帽面花点为原创简化。",["shao-2-ozbek.htm"],"57335d 28a391 ffcd66","side robe triangle","round"],
+    ["俄罗斯族","传统女装 · 萨拉凡","参考领口带褶的浅色衬衫外穿无袖萨拉凡的传统搭配，用高腰线与裙褶表现层次。色彩为游戏选配。",["elsz/wh/7546","elsz/gy/1224"],"b33a46 fff1dd 448891","dress pleats flower","plain"],
+    ["鄂温克族","陈巴尔虎旗 · 通古斯鄂温克服饰","取通古斯鄂温克已婚女装的起肩、衣裙褶皱和外穿坎肩。只取剪裁线索，不使用节日佩饰。",["15325"],"2a7378 e8c99c db763f","vest pleats shoulder","plain"],
+    ["德昂族","云南 · 银扣花裙","取女装深色衣襟上醒目的大银扣及红黑花裙。沿裙摆画一排小花，花形为本作设计。",["shao-2-de%27ang.htm"],"26243b b9273b e9eee9","front tube silver","plain"],
+    ["保安族","甘肃积石山 · 青布坎肩","依据大河家一带男装日常穿着的记述，取白布衫、青布坎肩。保留素面和襟口，省去节庆配饰。",["baz/gy/309"],"264c61 fff3d9 9db8b6","vest short plain","plain"],
+    ["裕固族","甘肃肃南 · 毡帽偏襟袍","取男子白毡帽的深色帽檐、金色帽边和大领偏襟袍，腰间束彩带。未采用与婚姻身份相关的女式头面。",["15267"],"8d3339 293851 f9cc65","side robe sash","brim"],
+    ["京族","广西三岛 · 短衫与胸兜","取妇女无领对襟短衫、菱形胸兜和深色下装。轮廓贴合蛋身，胸兜绣边为新绘。",["shao-2-jing.htm"],"56b5ae 303341 fce9ae","front short bib","plain"],
+    ["塔塔尔族","新疆 · 绣边白衫和短背心","取男装白色绣衫、黑短背心与黑白绣花小帽。以双色短线简化帽口刺绣。",["shao-2-tartar.htm"],"302f41 fff6df d2e7df","vest short trim","square"],
+    ["独龙族","云南贡山 · 披挂式独龙毯","取独龙毯作衣时斜披围裹的形态，画出棉麻彩线的条带。条带次序为自创，未采用文面图形。",["dlz/wh/12405","shao-2-drung.htm"],"216d7b d9534c f8d765","wrap cape rainbow","plain"],
+    ["鄂伦春族","北方冬衣 · 狍皮袍","选历史冬装中的狍皮袍与御寒皮帽。只以绒色和缝线概括材质与结构，省略动物造型。",["elcz/wh/7285","14507","shao-2-oroqen.htm"],"965b3b f3d6a3 423644","side winter fur","winter"],
+    ["赫哲族","传统鱼皮衣 · 云边领袖","取鱼皮衣的拼接感与领袖云形边饰，使用弧线和浅色块，不使用宗教或祭祀服饰。",["shao-2-hezhe.htm","hzz/gy/13352"],"d0ab72 366b83 794131","side robe cloud","plain"],
+    ["门巴族","墨脱 · 条纹长裙","取墨脱部分妇女上衣配条纹长裙的穿法。门隅的围裙和帽式另有特点，这里不混搭。",["shao-2-moinba.htm"],"934346 323753 e6b44d","front tube stripe","plain"],
+    ["珞巴族","西藏隆子 · 斜披织衣","据隆子服饰项目，植物纤维织布可见黑、红或白色相间。取当地男子长条布斜披与翻折的造型。",["15257"],"25262c be3735 fff1dd","wrap cape stripe","plain"],
+    ["基诺族","云南 · 彩绣短衣与尖帽","参考女装绣饰无领短衣、红边黑裙及尖形麻布帽。以彩色小花概括绣边，未采用有特定含义的背部图纹。",["shao-2-jino.htm"],"f6ebd8 282f44 d94236","front tube edge","point"],
+  ].map(([name, example, note, refs, colors, cut, hat], i) => ({
+    name, example, note, refs, colors: colors.split(" ").map(c => "#" + c),
+    cut: cut.split(" "), hat, id: i + 1,
+  }));
+
+  function source(key) {
+    if (/^\d+$/.test(key)) return ["中国非遗网 · 项目 " + key, "https://www.ihchina.cn/project_details/" + key + ".html"];
+    if (key.endsWith(".htm")) return ["中国网 · 民族介绍（英文）", "http://www.china.org.cn/e-groups/shaoshu/" + key];
+    return ["民族网 · 服饰资料", "https://www.minzu56.net/" + key + ".html"];
+  }
+
+  const ink = "#462919";
+  const cream = "#fff3d6";
+  const palette = ["#eb5441", "#ffc44d", "#4da884", "#327eb4", "#ad5a86"];
+  const path = (d, fill = "none", stroke = ink, w = 4) =>
+    '<path d="' + d + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + w + '"/>';
+  const circle = (x, y, r, fill, stroke = "none", w = 2) =>
+    '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + w + '"/>';
+  const group = (transform, shapes) => '<g transform="' + transform + '">' + shapes + '</g>';
+  const pair = shapes => shapes + group("scale(-1 1)", shapes);
+  const repeat = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+  const line = (d, c, w = 3) => path(d, "none", c, w);
+  const flower = (x, y, size, c) => group("translate(" + x + " " + y + ") scale(" + size + ")",
+    repeat(5, i => group("rotate(" + i * 72 + ")", circle(0, -4, 3, c))) + circle(0, 0, 2.8, "#ffbf54"));
+
+  function headpiece({hat, colors: [a, b, c], id}) {
+    const band = (color, trim) => path("M-57-50Q0-65 57-50L60-32Q0-46-60-32Z", color)
+      + line("M-51-42Q0-54 51-42", trim, 2.8);
+    const stitching = repeat(7, i => group("translate(" + (i-3)*14 + " " + (-48 + (i-3)**2*.65) + ")",
+      i % 2 ? circle(0,0,2.4,c) : path("M0-5L5 0L0 5L-5 0Z",c,"none")));
+    switch (hat) {
+      case "winterWrap":
+        return path("M-63-16L-68-57Q-61-94-8-96Q51-101 63-61L67-16Q0-64-63-16Z",a)
+          + line("M-58-41Q0-81 56-42",b,4) + line("M-53-63L24-84",b,3);
+      case "whiteBand":
+      case "hoop":
+      case "bead":
+        return line("M-61-34Q1-17 61-34",ink,hat==="whiteBand"?16:7)
+          + line("M-61-34Q1-17 61-34",hat==="hoop"?"#dbe2dc":cream,hat==="whiteBand"?12:4)
+          + (hat==="bead" ? repeat(15,i=>circle(-56+i*8,-26-((i-7)**2*.14),4,i%2?"#dc573b":cream,ink,1.6)):"");
+      case "ear":
+        return pair(circle(-66,5,8,"none",ink,5)+circle(-66,5,8,"none","#e5d6b7",2.5)+circle(-66,15,4,"#eedc96",ink));
+      case "drape":
+        return pair(path("M-60-10L-78 55L-103 43L-72-49Z",a)+line("M-80 33l-18-8",b,5))
+          + path("M-74-24Q-76-108 0-99Q78-111 72-24Q0-55-74-24Z",a)+band(a,b);
+      case "fold":
+        return path("M-60-44L-98-104L-48-79L-29-53Z",b)
+          + path("M-63-28Q-77-87-12-98Q63-103 62-35Q0-55-63-28Z",b)
+          + line("M-54-57L31-83M-53-69L8-91",a,6);
+      case "highWrap":
+        return path("M-58-39L-52-108L31-113L52-95L59-37Z",b)
+          + repeat(4,i=>line("M-50 "+(-50-i*14)+"l98-15",a,8))+band(a,c);
+      case "high":
+        return path("M-51-43L-43-97Q-1-126 45-97L53-40Z",a)
+          + line("M0-107V-49",b,4) + band(b,c);
+      case "winter":
+        return path("M-72-10L-65-61Q-48-113 7-98Q61-96 69-49L70-7L54-36Q0-60-54-35Z",a)
+          + band(b,a)+repeat(10,i=>line("M"+(-48+10*i)+" -61l-4 10",b,4));
+      case "sunhat":
+        return path("M-96-43L-10-90L14-88L96-43Q12-25-96-43Z","#f1c46c")
+          + line("M-69-56Q0-41 68-56M-44-69Q0-61 44-69","#c2813d",3)
+          + path("M-94-42Q0-54 94-42Q0-19-94-42Z",b);
+      case "square":
+        return path("M-55-44L-53-82L0-95L51-82L55-44Z",a)
+          + path("M-53-82L0-65L51-82L0-95Z",b)
+          + pair(flower(-25,-62,.95,c)) + band(a,b) + stitching;
+      case "round":
+        return path("M-55-39Q-54-88 0-90Q54-88 55-39Z",a)
+          + (id===43 ? pair(flower(23,-65,1.2,b))+flower(0,-72,1,c) : line("M-41-62Q0-89 41-62",b,6))
+          + band(a,c) + stitching;
+      case "wrap":
+      case "kerchief":
+      case "tieDye":
+        return path("M25-65L73-45L79 14L54-3Z",a)
+          + path("M-67-16L-58-65Q-45-94-6-88L40-83Q66-74 67-25Q14-52-67-16Z",a)
+          + path("M-59-64Q-24-87 39-81L-63-36Z",id===14?a:b)
+          + line("M-57-30Q18-56 58-39",id===14?cream:c,4)
+          + (id===14 ? repeat(7,i=>flower(-44+i*15,-55-12*(i%2),.72,cream)) : line("M-51-55L8-75",c,3));
+      case "bamboo":
+        return path("M-99-42Q-61-65-15-100Q0-109 15-100Q49-73 99-42Q0-16-99-42Z","#e9b96c")
+          + repeat(9,i=>line("M"+(i-4)*4+" -91L"+(i-4)*19+" -44","#b67437",2))
+          + line("M-49-71Q0-64 49-71M-71-56Q0-46 71-56","#965e37",3)
+          + path("M-99-42Q0-49 99-42Q0-13-99-42Z","#ffd98a");
+      case "felt":
+        return path("M-56-38L-39-94L0-121L39-94L56-38Z","#fff8dc")
+          + pair(line("M-3-112L-22-55",ink,3))
+          + path("M-66-69L-5-55L0-38L5-55L66-69L58-33Q0-41-58-33Z",c);
+      case "brim":
+        return path("M-54-51Q-47-98-22-99H24Q46-95 53-51Z",cream)
+          + path("M-84-63Q0-41 84-63Q92-19 0-35Q-92-19-84-63Z",b)
+          + line("M-77-56Q0-38 77-56",c,5);
+      case "tall":
+      case "fur":
+        return path(hat==="tall"?"M-59-38L-55-92Q-4-109 55-92L59-38Z":"M-60-43Q-58-92 0-96Q59-93 60-43Z",a)
+          + path("M-63-63Q0-75 63-63L65-30Q1-43-65-30Z",hat==="tall"?b:c)
+          + (hat==="tall"?stitching:repeat(10,i=>line("M"+(i*12-56)+" -55l-3 10","#cc945c",2.6)));
+      case "point":
+        return path("M-77-6L-63-68L-17-115L16-105Q76-59 76-8Q17-62-77-6Z",cream)
+          + line("M-64-29Q-4-65 64-28",c,6)+line("M-55-48L-17-105L45-56",b,3);
+      default: return "";
+    }
+  }
+
+  function hem(kind, a, b, c) {
+    if (kind === "plain") return "";
+    if (kind === "cloud") return line("M-55 91q8-14 18-6t18-4q8-9 18 4t18-2q8-8 18 3t18 3",b,4);
+    if (kind === "rainbow" || kind === "stripe") {
+      return (kind === "rainbow" ? palette : [b,c,b]).map((color,i)=>line("M-52 "+(78+i*4)+"Q0 "+(86+i*4)+" 52 "+(78+i*4),color,4)).join("");
+    }
+    if (kind === "flower" || kind === "silver") return repeat(7,i=>flower((i-3)*15,91-(i-3)**2*.44,.79,c));
+    if (kind === "diamond") return repeat(7,i=>group("translate("+(i-3)*15+" "+(91-(i-3)**2*.44)+")",
+      path("M-7 0L0-6L7 0L0 6Z",c,"none")+circle(0,0,2,a)));
+    if (kind === "chevron") return line("M-52 82l10 11 10-8 10 11 10-9 10 10 10-10 10 9 10-11 10 8 10-11",c,4);
+    return line("M-56 89Q0 103 56 89",c,kind==="edge"?7:3);
+  }
+
+  function outfit({colors:[a,b,c],cut:[front,base,decor],id}) {
+    const pleat = base==="pleats" || front==="dress";
+    const skirt = ["pleats","tube","apron"].includes(base);
+    const edge = base==="winter" ? "#ffe4bb" : c;
+    const sleeve = front==="vest" || front==="dress" ? b : a;
+    const wide = base==="wide" || base==="winter";
+    const sleeveShape = wide ? "M-48 22Q-79 21-96 59L-60 82L-34 43Z" : "M-50 22Q-78 23-92 50L-65 69L-37 42Z";
+    let sleeves = path(sleeveShape,sleeve)
+      + line(wide ? "M-88 51L-65 68":"M-84 46L-65 59",edge,base==="winter"?10:5);
+    if(decor==="sleeves") sleeves += repeat(5,i=>line("M"+(-70-i*4)+" "+(32+i*5)+"l20 14",palette[i],6));
+    if(decor==="scales") sleeves += line("M-79 43q0 6 6 5q-1 7 6 5q0 6 6 5M-72 38q0 6 6 5q-1 7 6 5",cream,2);
+    if(decor==="shoulder") sleeves += line("M-62 24l-13 14m17-10-10 14m16-10-9 14",a,3);
+    if(decor==="flower" || decor==="diamond") sleeves += flower(-68,43,.8,c);
+    const cuff = pair(path("M-85 43Q-105 34-103 56Q-99 71-82 64L-72 58Z",base==="winter"?b:"#fff7e4") + sleeves);
+    const lower = path(pleat ? "M-44 51L-71 95Q0 119 71 95L44 51Z" :
+      "M-53 48L-62 95Q0 115 62 95L53 48Z",skirt && front!=="dress" ? b : a);
+    let cloth = lower;
+    if (pleat) cloth += repeat(11,i=>line("M"+((i-5)*8)+" 60l"+((i-5)*3.7)+" "+(40-Math.abs(5-i)),ink+"65",2.3));
+    if (decor==="scales") cloth += [65,70,89,94].map(y=>line("M-56 "+y+"q56 10 112 0","#fef3dc",3)).join("");
+    if (id===28) cloth += hem("stripe",a,a,c);
+    cloth += hem(decor,a,b,c);
+    const torso = "M-59 16Q0 47 59 16L57 63Q0 73-57 63Z";
+    cloth += path(torso,front==="vest"||front==="dress" ? b : a);
+    if(front==="vest") {
+      cloth += pair(path("M-57 16L-26 27Q-14 42-13 68L-58 65Z",a)
+        +line("M-33 30L-22 63",edge,3));
+    } else if(front==="dress") {
+      cloth += path("M-51 20L-36 27V40Q0 52 36 40V27L51 20L56 63Q0 72-56 63Z",a);
+      cloth += pair(line("M-21 34l2 7m-13-11 2 8",ink+"88",2));
+    } else if(front==="wrap") {
+      cloth += path("M-64 14L-33 18L64 76L49 101L-68 46Z",b);
+      cloth += [a,c,cream,a].map((color,i)=>line("M"+(-55-i*3)+" "+(16+6*i)+"l"+(113-i*1.5)+" 68",color,4)).join("");
+    } else if(front==="side" || front==="left" || front==="tie"){
+      const d="M17 30L-32 43L-33 64";
+      cloth += group(front==="left"?"scale(-1 1)":"translate(0 0)",line(d,ink,8)+line(d,edge,5)+(decor==="double"?line("M-5 42L-22 49V64",b,4):""));
+    } else if(front==="front") {
+      cloth += line("M0 32V65",edge,5);
+    }
+    if(!["wrap","tie","pullover"].includes(front)) cloth+=line("M-51 24Q0 50 51 24",edge,base==="winter"?8:3.5);
+    if(decor==="panels") cloth+=pair(line("M-49 31L-44 88",b,9)+line("M-49 31L-44 88",c,2.5));
+    if(base==="apron"||decor==="apron") cloth+=path("M-33 53Q0 59 33 53L38 92Q0 99-38 92Z",id===1?b:a,ink,3)
+      +line("M-29 84Q0 90 29 84",c,4)+flower(0,72,1.15,c);
+    if(decor==="bib") cloth+=path("M0 29L28 48L0 73L-28 48Z",b,ink,3)+path("M0 39L13 49L0 61L-13 49Z",c,"none");
+    if(decor==="ribbon") cloth+=path("M-20 36Q-54 14-46 44L-24 42L-34 82L-22 79L-16 45L-4 66L8 65L-11 39Q18 47 18 34Q2 25-20 36Z",c,ink,3);
+    if(decor==="knots" || decor==="buttons"||decor==="silver"){
+      cloth+=repeat(3,i=>group("translate("+((front==="side"?-31:front==="left"?31:0))+" "+(42+i*10)+")",
+        decor==="knots"?line("M-8 0H8",c,3)+circle(4,0,3,c,ink,1.6):circle(0,0,decor==="silver"?5:4,c,ink,1.8)));
+    }
+    if(decor==="sash"||decor==="rainbow"||decor==="chevron"||decor==="triangle"||id===33){
+      cloth+=path("M-57 56Q0 65 57 56L57 70Q0 81-57 70Z",id===35?c:b,ink,3.4);
+      if(decor==="triangle")cloth+=path("M-27 62H26L4 94Z",b,c,4);
+      if(decor==="rainbow")cloth+=palette.map((color,i)=>line("M-56 "+(52+i*4)+"q56 12 112 0",color,4)).join("");
+      else cloth+=line("M-52 64Q0 71 52 64",c,3.5);
+    }
+    if(decor==="beads")cloth+=repeat(11,i=>circle((i-5)*8,53-(i-5)**2*.64,4.7,[c,"#fbf4cd",id===42?"#d45b46":c][i%3],ink,1.4));
+    if(base==="cape"&&front!=="wrap")cloth+=pair(path("M-55 14L-7 34L-55 63L-79 39Z",b)+line("M-64 38l13 11 22-13",c,5));
+    if(decor==="bag")cloth+=line("M43 24L-44 72",a,6)+path("M-62 59L-27 64L-30 94L-68 88Z",c,ink,3)+line("M-60 70l27 4",cream,4);
+    // Details from the selected examples, kept separate from the invented quilt.
+    switch (id) {
+      case 2: case 11: case 38: case 48:
+        cloth+=path("M-27 26Q0 36 27 26L24 37Q0 46-24 37Z",a,ink,3)
+          +line("M-22 30Q0 38 22 30",c,3);
+        if (id===11) cloth+=line("M-56 80Q0 94 56 80",b,4);
+        break;
+      case 4: case 27:
+        cloth+=pair(path("M-56 18Q-51 43-29 51L-38 59Q-63 46-68 30Z",b,ink,3));
+        break;
+      case 12: case 33:
+        cloth+=pair(flower(-29,37,.83,"#e7ecf2"));
+        break;
+      case 16: case 28: case 42:
+        cloth+=repeat(9,i=>circle((i-4)*8,64-(i-4)**2*.67,3.2,id===42?"#d95132":c,ink,1));
+        break;
+      case 18:
+        cloth+=palette.map((color,i)=>line("M"+(27+i*4)+" 65l-8 31",color,4)).join("");
+        break;
+      case 22: case 25:
+        cloth+=pair(flower(-43,44,.94,c));
+        break;
+      case 24:
+        cloth+=pair(repeat(5,i=>circle(-47,39+i*10,2.8,"#f0ebd3",ink,1)));
+        break;
+      case 29: case 41: case 52:
+        cloth+=pair(line("M-46 31L-36 62",edge,7));
+        break;
+      case 30:
+        cloth+=pair(repeat(4,i=>circle(-38+9*i,32+i*2,3.6,palette[i])));
+        break;
+      case 36: case 39:
+        cloth+=line("M-50 82Q0 94 50 82",c,3);
+        break;
+      case 44:
+        cloth+=pair(path("M-39 26L-32 45L-19 44L-23 30Z",a,ink,2.5));
+        break;
+      case 53:
+        cloth+=pair(line("M-84 41q4-9 8-2t8-2q5-5 7 3",b,3));
+        break;
+      case 56:
+        cloth+=repeat(5,i=>flower(-38+19*i,47,.8,palette[i]));
+        break;
+    }
+    return cuff+cloth;
+  }
+
+  const portraits = [];
+  function portrait(index) {
+    if (portraits[index]) return portraits[index];
+    const e=entries[index];
+    const closed = line("M-34 0Q-26-13-18 0",ink,5);
+    const open = circle(-26,-3,6.9,ink)+circle(-28,-5,2.2,"white");
+    const eyes = [pair(open),pair(closed),open+group("scale(-1 1)",closed),pair(open)][index%4];
+    const smile = index%3===0 ? path("M-10 5Q0 9 10 5Q1 26-10 5Z","#f47659",ink,3) : line("M-8 7Q0 16 8 7",ink,4);
+    const face = path("M-66 0C-66-38-34-86 0-86S66-38 66 0C66 54-66 54-66 0Z","url(#shell)")
+      + pair(line("M-46 8h9","#ffac90",9))+eyes+smile;
+    const feet = pair(path("M-36 88Q-76 92-58 108Q-39 115-21 96Z","#ef983d"));
+    const cap = headpiece(e);
+    const body = outfit(e);
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-109 -126 218 244" stroke-linejoin="round" stroke-linecap="round">'
+      + '<defs><radialGradient id="shell" cx=".38" cy=".32" r=".7"><stop stop-color="#fff"/><stop offset=".78" stop-color="#fff9e9"/><stop offset="1" stop-color="#ffd998"/></radialGradient></defs>'
+      + feet + group("translate(0 -11) scale(1 .94)", face) + body + cap + '</svg>';
+    portraits[index] = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    return portraits[index];
+  }
+
+  const chapters = ["春芽", "花影", "山岚", "江波", "飞羽", "灯火", "团圆"];
+  // Hand-drawn 7 × 7 silhouettes. A cell represents a full tile position.
+  const maps = [
+    ["双叶", "..###../#.###.#/##.#.##/#######/.#####./..###../...#..."],
+    ["春笋", "...#.../..###../..###../.#####./.##.##./#######/.#####."],
+    ["新枝", "#..#..#/##.#.##/.#####./...#.../##.#.##/.#####./..###.."],
+    ["青藤", ".####../##..##./.##..##/..###../##..##./.##..##/..####."],
+    ["松塔", "..###../.#####./..###../#######/.#####./#######/..###.."],
+    ["麦穗", "..##.../..#####/####.../..#####/####.../..####./..##..."],
+    ["竹影", ".##.##./###.##./.##.###/..###../###.##./.##.###/.##.##."],
+    ["叶脉", "...####/..###.#/.###.##/###.###/##.###./#.###../####..."],
+    ["四瓣", ".##.##./###.###/#######/..###../#######/###.###/.##.##."],
+    ["玉兰", "...#.../#.###.#/#######/##.#.##/.#####./..###../..###.."],
+    ["菱花", "...#.../.#####./.##.##./##...##/.##.##./.#####./...#..."],
+    ["荷塘", "..###../.##.##./..###../##.#.##/#######/.#####./..###.."],
+    ["繁星", "...#.../..###../#######/.#####./..###../.##.##./##...##"],
+    ["花窗", "#######/#..#..#/#.###.#/#######/#.###.#/#..#..#/#######"],
+    ["风车", "..##.../#.##.##/####.##/..###../##.####/##.##.#/...##.."],
+    ["锦簇", ".#...#./###.###/.#####./#######/.#####./###.###/.#...#."],
+    ["三峰", "...#.../.#.#.#./#######/##.#.##/##.#.##/#######/#######"],
+    ["层峦", "..##.../.####../.#####./###.###/##...##/##.#.##/#######"],
+    ["峡谷", "##...##/###.###/##..###/##...##/###..##/#######/.#####."],
+    ["石阶", ".....##/....###/...####/..###.#/.###..#/###..##/#######"],
+    ["叠岩", ".#####./..###../##.####/####.##/..###../#######/.#####."],
+    ["悬桥", ".#...#./.#...#./###.###/#######/##.#.##/##...##/###.###"],
+    ["峰回", "..####./.##..##/##.####/##.#.##/####.##/##..##./.####.."],
+    ["远岫", "..#..../.###.#./#####.#/##.####/#...###/##.#.##/#######"],
+    ["潮汐", ".###.../##.##.#/#...###/.#####./.###.../##.##.#/#...###"],
+    ["小舟", "...#.../..##.../.###.#./####.##/...#.../#######/.#####."],
+    ["曲水", "######./....###/..####./.####../###..../#######/.#####."],
+    ["双溪", "##..##./.##..##/.##..##/##..##./##..##./.##..##/.#####."],
+    ["涟漪", ".#####./##...##/#.###.#/#.#.#.#/#.###.#/##...##/.#####."],
+    ["雨落", "...#.../..###../.#####./##..###/##..###/#######/.#####."],
+    ["帆影", "..#.#../.##.##./###.###/###.###/..#.#../#######/.#####."],
+    ["汇流", "###.###/.##.##./.##.##./..###../#######/##.#.##/.#####."],
+    ["双翼", "##...##/###.###/#######/#######/.#####./..###../...#..."],
+    ["雁阵", "#.....#/##...##/###.###/.#####./..###../##.#.##/.#####."],
+    ["孔雀", ".#.#.#./#######/##.#.##/#######/.##.##./..###../..###.."],
+    ["蝶舞", "##...##/#######/###.###/..###../###.###/#######/.#...#."],
+    ["羽扇", ".#####./#######/#######/.##.##./..###../...#.../..###.."],
+    ["飞燕", "#.....#/###.###/.#####./..###../.#####./##.#.##/#..#..#"],
+    ["翔云", "...##../.#####./###.###/##...##/#######/.##.##./..####."],
+    ["比翼", "##..###/#######/.##.##./..###../.##.##./#######/###..##"],
+    ["灯笼", "..###../.#####./#######/##.#.##/#######/.#####./.#.#.#."],
+    ["星河", "#...###/##..###/###.##./.#####./.##.###/###..##/###...#"],
+    ["烛台", "...#.../..###../...#.../##.#.##/#######/..###../.#####."],
+    ["长街", "###.###/#.#.#.#/###.###/#######/###.###/#.#.#.#/###.###"],
+    ["烟花", "#..#..#/.#####./.##.##./##.#.##/.#####./.#.#.#./#..#..#"],
+    ["暖炉", ".#...#./.##.##./#######/#.###.#/#..#..#/#######/##...##"],
+    ["灯桥", ".#.#.#./#######/.#.#.#./#######/##...##/#..#..#/##.#.##"],
+    ["万家", ".#...#./###.###/#######/#.#.#.#/#######/##.#.##/##.#.##"],
+    ["同心", ".##.##./#######/##.#.##/.#####./.#####./..###../...#..."],
+    ["缠枝", "##.#.##/#######/.#.#.#./###.###/.#.#.#./#######/##.#.##"],
+    ["盘扣", "..###../.##.##./##.#.##/#######/##.#.##/.##.##./..###.."],
+    ["回廊", "#######/#.....#/#.###.#/#.#.###/#.###../#....##/#######"],
+    ["连环", ".###.../##.##../##.###./.#####./.###.##/..##.##/...###."],
+    ["锦结", "#..#..#/.#####./.##.##./#######/.##.##./.#####./#..#..#"],
+    ["满庭", ".#####./###.###/##.#.##/#######/##.#.##/###.###/.#####."],
+    ["团花", "..###../.#####./#######/###.###/#######/.#####./..###.."],
+  ];
+  const chapterOf = index => Math.floor(index / 8);
+  function spec(index) {
+    const chapter = chapterOf(index);
+    const kinds = [11, 11, 12, 12, 13, 13, 14][chapter];
+    const sets = [5, 5, 5, 6, 6, 7, 7][chapter] + (index % 8 === 7 ? 1 : 0);
+    return { name: maps[index][0], chapter, kinds, size: kinds * 3 * sets };
+  }
+
+  function positions(index) {
+    const { chapter, size } = spec(index);
+    const rows = maps[index][1].split("/");
+    const base = [], bridges = [];
+    for (let y = 0; y < 7; y++) for (let x = 0; x < 7; x++) {
+      if (rows[y][x] === "#") base.push([x, y]);
+      if (x === 6 || y === 6) continue;
+      const patch = rows[y].slice(x, x+2) + rows[y+1].slice(x, x+2);
+      if (patch.split("#").length >= 4) bridges.push([x+.5, y+.5]);
+    }
+    const tile = ([x,y]) => [14+x*68, 30+y*72];
+    const stack = [base.map(tile)];
+    const count = 5 + chapter + index % 3;
+    let left = size - count*2 - base.length;
+    // Work from the visible outline down. Partial tiers concentrate near the centre.
+    const top = bridges.filter(([x,y]) => (Math.floor(x)+Math.floor(y)+index)%2 === 0);
+    stack.push(top.map(tile));
+    left -= top.length;
+    let tier = 0;
+    while (left > 0) {
+      const source = tier++ % 2 ? base : bridges;
+      const cells = source.slice().sort(([x,y],[u,v]) => Math.hypot(x-3,y-3)-Math.hypot(u-3,v-3));
+      const take = Math.min(left, Math.max(8, Math.ceil(cells.length*.8)));
+      const layer = cells.slice(0,take).map(tile);
+      stack.unshift(layer);
+      left -= layer.length;
+    }
+    // Two independent folded stacks. Their ends stay inside the board at all depths.
+    for (let i=0; i<count; i++) {
+      const dx = i * Math.min(15, 108 / (count-1));
+      if (!stack[i]) stack.push([]);
+      stack[i].push([14+dx,552], [422-dx,552]);
+    }
+    return stack;
+  }
+
+  // A single composition shared across all 56 patches. The angular petals,
+  // stitch lines and palette are original, not replicas of any group’s motifs.
+  function textile() {
+    const colors = ["#264d59","#217878","#e8b75b","#b54132","#ffd890","#204f57","#ef8360","#fff1b6"];
+    let cells = "";
+    for (let y=0; y<56; y++) for (let x=0; x<64; x++) {
+      const dx=Math.abs(x-31.5), dy=Math.abs(y-27.5);
+      const u=Math.min(dx,dy), v=Math.max(dx,dy);
+      const ring = Math.floor(v + u*.45 + 3*Math.cos(8*Math.atan2(dy,dx)));
+      const border = Math.min(31.5-dx,27.5-dy);
+      const shade = border < 2 ? (x+y)%2*2 :
+        border < 5 ? (Math.abs((x+y)%6-3)<2 ? 2 : 3) :
+        [4,3,3,6,2,0,1,5,1,7,3,3,2,6,0,0,1,2][Math.abs(ring)%18];
+      cells+= '<rect x="'+x+'" y="'+y+'" width="1.02" height="1.02" fill="'+colors[shade]+'"/>';
+    }
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56">'+cells+'</svg>';
+    return "data:image/svg+xml,"+encodeURIComponent(svg);
+  }
+
+  return {entries, source, portrait, chapters, maps, chapterOf, spec, positions, textile};
+})();
+if (typeof module !== "undefined") module.exports = Brocade;
+
+"use strict";
+
+const silk = typeof module !== "undefined" ? require("./brocade.js") : Brocade;
 const foods = [
   { icon: "egg", name: "荷包蛋" }, { icon: "marinated", name: "切半卤蛋" },
   { icon: "tea", name: "茶叶蛋" }, { icon: "century", name: "皮蛋" },
@@ -1280,10 +1859,11 @@ function isOpen(tile, remaining) {
   return remaining.has(tile.id) && tile.blockedBy.every((id) => !remaining.has(id));
 }
 
-function createLevel(level, variant = 0, hard = false) {
-  const faces = layouts[variant].faces;
+function createLevel(level, variant = 0, hard = false, stage = null) {
+  const faces = stage === null ? layouts[variant].faces : layouts[variant].faces.slice(0, silk.spec(stage).kinds);
+  const layers = stage === null ? positions(level, variant, hard) : silk.positions(stage);
   const tiles = [];
-  for (const [layer, coords] of positions(level, variant, hard).entries()) {
+  for (const [layer, coords] of layers.entries()) {
     for (const [x, y] of coords) tiles.push({ id: tiles.length, x, y, layer, kind: -1, blockedBy: [] });
   }
   for (const tile of tiles) {
@@ -1314,12 +1894,12 @@ function createLevel(level, variant = 0, hard = false) {
   return { tiles, solution, faces };
 }
 
-function newGame(level, variant, hard = false) {
+function newGame(level, variant, hard = false, stage = null) {
   if (level === 0) hard = false;
   variant ??= level === 1 ? Math.floor(Math.random() * layouts.length) : 0;
-  const { tiles, faces } = createLevel(level, variant, hard);
+  const { tiles, faces } = createLevel(level, variant, hard, stage);
   return {
-    level, variant, hard, faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
+    level, variant, hard, stage, faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
     status: "playing", snapshot: null, undoUsed: false, shuffleUsed: false, reviveUsed: false,
   };
 }
@@ -1395,6 +1975,28 @@ function localDay(date = new Date()) {
 
 // Each local date has a single slot, even when the game is open in two tabs.
 const rewardPrefix = "eggs:daily:";
+const stampPrefix = "eggs:brocade:";
+const stamps = new Map();
+let temporaryStamps = false;
+
+function loadStamps() {
+  if (temporaryStamps) return;
+  try {
+    for (const {id} of silk.entries) {
+      const day = localStorage.getItem(stampPrefix + id);
+      if (day && /^\d{4}-\d\d-\d\d$/.test(day)) stamps.set(id, day);
+      else stamps.delete(id);
+    }
+  } catch { temporaryStamps = true; }
+}
+
+function addStamp(id, day) {
+  if (stamps.has(id) || !silk.entries[id - 1] || !/^\d{4}-\d\d-\d\d$/.test(day)) return false;
+  stamps.set(id, day);
+  try { localStorage.setItem(stampPrefix + id, day); }
+  catch { temporaryStamps = true; }
+  return true;
+}
 const cloudTokenKey = "eggs-cloud-token";
 const cloudGistKey = "eggs-cloud-gist";
 const cloudFileName = "eggs-save.json";
@@ -1538,12 +2140,18 @@ function readCloudSave() {
       if (id) days[day] = id;
     }
   } catch {}
-  return { app: "dan-le-ge-dan", version: 1, updatedAt: new Date().toISOString(), days };
+  loadStamps();
+  return { app: "dan-le-ge-dan", version: 1, updatedAt: new Date().toISOString(), days, stamps: Object.fromEntries(stamps) };
 }
 
-function mergeCloudSave(days) {
+function mergeCloudSave(days, remoteStamps = {}) {
   if (!days || typeof days !== "object") return false;
   let merged = false;
+  loadStamps();
+  for (const {id} of silk.entries) {
+    const day = remoteStamps?.[id];
+    if (typeof day === "string" && addStamp(id, day)) merged = true;
+  }
   for (const [day, id] of Object.entries(days)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || typeof id !== "string") continue;
     if (id !== "pumpkin-egg" && !eggCollection.some(egg => egg.id === id)) continue;
@@ -1655,6 +2263,16 @@ function startApp() {
   let cloudTimer = 0;
   const homeView = $("home-view");
   const gameMenu = $("game-menu-dialog");
+  const loom = $("loom");
+  const stampView = $("stamp-view");
+  const completed = $("completed");
+  const totalEggs = eggCollection.length + silk.entries.length;
+  let chapter = 0;
+  let loomPage = "journey";
+  let endingTimer;
+  document.querySelectorAll("[data-silk-cover]").forEach((node,i) => {
+    node.src = silk.portrait(i % 2 ? 35 : 9);
+  });
   const homeMenuButton = homeView.querySelector(".hm-mobile .menu-btn");
   const homeMobileMenu = $("hm-mobile-menu");
 
@@ -1674,8 +2292,8 @@ function startApp() {
   }
 
   function paintHomeProgress() {
-    const count = days.size;
-    const total = eggCollection.length;
+    const count = days.size + stamps.size;
+    const total = totalEggs;
     const remaining = Math.max(0, total - count);
     document.querySelectorAll("[data-home-count]").forEach(node => { node.textContent = String(count); });
     document.querySelectorAll("[data-home-bar]").forEach(node => { node.style.width = `${count / total * 100}%`; });
@@ -1688,6 +2306,7 @@ function startApp() {
   // 第一关可以续玩，离开第二关回主页后从第一关重新开始。
   function enterGame(level = null) {
     if (collection.open) collection.close();
+    loom.hidden = true;
     setMobileMenu(false);
     if (level !== null) setLevel(level, false);
     else if (state.status !== "playing") setLevel(state.level, false, state.hard);
@@ -1702,6 +2321,7 @@ function startApp() {
 
   function openHome() {
     if (collection.open) collection.close();
+    loom.hidden = true;
     setMobileMenu(false);
     document.body.classList.add("home-mode");
     if (state.level === 1) setLevel(0);
@@ -1711,24 +2331,199 @@ function startApp() {
     window.scrollTo(0, 0);
   }
 
-  function openFullTable() {
-    if (cleared[0]) {
-      enterGame(1);
+  function firstMissing() {
+    return silk.entries.findIndex(entry => !stamps.has(entry.id));
+  }
+
+  function openLoom(page = "journey", at = firstMissing()) {
+    clearTimeout(endingTimer);
+    for (const modal of [gameMenu, stampView, collection]) if (modal.open) modal.close();
+    setMobileMenu(false);
+    document.body.classList.add("home-mode");
+    homeView.hidden = true;
+    loom.hidden = false;
+    if (state.level === 1) setLevel(0);
+    loadStamps();
+    chapter = silk.chapterOf(at < 0 ? 55 : at);
+    loomPage = page === "album" && stamps.size === 56 ? "cloth" : page;
+    renderLoom();
+    window.scrollTo(0,0);
+  }
+
+  function enterStage(index) {
+    if (!silk.entries[index] || (!stamps.has(index+1) && index !== firstMissing())) return;
+    clearTimeout(endingTimer);
+    if (stampView.open) stampView.close();
+    loom.hidden = true;
+    homeView.hidden = true;
+    document.body.classList.remove("home-mode");
+    setLevel(1, true, false, index);
+    window.scrollTo(0,0);
+  }
+
+  function loomButton(label, action, css = "quiet-button") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = css;
+    button.textContent = label;
+    button.onclick = action;
+    return button;
+  }
+
+  let textileUrl;
+  function quilt() {
+    const grid = document.createElement("div");
+    grid.className = "silk-grid";
+    textileUrl ??= silk.textile();
+    grid.style.backgroundImage = 'url("' + textileUrl + '")';
+    for (const [i, entry] of silk.entries.entries()) {
+      const lit = stamps.has(entry.id);
+      const patch = loomButton("", () => showStamp(i), lit ? "lit" : "unlit");
+      patch.disabled = !lit;
+      patch.setAttribute("aria-label", entry.name + (lit ? " · 查看服饰" : " · 未点亮"));
+      if (lit) {
+        const egg = new Image();
+        egg.alt = "";
+        egg.src = silk.portrait(i);
+        patch.append(egg);
+      }
+      grid.append(patch);
+    }
+    return grid;
+  }
+
+  function renderLoom() {
+    const body = $("loom-body");
+    const nav = $("chapter-nav");
+    const ending = loomPage === "ending";
+    const cloth = loomPage === "cloth" || ending;
+    const album = loomPage === "album";
+    const complete = stamps.size === 56;
+    const next = firstMissing();
+    loom.classList.toggle("feast", ending);
+    $("loom-title").textContent = ending ? "56 族团圆宴" : cloth ? "民族蛋锦" : album ? "我的邮册" : "一关一印，织成一幅锦";
+    $("loom-count").textContent = stamps.size + " / 56";
+    for (const tab of loom.querySelectorAll("[data-tab]")) {
+      tab.setAttribute("aria-pressed",String(tab.dataset.tab === loomPage));
+      if (tab.dataset.tab === "album") tab.textContent = complete ? "邮册 · 已集齐" : "我的邮册";
+    }
+    nav.hidden = cloth;
+    nav.replaceChildren();
+    body.replaceChildren();
+    const note = document.createElement("p");
+    note.className = "loom-intro";
+    if (cloth) {
+      note.textContent = ending ? "五十六枚邮票，五十六块拼花。今天，一起开饭啦！" :
+        complete ? "邮册已织成完整的民族蛋锦，点选蛋仔查看服饰。" : "每枚首通邮票点亮一格。点亮的蛋仔可以查看服饰。";
+      body.append(note,quilt());
+      if (ending) {
+        const table = document.createElement("div");
+        table.className = "silk-table";
+        table.innerHTML = ["grapes","tart","egg","home-bowl","roll","berry","broccoli"].map(icon =>
+          '<svg viewBox="0 0 64 64"><use href="#'+icon+'"/></svg>').join("");
+        body.append(table,loomButton("欣赏民族蛋锦",()=>openLoom("cloth"),"strong-button"));
+      } else if (complete) body.append(loomButton("重温团圆宴",()=>openLoom("ending"),"strong-button"));
+      else body.append(loomButton("继续挑战 · 第 "+(next+1)+" 关",()=>enterStage(next),"strong-button"));
       return;
     }
-    showDialog({
-      title: "先过第一桌",
-      copy: "通关「早餐入门」后，就能挑战 294 张的满桌大考验啦。",
-      icon: "flag",
-      primary: "去早餐入门 →",
-      onPrimary: () => enterGame(0),
+    silk.chapters.forEach((label, i) => {
+      const button = loomButton(label, () => { chapter = i; renderLoom(); }, "chapter");
+      button.setAttribute("aria-pressed", String(i === chapter));
+      nav.append(button);
     });
+    const start = chapter*8;
+    const earned = silk.entries.slice(start,start+8).filter(entry => stamps.has(entry.id)).length;
+    note.textContent = "第 "+(chapter+1)+" 章 · "+silk.chapters[chapter]+"　"+earned+" / 8 枚";
+    const grid = document.createElement("div");
+    grid.className = "stamp-grid";
+    body.append(note,grid);
+    for (let i=start; i<start+8; i++) {
+      const entry = silk.entries[i];
+      const {name, size} = silk.spec(i);
+      const got = stamps.has(entry.id);
+      const ready = i === next;
+      const card = loomButton("", () => album && got ? showStamp(i) : enterStage(i), "stamp-card");
+      card.dataset.stage = entry.id;
+      card.disabled = !got && !ready;
+      card.classList.toggle("earned",got);
+      card.classList.toggle("ready",ready);
+      card.style.setProperty("--thread",entry.colors[0]);
+      const caption = album ? (got ? stamps.get(entry.id) : ready ? "去收集" : "未收集") :
+        name + " · " + size + " 张";
+      card.innerHTML = '<small>第 '+entry.id+' 关</small><img alt=""><strong>'+entry.name+'蛋</strong><span>'+caption+'</span>';
+      card.querySelector("img").src = silk.portrait(i);
+      if (got) card.insertAdjacentHTML("beforeend",'<i class="seal">首通</i>');
+      grid.append(card);
+    }
+    if (!complete) {
+      body.append(loomButton("挑战第 "+(next+1)+" 关 · "+silk.spec(next).name, ()=>enterStage(next), "strong-button"));
+    } else {
+      body.append(loomButton("欣赏民族蛋锦",()=>openLoom("cloth"),"strong-button"));
+    }
+    const hint = document.createElement("p");
+    hint.className = "loom-hint";
+    hint.textContent = album ? "点已盖章的邮票，查看服装细节与参考资料。" : "按顺序挑战，首通即得对应民族蛋。不限次数，不占每日奖励。";
+    body.append(hint);
+  }
+
+  function showStamp(index, won = false, fresh = false) {
+    const entry = silk.entries[index];
+    if (!stamps.has(entry.id)) return;
+    const complete = stamps.size === 56;
+    const next = firstMissing();
+    $("stamp-heading").textContent = (fresh ? "首通入册" : won ? "本关已盖章" : "服饰图鉴") + " · 第 " + entry.id + " 关";
+    $("stamp-name").textContent = entry.name+"蛋";
+    $("stamp-egg").src = silk.portrait(index);
+    $("stamp-example").textContent = entry.example;
+    $("stamp-story").textContent = entry.note;
+    $("stamp-progress").textContent = temporaryStamps ? "浏览器无法保存，仅本次有效" :
+      stamps.get(entry.id)+"　·　织锦已点亮 "+stamps.size+" / 56";
+    const preview = $("stamp-weave");
+    preview.hidden = !won;
+    if (won) {
+      const miniature = quilt();
+      miniature.inert = true;
+      miniature.children[index].classList.add("latest");
+      preview.replaceChildren(miniature);
+    }
+    $("stamp-sources").replaceChildren(...entry.refs.map(key => {
+      const [title,url] = silk.source(key);
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = title;
+      return a;
+    }));
+    stampView.classList.toggle("fresh",fresh);
+    const nextButton = $("stamp-next");
+    nextButton.hidden = !won;
+    nextButton.textContent = complete ? "赴团圆宴" : "继续挑战 · 第 "+(next+1)+" 关";
+    nextButton.onclick = () => complete ? openLoom("ending") : enterStage(next);
+    $("stamp-album").textContent = complete ? "欣赏民族蛋锦" : won ? "查看邮册" : "查看织锦";
+    $("stamp-album").onclick = () => openLoom(won ? "album" : "cloth",index);
+    stampView.showModal();
+    stampView.scrollTop = 0;
+    if (complete && fresh) endingTimer = setTimeout(()=>openLoom("ending"),2800);
+  }
+
+  $("stamp-close").onclick = () => stampView.close();
+  stampView.addEventListener("close", () => {
+    clearTimeout(endingTimer);
+    if (state.stage !== null && state.status === "won" && state.firstStamp && stamps.size === 56) openLoom("ending");
+  });
+  $("loom-back").onclick = openHome;
+  $("loom-basket").onclick = openBasket;
+  $("basket-stamps").onclick = () => openLoom("album");
+  $("menu-loom").onclick = $("stage-back").onclick = () => openLoom("journey",state.stage);
+  for (const tab of loom.querySelectorAll("[data-tab]")) {
+    tab.onclick = () => openLoom(tab.dataset.tab, chapter*8);
   }
 
   function showHelpDialog() {
     showDialog({
       title: "怎么玩？",
-      copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，点一下放回。再次满槽就失败。每局可洗牌、撤回各一次。第二关每局随机发牌，普通 294 张，困难 336 张。每天只领一枚，普通随机，困难三选一。",
+      copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，可点回。再次满槽就失败。每局可洗牌、撤回各一次。第二关每日首通领一枚，普通随机，困难三选一。民族蛋锦单独闯关，每关首次通关可得一枚固定民族蛋。每天可连过多关。",
       primary: "知道了",
     });
   }
@@ -1737,18 +2532,23 @@ function startApp() {
     const today = days.get(localDay());
     const complete = days.size === eggCollection.length;
     const entries = [...days].sort(([a], [b]) => b.localeCompare(a));
-    $("basket-count").textContent = days.size;
-    $("daily-status").textContent = complete ? "全套鸡蛋已集齐！" :
+    $("basket-count").textContent = days.size + stamps.size;
+    $("daily-status").textContent = complete ? "每日系列已集齐！" :
       today ? `今日已获得「${today.name}」` : "每日限领一枚 · 普通随机，困难三选一";
-    $("basket-contents").textContent = `${complete ? "已集齐" : "已收集"} ${days.size} / ${eggCollection.length}`;
-    $("basket-status").textContent = complete ? "全套到齐，满满一筐！" :
+    $("basket-contents").textContent = `已收集 ${days.size + stamps.size} / ${totalEggs}`;
+    $("basket-stamps").textContent = `民族蛋邮册 · ${stamps.size} / 56 →`;
+    $("basket-status").textContent = complete ? "每日系列已集齐！" :
       today ? `今日获得「${today.name}」，明天再来吧！` : "每天首通第二关可领一枚新蛋。普通随机，困难三选一。";
-    $("basket-warning").hidden = !temporary;
-    $("completed").querySelector("img").src = (today ?? entries[0]?.[1] ?? eggCollection[0]).src;
+    $("basket-warning").hidden = !temporary && !temporaryStamps;
+    completed.querySelector("img").src = state?.stage != null ? silk.portrait(state.stage) : (today ?? entries[0]?.[1] ?? eggCollection[0]).src;
     basketEggs.replaceChildren();
     const gallery = $("basket-gallery");
-    gallery.hidden = !days.size;
+    gallery.hidden = !days.size && !stamps.size;
     gallery.replaceChildren();
+    for (const [id, day] of stamps) {
+      entries.push([day,{ name: silk.entries[id-1].name+"蛋", src: silk.portrait(id-1), stamp:id }]);
+    }
+    entries.sort(([a, x], [b, y]) => b.localeCompare(a) || (y.stamp || 0) - (x.stamp || 0));
     entries.forEach(([day, egg], index) => {
       const image = new Image();
       image.alt = "";
@@ -1761,6 +2561,14 @@ function startApp() {
       date.dateTime = day;
       date.textContent = day;
       card.append(image, name, date);
+      if (egg.stamp) {
+        const link = document.createElement("button");
+        link.className = "stamp-link";
+        link.type = "button";
+        link.append(image,name,date);
+        link.onclick = () => showStamp(egg.stamp-1);
+        card.append(link);
+      }
       if (egg.motto) card.title = egg.motto;
       gallery.append(card);
     });
@@ -1775,7 +2583,9 @@ function startApp() {
 
   function syncBasket() {
     loadBasket();
+    loadStamps();
     paintBasket();
+    if (!loom.hidden) renderLoom();
   }
 
   function paintCloud() {
@@ -1839,7 +2649,7 @@ function startApp() {
           try { remote = JSON.parse(file.content); } catch {}
         }
       }
-      if (remote && remote.days && mergeCloudSave(remote.days)) syncBasket();
+      if (remote && remote.days && mergeCloudSave(remote.days, remote.stamps)) syncBasket();
       const content = JSON.stringify(readCloudSave());
       if (!gist) {
         gist = await githubRequest("/gists", {
@@ -1936,7 +2746,7 @@ function startApp() {
     $("reward-motto").textContent = egg.motto ?? "";
     reward.setAttribute("aria-label", `挑战成功！获得${egg.name}`);
     $("reward-note").textContent = temporary ? "已放入蛋筐，仅当前页面有效" :
-      days.size === eggCollection.length ? "恭喜你，已集齐全套鸡蛋！" : `已放入蛋筐 · ${days.size} / ${eggCollection.length}`;
+      days.size === eggCollection.length ? "恭喜你，已集齐每日系列！" : `每日系列 · ${days.size} / ${eggCollection.length}`;
     if (!temporary) queueCloudSync();
     reward.showModal();
   }
@@ -1957,7 +2767,7 @@ function startApp() {
     confirmChoice.disabled = true;
     const last = days.size === eggCollection.length - 1;
     $("choice-title").textContent = last ? "最后一枚新蛋" : "选一枚带回家";
-    $("choice-copy").textContent = last ? "收下它，就集齐全套啦！" :
+    $("choice-copy").textContent = last ? "收下它，就集齐每日系列啦！" :
       eggs.length === 3 ? "今日奖励三选一，选好后放入蛋筐。" : "选一枚新蛋放入蛋筐。";
     pickList.replaceChildren(...eggs.map(egg => {
       const card = document.createElement("button");
@@ -2004,7 +2814,7 @@ function startApp() {
       } else {
         showDialog({
           title: hard ? "困难模式通关！" : "两关都通关了！",
-          copy: full ? "全套鸡蛋已集齐，可以去蛋筐查看收藏。" : "今天已经领过一枚蛋了，明天再来吧！",
+          copy: full ? "每日系列已集齐，可以去蛋筐查看收藏。" : "今天已经领过一枚蛋了，明天再来吧！",
           icon: "tart", primary: "再挑战一次", onPrimary: replay,
           secondary: "查看蛋筐", onSecondary: openBasket,
         });
@@ -2022,7 +2832,7 @@ function startApp() {
     if (getCloudToken()) cloudSyncNow();
     const fromHome = document.body.classList.contains("home-mode");
     const completed = state.level === 1 && state.status === "won";
-    $("basket-play").textContent = fromHome ? "开饭啦！" : completed ? "再挑战一次" : "返回游戏";
+    $("basket-play").textContent = !loom.hidden ? "返回民族蛋锦" : fromHome ? "开饭啦！" : completed ? "再挑战一次" : "返回游戏";
     $("basket-home").hidden = fromHome || !completed;
     collection.showModal();
     collection.scrollTop = 0;
@@ -2124,7 +2934,7 @@ function startApp() {
     $("undo").textContent = state.undoUsed ? "撤回已用" : "撤回一步";
     $("undo").prepend(graphic("icon-undo", "0 0 24 24"));
     $("next").hidden = !(state.status === "won" && state.level === 0);
-    $("completed").hidden = !(state.status === "won" && state.level === 1);
+    completed.hidden = !(state.status === "won" && state.level === 1);
     paintLevels();
   }
 
@@ -2156,13 +2966,14 @@ function startApp() {
   }
 
   window.render_game_to_text = () => JSON.stringify({
-    view: document.body.classList.contains("home-mode") ? "home" : "game",
+    view: !loom.hidden ? loomPage : document.body.classList.contains("home-mode") ? "home" : "game",
+    stampCount: stamps.size, stage: state.stage === null ? null : state.stage+1,
     menuOpen: gameMenu.open,
     level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
     hard: state.hard, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
     tray: slots.map(slot => slot.getAttribute("aria-label")),
     matching: Boolean(pendingMatch), reserve: state.reserve.map(tile => state.faces[tile.kind].name),
-    remaining: state.remaining.size, collected: days.size, total: eggCollection.length,
+    remaining: state.remaining.size, collected: days.size + stamps.size, total: totalEggs,
     coordinates: "board origin top left, x right, y down",
     available: state.tiles.filter(t => isOpen(t, state.remaining)).map(t => [t.id, state.faces[t.kind].name, t.x, t.y]),
   });
@@ -2229,11 +3040,11 @@ function startApp() {
   }
 
   function replay() {
-    setLevel(state.level, true, state.hard);
+    setLevel(state.level, true, state.hard, state.stage);
   }
 
-  function setLevel(level, moveFocus = false, hard = false) {
-    state = newGame(level, undefined, hard);
+  function setLevel(level, moveFocus = false, hard = false, stage = null) {
+    state = newGame(level, stage === null ? undefined : stage % 2, hard, stage);
     board.classList.remove("shuffled");
     const boardHeight = boardHeights[level];
     document.body.classList.toggle("challenge", level === 1);
@@ -2245,6 +3056,18 @@ function startApp() {
     board.setAttribute("aria-label", layout.name + "牌堆");
     board.style.aspectRatio = `500 / ${boardHeight}`;
     $("level-title").textContent = hard ? "困难模式" : levelNames[level];
+    document.querySelector(".level-card").hidden = stage !== null;
+    $("silk-target").hidden = stage === null;
+    completed.querySelector("strong").textContent = stage === null ? "两关都通关了！" : "本关已盖章";
+    $("view-basket").textContent = stage === null ? "查看蛋筐" : "查看邮册";
+    if (stage !== null) {
+      const entry = silk.entries[stage];
+      $("layout-name").textContent = `民族蛋锦 · 第 ${entry.id} 关`;
+      $("level-title").textContent = silk.spec(stage).name + " · " + entry.name;
+      $("target-egg").src = silk.portrait(stage);
+      $("target-name").textContent = entry.name + "蛋";
+      $("target-note").textContent = stamps.has(entry.id) ? "邮册已盖章 · 可重玩" : "首通入册 · 拼亮一格";
+    }
     buttons = state.tiles.map((tile) => {
       const button = document.createElement("button");
       button.className = "tile";
@@ -2290,7 +3113,7 @@ function startApp() {
 
   function chooseMode() {
     loadBasket();
-    const copy = days.size === eggCollection.length ? "全套已集齐，两种模式都可以继续挑战。" :
+    const copy = days.size === eggCollection.length ? "每日系列已集齐，两种模式都可以继续挑战。" :
       days.has(localDay()) ? "今日奖励已领取，两种模式都可以继续挑战。" :
       "每日首通只领一枚蛋。普通随机获得，困难可从三枚新蛋中挑一枚。";
     showDialog({ title: "第一关通关！", copy, modes: true, primary: "挑战第二关 →", onPrimary: () => setLevel(1, true), secondary: "再玩一次", onSecondary: () => setLevel(0, true) });
@@ -2298,7 +3121,8 @@ function startApp() {
 
   function finish(today) {
     if (state.status === "won") {
-      if (state.level === 0) chooseMode();
+      if (state.stage !== null) showStamp(state.stage, true, state.firstStamp);
+      else if (state.level === 0) chooseMode();
       else resolveReward(today, state.hard);
     } else {
       playTone("lost");
@@ -2323,8 +3147,14 @@ function startApp() {
     const move = takeTile(state, Number(button.dataset.id));
     if (!move) return;
     if (state.status === "won") {
-      cleared[state.level] = true;
       move.day = localDay();
+      if (state.stage !== null) {
+        loadStamps();
+        state.firstStamp = addStamp(state.stage + 1, move.day);
+        $("target-note").textContent = "邮册已盖章 · 可重玩";
+        paintBasket();
+        if (state.firstStamp && !temporaryStamps) queueCloudSync();
+      } else cleared[state.level] = true;
     }
     if (state.status === "playing") refresh();
     else button.hidden = true;
@@ -2351,10 +3181,11 @@ function startApp() {
   });
 
   $("basket").addEventListener("click", openBasket);
-  $("view-basket").addEventListener("click", openBasket);
+  $("view-basket").addEventListener("click", () => state.stage === null ? openBasket() : openLoom("album",state.stage));
   $("basket-close").addEventListener("click", () => collection.close());
   $("basket-play").addEventListener("click", () => {
     collection.close();
+    if (!loom.hidden) return;
     if (document.body.classList.contains("home-mode")) {
       enterGame();
       return;
@@ -2391,7 +3222,7 @@ function startApp() {
   syncDialog.addEventListener("close", () => { syncTokenInput.value = ""; });
   window.addEventListener("online", () => { if (getCloudToken()) cloudSyncNow(); });
   window.addEventListener("storage", event => {
-    if (!event.key || event.key.startsWith(rewardPrefix)) syncBasket();
+    if (!event.key || event.key.startsWith(rewardPrefix) || event.key.startsWith(stampPrefix)) syncBasket();
   });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
@@ -2442,8 +3273,8 @@ function startApp() {
       enterGame();
     } else if (action === "first") {
       enterGame(0);
-    } else if (action === "second") {
-      openFullTable();
+    } else if (action === "brocade") {
+      openLoom();
     } else if (action === "basket") {
       openBasket();
     } else if (action === "help") {
@@ -2465,8 +3296,9 @@ function startApp() {
   $("brand-home").addEventListener("click", openHome);
   $("game-menu").addEventListener("click", () => {
     const first = state.level === 0;
-    $("game-menu-title").textContent = first ? "第一关菜单" : "第二关菜单";
-    $("menu-first").hidden = first;
+    $("game-menu-title").textContent = state.stage !== null ? "民族蛋锦" : first ? "第一关菜单" : "第二关菜单";
+    $("menu-first").hidden = first || state.stage !== null;
+    $("menu-loom").hidden = state.stage === null;
     $("menu-restart").textContent = first ? "重开第一关" : "重开";
     gameMenu.showModal();
   });

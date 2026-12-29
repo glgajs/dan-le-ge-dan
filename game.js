@@ -1,5 +1,6 @@
 "use strict";
 
+const silk = typeof module !== "undefined" ? require("./brocade.js") : Brocade;
 const foods = [
   { icon: "egg", name: "荷包蛋" }, { icon: "marinated", name: "切半卤蛋" },
   { icon: "tea", name: "茶叶蛋" }, { icon: "century", name: "皮蛋" },
@@ -157,10 +158,11 @@ function isOpen(tile, remaining) {
   return remaining.has(tile.id) && tile.blockedBy.every((id) => !remaining.has(id));
 }
 
-function createLevel(level, variant = 0, hard = false) {
-  const faces = layouts[variant].faces;
+function createLevel(level, variant = 0, hard = false, stage = null) {
+  const faces = stage === null ? layouts[variant].faces : layouts[variant].faces.slice(0, silk.spec(stage).kinds);
+  const layers = stage === null ? positions(level, variant, hard) : silk.positions(stage);
   const tiles = [];
-  for (const [layer, coords] of positions(level, variant, hard).entries()) {
+  for (const [layer, coords] of layers.entries()) {
     for (const [x, y] of coords) tiles.push({ id: tiles.length, x, y, layer, kind: -1, blockedBy: [] });
   }
   for (const tile of tiles) {
@@ -191,12 +193,12 @@ function createLevel(level, variant = 0, hard = false) {
   return { tiles, solution, faces };
 }
 
-function newGame(level, variant, hard = false) {
+function newGame(level, variant, hard = false, stage = null) {
   if (level === 0) hard = false;
   variant ??= level === 1 ? Math.floor(Math.random() * layouts.length) : 0;
-  const { tiles, faces } = createLevel(level, variant, hard);
+  const { tiles, faces } = createLevel(level, variant, hard, stage);
   return {
-    level, variant, hard, faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
+    level, variant, hard, stage, faces, tiles, remaining: new Set(tiles.map(tile => tile.id)), tray: [], reserve: [],
     status: "playing", snapshot: null, undoUsed: false, shuffleUsed: false, reviveUsed: false,
   };
 }
@@ -272,6 +274,28 @@ function localDay(date = new Date()) {
 
 // Each local date has a single slot, even when the game is open in two tabs.
 const rewardPrefix = "eggs:daily:";
+const stampPrefix = "eggs:brocade:";
+const stamps = new Map();
+let temporaryStamps = false;
+
+function loadStamps() {
+  if (temporaryStamps) return;
+  try {
+    for (const {id} of silk.entries) {
+      const day = localStorage.getItem(stampPrefix + id);
+      if (day && /^\d{4}-\d\d-\d\d$/.test(day)) stamps.set(id, day);
+      else stamps.delete(id);
+    }
+  } catch { temporaryStamps = true; }
+}
+
+function addStamp(id, day) {
+  if (stamps.has(id) || !silk.entries[id - 1] || !/^\d{4}-\d\d-\d\d$/.test(day)) return false;
+  stamps.set(id, day);
+  try { localStorage.setItem(stampPrefix + id, day); }
+  catch { temporaryStamps = true; }
+  return true;
+}
 const cloudTokenKey = "eggs-cloud-token";
 const cloudGistKey = "eggs-cloud-gist";
 const cloudFileName = "eggs-save.json";
@@ -415,12 +439,18 @@ function readCloudSave() {
       if (id) days[day] = id;
     }
   } catch {}
-  return { app: "dan-le-ge-dan", version: 1, updatedAt: new Date().toISOString(), days };
+  loadStamps();
+  return { app: "dan-le-ge-dan", version: 1, updatedAt: new Date().toISOString(), days, stamps: Object.fromEntries(stamps) };
 }
 
-function mergeCloudSave(days) {
+function mergeCloudSave(days, remoteStamps = {}) {
   if (!days || typeof days !== "object") return false;
   let merged = false;
+  loadStamps();
+  for (const {id} of silk.entries) {
+    const day = remoteStamps?.[id];
+    if (typeof day === "string" && addStamp(id, day)) merged = true;
+  }
   for (const [day, id] of Object.entries(days)) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || typeof id !== "string") continue;
     if (id !== "pumpkin-egg" && !eggCollection.some(egg => egg.id === id)) continue;
@@ -532,6 +562,16 @@ function startApp() {
   let cloudTimer = 0;
   const homeView = $("home-view");
   const gameMenu = $("game-menu-dialog");
+  const loom = $("loom");
+  const stampView = $("stamp-view");
+  const completed = $("completed");
+  const totalEggs = eggCollection.length + silk.entries.length;
+  let chapter = 0;
+  let loomPage = "journey";
+  let endingTimer;
+  document.querySelectorAll("[data-silk-cover]").forEach((node,i) => {
+    node.src = silk.portrait(i % 2 ? 35 : 9);
+  });
   const homeMenuButton = homeView.querySelector(".hm-mobile .menu-btn");
   const homeMobileMenu = $("hm-mobile-menu");
 
@@ -551,8 +591,8 @@ function startApp() {
   }
 
   function paintHomeProgress() {
-    const count = days.size;
-    const total = eggCollection.length;
+    const count = days.size + stamps.size;
+    const total = totalEggs;
     const remaining = Math.max(0, total - count);
     document.querySelectorAll("[data-home-count]").forEach(node => { node.textContent = String(count); });
     document.querySelectorAll("[data-home-bar]").forEach(node => { node.style.width = `${count / total * 100}%`; });
@@ -565,6 +605,7 @@ function startApp() {
   // 第一关可以续玩，离开第二关回主页后从第一关重新开始。
   function enterGame(level = null) {
     if (collection.open) collection.close();
+    loom.hidden = true;
     setMobileMenu(false);
     if (level !== null) setLevel(level, false);
     else if (state.status !== "playing") setLevel(state.level, false, state.hard);
@@ -579,6 +620,7 @@ function startApp() {
 
   function openHome() {
     if (collection.open) collection.close();
+    loom.hidden = true;
     setMobileMenu(false);
     document.body.classList.add("home-mode");
     if (state.level === 1) setLevel(0);
@@ -588,24 +630,199 @@ function startApp() {
     window.scrollTo(0, 0);
   }
 
-  function openFullTable() {
-    if (cleared[0]) {
-      enterGame(1);
+  function firstMissing() {
+    return silk.entries.findIndex(entry => !stamps.has(entry.id));
+  }
+
+  function openLoom(page = "journey", at = firstMissing()) {
+    clearTimeout(endingTimer);
+    for (const modal of [gameMenu, stampView, collection]) if (modal.open) modal.close();
+    setMobileMenu(false);
+    document.body.classList.add("home-mode");
+    homeView.hidden = true;
+    loom.hidden = false;
+    if (state.level === 1) setLevel(0);
+    loadStamps();
+    chapter = silk.chapterOf(at < 0 ? 55 : at);
+    loomPage = page === "album" && stamps.size === 56 ? "cloth" : page;
+    renderLoom();
+    window.scrollTo(0,0);
+  }
+
+  function enterStage(index) {
+    if (!silk.entries[index] || (!stamps.has(index+1) && index !== firstMissing())) return;
+    clearTimeout(endingTimer);
+    if (stampView.open) stampView.close();
+    loom.hidden = true;
+    homeView.hidden = true;
+    document.body.classList.remove("home-mode");
+    setLevel(1, true, false, index);
+    window.scrollTo(0,0);
+  }
+
+  function loomButton(label, action, css = "quiet-button") {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = css;
+    button.textContent = label;
+    button.onclick = action;
+    return button;
+  }
+
+  let textileUrl;
+  function quilt() {
+    const grid = document.createElement("div");
+    grid.className = "silk-grid";
+    textileUrl ??= silk.textile();
+    grid.style.backgroundImage = 'url("' + textileUrl + '")';
+    for (const [i, entry] of silk.entries.entries()) {
+      const lit = stamps.has(entry.id);
+      const patch = loomButton("", () => showStamp(i), lit ? "lit" : "unlit");
+      patch.disabled = !lit;
+      patch.setAttribute("aria-label", entry.name + (lit ? " · 查看服饰" : " · 未点亮"));
+      if (lit) {
+        const egg = new Image();
+        egg.alt = "";
+        egg.src = silk.portrait(i);
+        patch.append(egg);
+      }
+      grid.append(patch);
+    }
+    return grid;
+  }
+
+  function renderLoom() {
+    const body = $("loom-body");
+    const nav = $("chapter-nav");
+    const ending = loomPage === "ending";
+    const cloth = loomPage === "cloth" || ending;
+    const album = loomPage === "album";
+    const complete = stamps.size === 56;
+    const next = firstMissing();
+    loom.classList.toggle("feast", ending);
+    $("loom-title").textContent = ending ? "56 族团圆宴" : cloth ? "民族蛋锦" : album ? "我的邮册" : "一关一印，织成一幅锦";
+    $("loom-count").textContent = stamps.size + " / 56";
+    for (const tab of loom.querySelectorAll("[data-tab]")) {
+      tab.setAttribute("aria-pressed",String(tab.dataset.tab === loomPage));
+      if (tab.dataset.tab === "album") tab.textContent = complete ? "邮册 · 已集齐" : "我的邮册";
+    }
+    nav.hidden = cloth;
+    nav.replaceChildren();
+    body.replaceChildren();
+    const note = document.createElement("p");
+    note.className = "loom-intro";
+    if (cloth) {
+      note.textContent = ending ? "五十六枚邮票，五十六块拼花。今天，一起开饭啦！" :
+        complete ? "邮册已织成完整的民族蛋锦，点选蛋仔查看服饰。" : "每枚首通邮票点亮一格。点亮的蛋仔可以查看服饰。";
+      body.append(note,quilt());
+      if (ending) {
+        const table = document.createElement("div");
+        table.className = "silk-table";
+        table.innerHTML = ["grapes","tart","egg","home-bowl","roll","berry","broccoli"].map(icon =>
+          '<svg viewBox="0 0 64 64"><use href="#'+icon+'"/></svg>').join("");
+        body.append(table,loomButton("欣赏民族蛋锦",()=>openLoom("cloth"),"strong-button"));
+      } else if (complete) body.append(loomButton("重温团圆宴",()=>openLoom("ending"),"strong-button"));
+      else body.append(loomButton("继续挑战 · 第 "+(next+1)+" 关",()=>enterStage(next),"strong-button"));
       return;
     }
-    showDialog({
-      title: "先过第一桌",
-      copy: "通关「早餐入门」后，就能挑战 294 张的满桌大考验啦。",
-      icon: "flag",
-      primary: "去早餐入门 →",
-      onPrimary: () => enterGame(0),
+    silk.chapters.forEach((label, i) => {
+      const button = loomButton(label, () => { chapter = i; renderLoom(); }, "chapter");
+      button.setAttribute("aria-pressed", String(i === chapter));
+      nav.append(button);
     });
+    const start = chapter*8;
+    const earned = silk.entries.slice(start,start+8).filter(entry => stamps.has(entry.id)).length;
+    note.textContent = "第 "+(chapter+1)+" 章 · "+silk.chapters[chapter]+"　"+earned+" / 8 枚";
+    const grid = document.createElement("div");
+    grid.className = "stamp-grid";
+    body.append(note,grid);
+    for (let i=start; i<start+8; i++) {
+      const entry = silk.entries[i];
+      const {name, size} = silk.spec(i);
+      const got = stamps.has(entry.id);
+      const ready = i === next;
+      const card = loomButton("", () => album && got ? showStamp(i) : enterStage(i), "stamp-card");
+      card.dataset.stage = entry.id;
+      card.disabled = !got && !ready;
+      card.classList.toggle("earned",got);
+      card.classList.toggle("ready",ready);
+      card.style.setProperty("--thread",entry.colors[0]);
+      const caption = album ? (got ? stamps.get(entry.id) : ready ? "去收集" : "未收集") :
+        name + " · " + size + " 张";
+      card.innerHTML = '<small>第 '+entry.id+' 关</small><img alt=""><strong>'+entry.name+'蛋</strong><span>'+caption+'</span>';
+      card.querySelector("img").src = silk.portrait(i);
+      if (got) card.insertAdjacentHTML("beforeend",'<i class="seal">首通</i>');
+      grid.append(card);
+    }
+    if (!complete) {
+      body.append(loomButton("挑战第 "+(next+1)+" 关 · "+silk.spec(next).name, ()=>enterStage(next), "strong-button"));
+    } else {
+      body.append(loomButton("欣赏民族蛋锦",()=>openLoom("cloth"),"strong-button"));
+    }
+    const hint = document.createElement("p");
+    hint.className = "loom-hint";
+    hint.textContent = album ? "点已盖章的邮票，查看服装细节与参考资料。" : "按顺序挑战，首通即得对应民族蛋。不限次数，不占每日奖励。";
+    body.append(hint);
+  }
+
+  function showStamp(index, won = false, fresh = false) {
+    const entry = silk.entries[index];
+    if (!stamps.has(entry.id)) return;
+    const complete = stamps.size === 56;
+    const next = firstMissing();
+    $("stamp-heading").textContent = (fresh ? "首通入册" : won ? "本关已盖章" : "服饰图鉴") + " · 第 " + entry.id + " 关";
+    $("stamp-name").textContent = entry.name+"蛋";
+    $("stamp-egg").src = silk.portrait(index);
+    $("stamp-example").textContent = entry.example;
+    $("stamp-story").textContent = entry.note;
+    $("stamp-progress").textContent = temporaryStamps ? "浏览器无法保存，仅本次有效" :
+      stamps.get(entry.id)+"　·　织锦已点亮 "+stamps.size+" / 56";
+    const preview = $("stamp-weave");
+    preview.hidden = !won;
+    if (won) {
+      const miniature = quilt();
+      miniature.inert = true;
+      miniature.children[index].classList.add("latest");
+      preview.replaceChildren(miniature);
+    }
+    $("stamp-sources").replaceChildren(...entry.refs.map(key => {
+      const [title,url] = silk.source(key);
+      const a = document.createElement("a");
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = title;
+      return a;
+    }));
+    stampView.classList.toggle("fresh",fresh);
+    const nextButton = $("stamp-next");
+    nextButton.hidden = !won;
+    nextButton.textContent = complete ? "赴团圆宴" : "继续挑战 · 第 "+(next+1)+" 关";
+    nextButton.onclick = () => complete ? openLoom("ending") : enterStage(next);
+    $("stamp-album").textContent = complete ? "欣赏民族蛋锦" : won ? "查看邮册" : "查看织锦";
+    $("stamp-album").onclick = () => openLoom(won ? "album" : "cloth",index);
+    stampView.showModal();
+    stampView.scrollTop = 0;
+    if (complete && fresh) endingTimer = setTimeout(()=>openLoom("ending"),2800);
+  }
+
+  $("stamp-close").onclick = () => stampView.close();
+  stampView.addEventListener("close", () => {
+    clearTimeout(endingTimer);
+    if (state.stage !== null && state.status === "won" && state.firstStamp && stamps.size === 56) openLoom("ending");
+  });
+  $("loom-back").onclick = openHome;
+  $("loom-basket").onclick = openBasket;
+  $("basket-stamps").onclick = () => openLoom("album");
+  $("menu-loom").onclick = $("stage-back").onclick = () => openLoom("journey",state.stage);
+  for (const tab of loom.querySelectorAll("[data-tab]")) {
+    tab.onclick = () => openLoom(tab.dataset.tab, chapter*8);
   }
 
   function showHelpDialog() {
     showDialog({
       title: "怎么玩？",
-      copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，点一下放回。再次满槽就失败。每局可洗牌、撤回各一次。第二关每局随机发牌，普通 294 张，困难 336 张。每天只领一枚，普通随机，困难三选一。",
+      copy: "点选没被压住的牌，三张相同就消除。首次满槽自动移出左侧 3 张，可点回。再次满槽就失败。每局可洗牌、撤回各一次。第二关每日首通领一枚，普通随机，困难三选一。民族蛋锦单独闯关，每关首次通关可得一枚固定民族蛋。每天可连过多关。",
       primary: "知道了",
     });
   }
@@ -614,18 +831,23 @@ function startApp() {
     const today = days.get(localDay());
     const complete = days.size === eggCollection.length;
     const entries = [...days].sort(([a], [b]) => b.localeCompare(a));
-    $("basket-count").textContent = days.size;
-    $("daily-status").textContent = complete ? "全套鸡蛋已集齐！" :
+    $("basket-count").textContent = days.size + stamps.size;
+    $("daily-status").textContent = complete ? "每日系列已集齐！" :
       today ? `今日已获得「${today.name}」` : "每日限领一枚 · 普通随机，困难三选一";
-    $("basket-contents").textContent = `${complete ? "已集齐" : "已收集"} ${days.size} / ${eggCollection.length}`;
-    $("basket-status").textContent = complete ? "全套到齐，满满一筐！" :
+    $("basket-contents").textContent = `已收集 ${days.size + stamps.size} / ${totalEggs}`;
+    $("basket-stamps").textContent = `民族蛋邮册 · ${stamps.size} / 56 →`;
+    $("basket-status").textContent = complete ? "每日系列已集齐！" :
       today ? `今日获得「${today.name}」，明天再来吧！` : "每天首通第二关可领一枚新蛋。普通随机，困难三选一。";
-    $("basket-warning").hidden = !temporary;
-    $("completed").querySelector("img").src = (today ?? entries[0]?.[1] ?? eggCollection[0]).src;
+    $("basket-warning").hidden = !temporary && !temporaryStamps;
+    completed.querySelector("img").src = state?.stage != null ? silk.portrait(state.stage) : (today ?? entries[0]?.[1] ?? eggCollection[0]).src;
     basketEggs.replaceChildren();
     const gallery = $("basket-gallery");
-    gallery.hidden = !days.size;
+    gallery.hidden = !days.size && !stamps.size;
     gallery.replaceChildren();
+    for (const [id, day] of stamps) {
+      entries.push([day,{ name: silk.entries[id-1].name+"蛋", src: silk.portrait(id-1), stamp:id }]);
+    }
+    entries.sort(([a, x], [b, y]) => b.localeCompare(a) || (y.stamp || 0) - (x.stamp || 0));
     entries.forEach(([day, egg], index) => {
       const image = new Image();
       image.alt = "";
@@ -638,6 +860,14 @@ function startApp() {
       date.dateTime = day;
       date.textContent = day;
       card.append(image, name, date);
+      if (egg.stamp) {
+        const link = document.createElement("button");
+        link.className = "stamp-link";
+        link.type = "button";
+        link.append(image,name,date);
+        link.onclick = () => showStamp(egg.stamp-1);
+        card.append(link);
+      }
       if (egg.motto) card.title = egg.motto;
       gallery.append(card);
     });
@@ -652,7 +882,9 @@ function startApp() {
 
   function syncBasket() {
     loadBasket();
+    loadStamps();
     paintBasket();
+    if (!loom.hidden) renderLoom();
   }
 
   function paintCloud() {
@@ -716,7 +948,7 @@ function startApp() {
           try { remote = JSON.parse(file.content); } catch {}
         }
       }
-      if (remote && remote.days && mergeCloudSave(remote.days)) syncBasket();
+      if (remote && remote.days && mergeCloudSave(remote.days, remote.stamps)) syncBasket();
       const content = JSON.stringify(readCloudSave());
       if (!gist) {
         gist = await githubRequest("/gists", {
@@ -813,7 +1045,7 @@ function startApp() {
     $("reward-motto").textContent = egg.motto ?? "";
     reward.setAttribute("aria-label", `挑战成功！获得${egg.name}`);
     $("reward-note").textContent = temporary ? "已放入蛋筐，仅当前页面有效" :
-      days.size === eggCollection.length ? "恭喜你，已集齐全套鸡蛋！" : `已放入蛋筐 · ${days.size} / ${eggCollection.length}`;
+      days.size === eggCollection.length ? "恭喜你，已集齐每日系列！" : `每日系列 · ${days.size} / ${eggCollection.length}`;
     if (!temporary) queueCloudSync();
     reward.showModal();
   }
@@ -834,7 +1066,7 @@ function startApp() {
     confirmChoice.disabled = true;
     const last = days.size === eggCollection.length - 1;
     $("choice-title").textContent = last ? "最后一枚新蛋" : "选一枚带回家";
-    $("choice-copy").textContent = last ? "收下它，就集齐全套啦！" :
+    $("choice-copy").textContent = last ? "收下它，就集齐每日系列啦！" :
       eggs.length === 3 ? "今日奖励三选一，选好后放入蛋筐。" : "选一枚新蛋放入蛋筐。";
     pickList.replaceChildren(...eggs.map(egg => {
       const card = document.createElement("button");
@@ -881,7 +1113,7 @@ function startApp() {
       } else {
         showDialog({
           title: hard ? "困难模式通关！" : "两关都通关了！",
-          copy: full ? "全套鸡蛋已集齐，可以去蛋筐查看收藏。" : "今天已经领过一枚蛋了，明天再来吧！",
+          copy: full ? "每日系列已集齐，可以去蛋筐查看收藏。" : "今天已经领过一枚蛋了，明天再来吧！",
           icon: "tart", primary: "再挑战一次", onPrimary: replay,
           secondary: "查看蛋筐", onSecondary: openBasket,
         });
@@ -899,7 +1131,7 @@ function startApp() {
     if (getCloudToken()) cloudSyncNow();
     const fromHome = document.body.classList.contains("home-mode");
     const completed = state.level === 1 && state.status === "won";
-    $("basket-play").textContent = fromHome ? "开饭啦！" : completed ? "再挑战一次" : "返回游戏";
+    $("basket-play").textContent = !loom.hidden ? "返回民族蛋锦" : fromHome ? "开饭啦！" : completed ? "再挑战一次" : "返回游戏";
     $("basket-home").hidden = fromHome || !completed;
     collection.showModal();
     collection.scrollTop = 0;
@@ -1001,7 +1233,7 @@ function startApp() {
     $("undo").textContent = state.undoUsed ? "撤回已用" : "撤回一步";
     $("undo").prepend(graphic("icon-undo", "0 0 24 24"));
     $("next").hidden = !(state.status === "won" && state.level === 0);
-    $("completed").hidden = !(state.status === "won" && state.level === 1);
+    completed.hidden = !(state.status === "won" && state.level === 1);
     paintLevels();
   }
 
@@ -1033,13 +1265,14 @@ function startApp() {
   }
 
   window.render_game_to_text = () => JSON.stringify({
-    view: document.body.classList.contains("home-mode") ? "home" : "game",
+    view: !loom.hidden ? loomPage : document.body.classList.contains("home-mode") ? "home" : "game",
+    stampCount: stamps.size, stage: state.stage === null ? null : state.stage+1,
     menuOpen: gameMenu.open,
     level: state.level + 1, format: layouts[state.variant].name, status: state.status, sound,
     hard: state.hard, choices: choice.open ? [...pickList.children].map(card => card.textContent) : [],
     tray: slots.map(slot => slot.getAttribute("aria-label")),
     matching: Boolean(pendingMatch), reserve: state.reserve.map(tile => state.faces[tile.kind].name),
-    remaining: state.remaining.size, collected: days.size, total: eggCollection.length,
+    remaining: state.remaining.size, collected: days.size + stamps.size, total: totalEggs,
     coordinates: "board origin top left, x right, y down",
     available: state.tiles.filter(t => isOpen(t, state.remaining)).map(t => [t.id, state.faces[t.kind].name, t.x, t.y]),
   });
@@ -1106,11 +1339,11 @@ function startApp() {
   }
 
   function replay() {
-    setLevel(state.level, true, state.hard);
+    setLevel(state.level, true, state.hard, state.stage);
   }
 
-  function setLevel(level, moveFocus = false, hard = false) {
-    state = newGame(level, undefined, hard);
+  function setLevel(level, moveFocus = false, hard = false, stage = null) {
+    state = newGame(level, stage === null ? undefined : stage % 2, hard, stage);
     board.classList.remove("shuffled");
     const boardHeight = boardHeights[level];
     document.body.classList.toggle("challenge", level === 1);
@@ -1122,6 +1355,18 @@ function startApp() {
     board.setAttribute("aria-label", layout.name + "牌堆");
     board.style.aspectRatio = `500 / ${boardHeight}`;
     $("level-title").textContent = hard ? "困难模式" : levelNames[level];
+    document.querySelector(".level-card").hidden = stage !== null;
+    $("silk-target").hidden = stage === null;
+    completed.querySelector("strong").textContent = stage === null ? "两关都通关了！" : "本关已盖章";
+    $("view-basket").textContent = stage === null ? "查看蛋筐" : "查看邮册";
+    if (stage !== null) {
+      const entry = silk.entries[stage];
+      $("layout-name").textContent = `民族蛋锦 · 第 ${entry.id} 关`;
+      $("level-title").textContent = silk.spec(stage).name + " · " + entry.name;
+      $("target-egg").src = silk.portrait(stage);
+      $("target-name").textContent = entry.name + "蛋";
+      $("target-note").textContent = stamps.has(entry.id) ? "邮册已盖章 · 可重玩" : "首通入册 · 拼亮一格";
+    }
     buttons = state.tiles.map((tile) => {
       const button = document.createElement("button");
       button.className = "tile";
@@ -1167,7 +1412,7 @@ function startApp() {
 
   function chooseMode() {
     loadBasket();
-    const copy = days.size === eggCollection.length ? "全套已集齐，两种模式都可以继续挑战。" :
+    const copy = days.size === eggCollection.length ? "每日系列已集齐，两种模式都可以继续挑战。" :
       days.has(localDay()) ? "今日奖励已领取，两种模式都可以继续挑战。" :
       "每日首通只领一枚蛋。普通随机获得，困难可从三枚新蛋中挑一枚。";
     showDialog({ title: "第一关通关！", copy, modes: true, primary: "挑战第二关 →", onPrimary: () => setLevel(1, true), secondary: "再玩一次", onSecondary: () => setLevel(0, true) });
@@ -1175,7 +1420,8 @@ function startApp() {
 
   function finish(today) {
     if (state.status === "won") {
-      if (state.level === 0) chooseMode();
+      if (state.stage !== null) showStamp(state.stage, true, state.firstStamp);
+      else if (state.level === 0) chooseMode();
       else resolveReward(today, state.hard);
     } else {
       playTone("lost");
@@ -1200,8 +1446,14 @@ function startApp() {
     const move = takeTile(state, Number(button.dataset.id));
     if (!move) return;
     if (state.status === "won") {
-      cleared[state.level] = true;
       move.day = localDay();
+      if (state.stage !== null) {
+        loadStamps();
+        state.firstStamp = addStamp(state.stage + 1, move.day);
+        $("target-note").textContent = "邮册已盖章 · 可重玩";
+        paintBasket();
+        if (state.firstStamp && !temporaryStamps) queueCloudSync();
+      } else cleared[state.level] = true;
     }
     if (state.status === "playing") refresh();
     else button.hidden = true;
@@ -1228,10 +1480,11 @@ function startApp() {
   });
 
   $("basket").addEventListener("click", openBasket);
-  $("view-basket").addEventListener("click", openBasket);
+  $("view-basket").addEventListener("click", () => state.stage === null ? openBasket() : openLoom("album",state.stage));
   $("basket-close").addEventListener("click", () => collection.close());
   $("basket-play").addEventListener("click", () => {
     collection.close();
+    if (!loom.hidden) return;
     if (document.body.classList.contains("home-mode")) {
       enterGame();
       return;
@@ -1268,7 +1521,7 @@ function startApp() {
   syncDialog.addEventListener("close", () => { syncTokenInput.value = ""; });
   window.addEventListener("online", () => { if (getCloudToken()) cloudSyncNow(); });
   window.addEventListener("storage", event => {
-    if (!event.key || event.key.startsWith(rewardPrefix)) syncBasket();
+    if (!event.key || event.key.startsWith(rewardPrefix) || event.key.startsWith(stampPrefix)) syncBasket();
   });
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
@@ -1319,8 +1572,8 @@ function startApp() {
       enterGame();
     } else if (action === "first") {
       enterGame(0);
-    } else if (action === "second") {
-      openFullTable();
+    } else if (action === "brocade") {
+      openLoom();
     } else if (action === "basket") {
       openBasket();
     } else if (action === "help") {
@@ -1342,8 +1595,9 @@ function startApp() {
   $("brand-home").addEventListener("click", openHome);
   $("game-menu").addEventListener("click", () => {
     const first = state.level === 0;
-    $("game-menu-title").textContent = first ? "第一关菜单" : "第二关菜单";
-    $("menu-first").hidden = first;
+    $("game-menu-title").textContent = state.stage !== null ? "民族蛋锦" : first ? "第一关菜单" : "第二关菜单";
+    $("menu-first").hidden = first || state.stage !== null;
+    $("menu-loom").hidden = state.stage === null;
     $("menu-restart").textContent = first ? "重开第一关" : "重开";
     gameMenu.showModal();
   });

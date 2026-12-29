@@ -13,6 +13,8 @@
   <link rel="apple-touch-icon" href="icons/icon-180.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="brocade.css">
+  <script src="brocade.js" defer></script>
   <script src="game.js" defer></script>
 </head>
 <body class="home-mode">
@@ -141,11 +143,11 @@
       <span class="brand-copy"><strong>蛋了个蛋</strong><small>DAN LE GE DAN · 早餐消消乐</small></span>
     </button>
     <nav class="nav">
-      <a class="active" href="#" data-home-action="home">首页</a><a href="#" data-home-action="first">早餐牌桌</a><a href="#" data-home-action="second">满桌大考验</a><a href="#" data-home-action="basket">蛋筐图鉴</a><a href="#" data-home-action="help">玩法</a>
+      <a class="active" href="#" data-home-action="home">首页</a><a href="#" data-home-action="first">早餐牌桌</a><a href="#" data-home-action="brocade">民族蛋锦</a><a href="#" data-home-action="basket">蛋筐图鉴</a><a href="#" data-home-action="help">玩法</a>
     </nav>
     <button type="button" class="basket-chip" data-home-action="basket" aria-label="打开我的蛋筐">
       <span class="basket-icon"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
-      <span>我的蛋筐</span><strong data-home-count>0</strong><small>/ 70</small>
+      <span>我的蛋筐</span><strong data-home-count>0</strong><small>/ 126</small>
     </button>
   </header>
 
@@ -158,7 +160,7 @@
       <h1>蛋了个<span class="yolk">蛋</span><span class="bang">!</span></h1>
       <svg class="wave" viewBox="0 0 510 24" fill="none"><path d="M4 15C54 4 93 21 145 12S246 4 300 13s93 7 144-1 47-5 61 2" stroke="#F2A646" stroke-width="5" stroke-linecap="round" opacity=".85"/></svg>
       <p class="tagline">叠得满满一桌，<mark>凑齐三个就开吃。</mark></p>
-      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 70 枚手绘蛋仔，通通装进你的蛋筐。</p>
+      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 126 枚手绘蛋仔，通通装进你的蛋筐。</p>
       <div class="actions">
         <a class="btn-main" href="#" data-home-action="play">开饭啦！<span class="arrow">→</span></a>
         <a class="btn-ghost" href="#" data-home-action="basket"><span class="mini-basket"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>先逛逛蛋筐</a>
@@ -206,15 +208,15 @@
       </div>
       <span class="go">→</span>
     </a>
-    <a class="mode-card card-two" href="#" data-home-action="second">
+    <a class="mode-card card-two" href="#" data-home-action="brocade">
       <div class="mini-art">
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
       </div>
       <div class="copy-mini">
-        <span class="tag">每日首通 +1 枚新蛋</span>
-        <h3>满桌大考验</h3>
-        <p>294 张 · 双棋盘随机挑战</p>
+        <span class="tag">7 章 · 56 关</span>
+        <h3>民族蛋锦</h3>
+        <p>首通集邮 · 点亮织锦</p>
       </div>
       <span class="go">→</span>
     </a>
@@ -223,7 +225,7 @@
       <div class="copy-mini">
         <span class="tag">我的收藏</span>
         <h3>蛋筐</h3>
-        <div class="progress-line"><span class="bar"><i data-home-bar style="width:0%"></i></span><b><span data-home-count>0</span>/70</b></div>
+        <div class="progress-line"><span class="bar"><i data-home-bar style="width:0%"></i></span><b><span data-home-count>0</span>/126</b></div>
         <p style="margin-top:6px;font-size:12px;color:#758666" data-home-left>第一枚新蛋，等你开饭</p>
       </div>
       <span class="go">→</span>
@@ -241,7 +243,7 @@
     <div class="head-right">
       <button type="button" class="basket-chip" data-home-action="basket" aria-label="打开我的蛋筐">
         <span class="basket-icon"><svg viewBox="0 0 64 64"><use href="#egg"/></svg></span>
-        <span>蛋筐</span><strong data-home-count>0</strong><small>/70</small>
+        <span>蛋筐</span><strong data-home-count>0</strong><small>/126</small>
       </button>
       <button class="menu-btn" type="button" aria-label="打开菜单" aria-haspopup="true" aria-expanded="false" aria-controls="hm-mobile-menu"><i></i><i></i><i></i></button>
     </div>
@@ -249,7 +251,7 @@
     <div class="hm-mobile-menu" id="hm-mobile-menu" role="menu" aria-label="主页导航" hidden>
       <button type="button" class="active" role="menuitem" data-home-action="home">首页<span>→</span></button>
       <button type="button" role="menuitem" data-home-action="first">早餐牌桌<span>→</span></button>
-      <button type="button" role="menuitem" data-home-action="second">满桌大考验<span>→</span></button>
+      <button type="button" role="menuitem" data-home-action="brocade">民族蛋锦<span>→</span></button>
       <button type="button" role="menuitem" data-home-action="basket">蛋筐图鉴<span>→</span></button>
       <button type="button" role="menuitem" data-home-action="help">怎么玩<span>→</span></button>
     </div>
@@ -263,7 +265,7 @@
       <h1>蛋了个<span class="yolk">蛋</span><span class="bang">!</span></h1>
       <svg class="wave" viewBox="0 0 510 24" fill="none"><path d="M4 15C54 4 93 21 145 12S246 4 300 13s93 7 144-1 47-5 61 2" stroke="#F2A646" stroke-width="6.5" stroke-linecap="round" opacity=".85"/></svg>
       <p class="tagline">叠得满满一桌，<mark>凑齐三个就开吃。</mark></p>
-      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 70 枚手绘蛋仔，通通装进你的蛋筐。</p>
+      <p class="desc">翻一张早餐牌，收一枚小性格。<br>把 126 枚手绘蛋仔，通通装进你的蛋筐。</p>
     </div>
 
     <div class="art">
@@ -312,15 +314,15 @@
       </div>
       <span class="go">→</span>
     </a>
-    <a class="mode-card card-two" href="#" data-home-action="second">
+    <a class="mode-card card-two" href="#" data-home-action="brocade">
       <div class="mini-art">
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
-        <div class="tile-big"><svg viewBox="0 0 64 64"><use href="#coffee"/></svg></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
+        <div class="tile-big"><img data-silk-cover alt=""></div>
       </div>
       <div class="copy-mini">
-        <span class="tag">每日首通 +1 枚新蛋</span>
-        <h3>满桌大考验</h3>
-        <p>294 张 · 双棋盘随机挑战</p>
+        <span class="tag">7 章 · 56 关</span>
+        <h3>民族蛋锦</h3>
+        <p>首通集邮 · 点亮织锦</p>
       </div>
       <span class="go">→</span>
     </a>
@@ -328,7 +330,7 @@
       <div class="egg-stack"><img src="assets/panda-egg.svg" alt=""><img src="assets/bunny-egg.svg" alt=""><img src="assets/cat-egg.svg" alt=""></div>
       <div class="copy-mini">
         <span class="tag">我的收藏</span>
-        <div class="title-line"><h3>蛋筐</h3><span class="progress-num"><span data-home-count>0</span> / 70</span></div>
+        <div class="title-line"><h3>蛋筐</h3><span class="progress-num"><span data-home-count>0</span> / 126</span></div>
         <span class="bar"><i data-home-bar style="width:0%"></i></span>
         <p class="collect-note" data-home-left>第一枚新蛋，等你开饭</p>
       </div>
@@ -341,6 +343,25 @@
     </div>
   </div>
 
+  <section id="loom" hidden aria-labelledby="loom-title">
+    <header class="loom-top">
+      <button type="button" class="quiet-button" id="loom-back">‹ 返回主页</button>
+      <strong>民族蛋锦</strong>
+      <button type="button" class="quiet-button" id="loom-basket">蛋筐</button>
+    </header>
+    <div class="loom-wrap">
+      <div class="loom-heading">
+        <div><div class="loom-kicker">七章 · 五十六枚服饰蛋</div><h1 id="loom-title">一关一印，织成一幅锦</h1></div>
+        <strong id="loom-count"></strong>
+      </div>
+      <nav class="loom-tabs" aria-label="民族蛋锦">
+        <button data-tab="journey">挑战关卡</button><button data-tab="album">我的邮册</button><button data-tab="cloth">拼花织锦</button>
+      </nav>
+      <div id="chapter-nav" aria-label="选择章节"></div>
+      <div id="loom-body"></div>
+      <footer class="loom-note">艺术化演绎 · 待审校<br>每枚蛋只取一种服饰样式。服装随地区、支系、年代及穿着场合而异。<br>名称参照<a href="https://www.stats.gov.cn/sj/pcsj/rkpc/7rp/zk/html/A0104.jpg" target="_blank" rel="noopener noreferrer">国家统计局《中国人口普查年鉴—2020》表 1-4</a>。</footer>
+    </div>
+  </section>
   <header class="site-header">
     <div class="header-inner">
       <button id="brand-home" class="brand brand-home" type="button" title="返回首页" aria-label="返回首页"><span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 64 64"><use href="#egg"/></svg></span><span>蛋了个蛋</span></button>
@@ -402,6 +423,11 @@
       </section>
 
       <aside class="side" aria-label="关卡和规则">
+        <section class="surface silk-target" hidden id="silk-target">
+          <strong>本关邮票</strong><img alt="" id="target-egg">
+          <b id="target-name"></b><small id="target-note"></small>
+          <button id="stage-back" type="button" class="quiet-button">返回选关</button>
+        </section>
         <section class="surface level-card" aria-labelledby="levels-title">
           <div class="aside-heading"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flag"/></svg><h2 id="levels-title">早餐挑战</h2></div>
           <button id="level-one" class="level-row" type="button" aria-current="step"><span class="level-number">01</span><span class="level-text"><strong>早餐入门</strong><small>先来热热身</small></span><span id="level-one-status" class="level-status">进行中</span></button>
@@ -422,6 +448,24 @@
     <footer class="site-footer"><span></span> 今天的快乐，从一颗蛋开始。 <span></span></footer>
   </main>
 
+  <dialog id="stamp-view" aria-labelledby="stamp-name">
+    <button class="quiet-button dialog-close" id="stamp-close" aria-label="关闭详情" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#close"/></svg></button>
+    <div class="loom-kicker" id="stamp-heading"></div>
+    <div class="stamp-pair">
+      <div class="postal"><img id="stamp-egg" alt=""><span class="seal">首通</span></div>
+      <div id="stamp-weave" aria-hidden="true"></div>
+    </div>
+    <h2 id="stamp-name"></h2>
+    <div id="stamp-progress"></div>
+    <strong id="stamp-example"></strong>
+    <p id="stamp-story"></p>
+    <small class="loom-note">艺术化演绎 · 待审校<br>配色、纹样及比例经过简化，不代表该民族全部服饰。</small>
+    <div id="stamp-sources"></div>
+    <div class="dialog-actions">
+      <button id="stamp-next" class="strong-button" type="button"></button>
+      <button id="stamp-album" class="quiet-button" type="button">查看邮册</button>
+    </div>
+  </dialog>
   <dialog id="egg-choice" aria-labelledby="choice-title" aria-describedby="choice-copy">
     <div class="choice-label"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#hard-flame"/></svg>困难模式通关</div>
     <h2 id="choice-title">选一枚带回家</h2>
@@ -461,6 +505,7 @@
       </svg>
     </div>
     <strong id="basket-contents"></strong>
+    <button id="basket-stamps" class="quiet-button" type="button"></button>
     <p id="basket-status"></p>
     <ul id="basket-gallery" aria-label="已获得的鸡蛋" hidden></ul>
     <small id="basket-warning" hidden>浏览器无法保存蛋筐，本次奖励仅在当前页面有效。</small>
@@ -499,6 +544,7 @@
     <div class="dialog-actions">
       <button id="menu-home" class="strong-button" type="button">返回主页</button>
       <button id="menu-first" class="quiet-button" type="button" hidden>返回第一关</button>
+      <button id="menu-loom" class="quiet-button" type="button" hidden>返回选关</button>
       <button id="menu-restart" class="quiet-button" type="button">重开第一关</button>
     </div>
   </dialog>

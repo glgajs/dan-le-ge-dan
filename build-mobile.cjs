@@ -7,8 +7,10 @@ const read = file => fs.readFileSync(path.join(__dirname, file), "utf8");
 const html = read("index.html")
   .replace('<link rel="stylesheet" href="style.css">', () => '<style>' + read("style.css") + '</style>')
   .replace('<link rel="stylesheet" href="home.css">', () => '<style>' + read("home.css") + '</style>')
+  .replace('<link rel="stylesheet" href="brocade.css">', () => '<style>' + read("brocade.css") + '</style>')
+  .replace(/^[ \t]*<script src="brocade\.js" defer><\/script>\r?\n/m, "")
   .replace('<script src="game.js" defer></script>', "")
-  .replace("</body>", () => '<script>' + read("game.js") + '</script></body>')
+  .replace("</body>", () => '<script>' + read("brocade.js") + '\n' + read("game.js") + '</script></body>')
   .replace(/assets\/[a-z0-9-]+\.svg/g, file => "data:image/svg+xml;base64," + Buffer.from(read(file)).toString("base64"));
 
 if (html.includes("assets/")) throw new Error("Unresolved mobile asset");
